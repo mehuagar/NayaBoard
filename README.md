@@ -30,3 +30,4 @@ The site is live at https://mehuagar.github.io/NayaBoard/ and updates whenever `
 - The phone number is `WHATSAPP` in `js/main.js` and also appears in `index.html`. Search for `8653157139` and change every match.
 - When a custom domain is added, update the `canonical` and `og:` addresses at the top of `index.html`.
 - Check the promises under the first screen and in the questions section.
+- After changing a file in `css/` or `js/`, raise the `?v=` number on its link in `index.html`. Otherwise returning visitors can see the old version for a while.
