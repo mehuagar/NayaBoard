@@ -6,7 +6,7 @@ body.sv nav{background:var(--b);color:var(--c)}body.sv nav .btn{background:var(-
 .sh .lead{font-size:clamp(18px,1.5vw,21px);margin:20px 0 26px;max-width:44ch}.sh .go .btn{min-height:58px;padding-inline:28px;font-size:18px;background:var(--c);color:var(--b)}.sh .go .btn:hover{background:var(--hot);color:#2a0410}.sh .go a:not(.btn){font-weight:600;padding:12px 6px}
 .demo{background:#fff;color:var(--ox);border-radius:26px;padding:clamp(16px,2vw,28px);box-shadow:0 30px 60px -30px #000000b3}.demo h2{font:700 21px/1.25 Figtree,sans-serif;letter-spacing:-.01em;margin-bottom:14px}.demo input:not([type=checkbox]){width:100%;min-height:48px;padding:8px 14px;border:1.5px solid #3a071666;border-radius:12px;background:#fff;font-weight:500;font-size:17px}.demo .two2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.demo .note{font-size:15px;color:var(--soft);margin-top:14px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:99px;background:var(--blush)}.seg button{border:0;background:none;border-radius:99px;min-height:42px;padding:6px 18px;font-weight:600;font-size:16px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ox);color:#fff}
-body[data-demo=branding] nav:not(.off) .eyes path[stroke]{stroke:#fff}
+body[data-demo=branding] nav:not(.off){--mid:#fff}
 .dev .draft{text-align:left;font-family:Figtree,system-ui,sans-serif}
 
 /* Our sample shop, beside the list of what comes with the service */

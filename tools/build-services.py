@@ -150,7 +150,6 @@ for p in PAGES:
     e = html.escape
     ask = f'{UP}?need={p["need"]}#hello'
     n = rel(nav).replace(f'href="{UP}#hello" data-want>Start my website', f'href="{ask}">{p["cta"]}').replace(f'services/{p["slug"]}/"', f'services/{p["slug"]}/" aria-current="page"')
-    n = n.replace('fill="#3a0716"', 'fill="currentColor"', 1)
     ld = [{'@context': 'https://schema.org', '@type': 'Service', 'name': p['title'], 'description': p['desc'], 'url': here, 'provider': {'@type': 'ProfessionalService', 'name': 'Phataphat', 'url': SITE, 'telephone': '+918653157139'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': p['name'], 'item': here}]}]
     pairs = ''.join(re.sub(r'<button type="button" class="add".*?</button>', '', rel(cards[s])).replace('po wide', 'po').replace('po last3', 'po') for s in p['pairs'])
