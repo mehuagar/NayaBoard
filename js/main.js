@@ -15,8 +15,26 @@ const dock=()=>$('dock').classList.toggle('on',!heroIn&&!helloIn);
 new IntersectionObserver(([e])=>{heroIn=e.isIntersecting;$('nav').classList.toggle('off',!heroIn);dock()},{rootMargin:'-80px 0px 0px'}).observe($('top'));
 new IntersectionObserver(([e])=>{helloIn=e.isIntersecting||e.boundingClientRect.top<0;dock()}).observe($('hello'));
 
+/* Hero: fit the headline, drag the line */
+const hero=$('top'),rest=()=>parseFloat(getComputedStyle(hero).getPropertyValue('--rest'));
+function fit(){if(root.classList.contains('bad'))return;
+ const say=document.querySelector('.say'),c=getComputedStyle(say),w=say.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),b=$('big');
+ b.style.fontSize='100px';b.style.fontSize=Math.min(100*w/b.getBoundingClientRect().width,hero.clientHeight*.2)+'px'}
+const setX=v=>{v=Math.max(0,Math.min(100,v));hero.style.setProperty('--x',v+'%');$('sp').value=v;$('b0').setAttribute('aria-pressed',v>=50);$('b1').setAttribute('aria-pressed',v<50)};
+let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;fit();if(!root.classList.contains('bad'))setX(rest())}});
+let touched=false;on('sp','input',e=>{stop();setX(+e.target.value)});
+on('bar','pointerdown',e=>{e.preventDefault();stop();const b=$('bar'),r=hero.getBoundingClientRect();b.setPointerCapture(e.pointerId);
+ const mv=e=>setX((e.clientX-r.left)/r.width*100),up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up)};
+ b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
+setX(rest());fit();document.fonts.ready.then(fit);
+let anim=0;const stop=()=>{touched=true;cancelAnimationFrame(anim)};
+const glide=(to,ms,then)=>{cancelAnimationFrame(anim);if(calm){setX(to);return}const a=+$('sp').value,t0=performance.now();anim=requestAnimationFrame(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));setX(a+(to-a)*(k<.5?4*k**3:1-(2-2*k)**3/2));if(k<1)anim=requestAnimationFrame(f);else if(then)then()})};
+on('b0','click',()=>{stop();glide(innerWidth<821?86:92,900)});on('b1','click',()=>{stop();glide(innerWidth<821?rest():8,900)});
+// Plays once: the old site comes out, then the new one takes over
+if(!calm)setTimeout(()=>{if(!touched&&scrollY<200)glide(innerWidth<821?80:68,1300,()=>setTimeout(()=>{if(!touched)glide(rest(),1500)},450))},1200);
+
 /* Ruin and repair */
-function ruin(){const go=()=>{root.classList.toggle('bad');scrollTo({top:0,behavior:'instant'})};
+function ruin(){stop();const go=()=>{const o=root.classList.toggle('bad');setX(o?100:rest());scrollTo({top:0,behavior:'instant'});if(!o)fit()};
  if(document.startViewTransition&&!calm)document.startViewTransition(go);else go()}
 all('[data-ruin]').forEach(b=>b.addEventListener('click',ruin));
 
@@ -60,20 +78,6 @@ const lines=['Lovely choice. Where are you wearing it?','A wedding? Add the gold
 on('shopb','click',e=>{const s=$('shop'),r=s.getBoundingClientRect(),key=!e.detail,x=key?r.width/2:e.clientX-r.left,y=key?r.height/2:e.clientY-r.top;s.querySelectorAll('.bub').forEach((b,i,a)=>{if(i<a.length-1)b.remove()});
  const b=document.createElement('div');b.className='bub';b.textContent=lines[li];b.style.left=Math.min(x,Math.max(8,r.width-262))+'px';b.style.bottom=Math.min(r.height-y,r.height-76)+'px';s.append(b);$('sho').textContent=`“${lines[li]}”`;li=(li+1)%lines.length});
 
-/* Before and after: drag anywhere, tap a button, or use the arrow keys */
-const bas=$('bas');let pos=50,anim=0;
-function setX(v){pos=Math.max(0,Math.min(100,v));bas.style.setProperty('--x',pos+'%');$('bar').value=pos;
- $('b0').setAttribute('aria-pressed',pos>85);$('b1').setAttribute('aria-pressed',pos<15);
- const t=pos>85?'Really, bhai? The phone number is on page 7.':pos<15?'Now that is a shop you would call.':'Which one would you call, bhai?';if($('ans').textContent!==t)$('ans').textContent=t}
-function glide(to,ms=900){cancelAnimationFrame(anim);if(calm)return setX(to);const a=pos,t0=performance.now();anim=requestAnimationFrame(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));setX(a+(to-a)*(k<.5?4*k**3:1-(2-2*k)**3/2));if(k<1)anim=requestAnimationFrame(f)})}
-on('b0','click',()=>glide(100));on('b1','click',()=>glide(0));on('bar','input',e=>{cancelAnimationFrame(anim);setX(+e.target.value)});
-const drag=e=>{const r=bas.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};let seen=false;
-bas.addEventListener('pointerdown',e=>{if(e.button)return;seen=true;cancelAnimationFrame(anim);if(e.pointerType==='mouse'){bas.setPointerCapture(e.pointerId);drag(e)}});
-bas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'?e.buttons&1:e.pressure>0||e.buttons)drag(e)});
-bas.addEventListener('click',e=>{if(e.clientX)drag(e)});
-// Shows the old website first, then sweeps to the middle once it is on screen
-if(!calm){setX(100);const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();setTimeout(()=>{if(!seen&&pos===100)glide(innerWidth<761?0:50,2000)},700)},{threshold:.55});io.observe(bas)}else setX(50);
-
 /* The visitor's own clock */
 function tick(){const d=new Date(),h=d.getHours();$('clk').innerHTML=`${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}<small>${h<12?'am':'pm'}</small>`;
  $('clkt').textContent=h>=21||h<9?'Your shop may be closed. A website is still open.':h<12?'The day has just started. A website is already greeting customers.':h<17?'You are busy with a customer. A website can look after the next one.':'People are home and on their phones. A website meets them there.'}
@@ -99,6 +103,9 @@ all('[data-need]').forEach(a=>a.addEventListener('click',()=>{$(a.dataset.need).
 const ok=()=>{if(val('q-name'))return true;$('msg').textContent='Add your name so we know who is writing.';$('q-name').focus();return false};
 on('f','input',link);on('f','submit',e=>e.preventDefault());on('wa','click',e=>{if(!ok())e.preventDefault()});
 on('cp','click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(text());$('msg').textContent='Message copied.'}catch{$('msg').textContent='Copying was blocked. Use Open in WhatsApp instead.'}});
+
+/* The logo's eyes follow the pointer */
+const eyes=all('.eyes');addEventListener('pointermove',e=>{for(const s of eyes){const r=s.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*.65,d=Math.hypot(x,y)||1,k=Math.min(3.6,d/22);for(const p of s.querySelectorAll('.pu'))p.style.transform=`translate(${x/d*k-2}px,${y/d*k}px)`}},{passive:true});
 
 /* Closing name stretches towards the pointer */
 $('end').innerHTML=[...'BHAIBHAI'].map(c=>`<span>${c}</span>`).join('');const letters=[...$('end').children];

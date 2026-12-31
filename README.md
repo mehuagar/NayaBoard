@@ -18,7 +18,7 @@ Then visit http://localhost:8000.
 
 - `index.html`: the page content.
 - `css/style.css`: the design. Colours and spacing are set at the top in `:root`.
-- `css/ruined.css`: the deliberately awful look behind the "Turn this page into website 1" button.
+- `css/ruined.css`: the deliberately awful look behind the "Ruin this website" button.
 - `js/main.js`: all interactions, grouped by section.
 - `img/`: screenshots of the four live projects, the logo mark and the link preview picture.
 - `fonts/`: Anybody, Figtree, Fredoka, DM Serif Display and Tenor Sans, all under the SIL Open Font License.
