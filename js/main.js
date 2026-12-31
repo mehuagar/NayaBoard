@@ -17,10 +17,15 @@ new IntersectionObserver(([e])=>{helloIn=e.isIntersecting||e.boundingClientRect.
 
 /* Hero: fit the headline, drag the line */
 const hero=$('top'),rest=()=>parseFloat(getComputedStyle(hero).getPropertyValue('--rest'));
-function fit(){if(root.classList.contains('bad'))return;
- const say=document.querySelector('.say'),c=getComputedStyle(say),w=say.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),b=$('big');
- b.style.fontSize='100px';b.style.fontSize=Math.min(100*w/b.getBoundingClientRect().width,hero.clientHeight*.2)+'px'}
-const setX=v=>{v=Math.max(0,Math.min(100,v));hero.style.setProperty('--x',v+'%');hero.style.setProperty('--s',Math.max(0,1-v/rest()));$('sp').value=v;$('b0').setAttribute('aria-pressed',v>=50);$('b1').setAttribute('aria-pressed',v<50)};
+const S=[50,60,70,80,90,100,110,120,130,140,150];let em=[],size=0;
+const small=()=>innerWidth<821,edge=()=>Math.max(innerWidth*.04,20,small()?0:(innerWidth-1360)/2),inset=()=>small()?innerWidth*.13+26:innerWidth*.344;
+const place=v=>{const r=rest(),l=edge(),n=inset();return v<=r?l+(n-l)*v/r:n+(v-r)/100*innerWidth};
+function shape(v){if(!size)return;const n=(innerWidth-place(v)-edge())/size,b=$('big').style;let i=0;while(i<9&&n>em[i+1])i++;
+ b.fontStretch=Math.max(50,Math.min(150,S[i]+10*(n-em[i])/(em[i+1]-em[i])))+'%';b.transform=v>rest()?`translateX(${place(v)-inset()}px)`:''}
+function fit(){if(root.classList.contains('bad'))return;const b=$('big').style;b.transform='';b.fontSize='100px';
+ em=S.map(s=>{b.fontStretch=s+'%';return $('big').getBoundingClientRect().width/100});
+ size=Math.min((innerWidth-inset()-edge())/em[small()?2:4],hero.clientHeight*(small()?.13:.215));b.fontSize=size+'px';shape(+$('sp').value)}
+const setX=v=>{v=Math.max(0,Math.min(100,v));hero.style.setProperty('--x',v+'%');hero.style.setProperty('--s',Math.max(0,1-v/rest()));$('sp').value=v;shape(v);$('b0').setAttribute('aria-pressed',v>=50);$('b1').setAttribute('aria-pressed',v<50)};
 let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;fit();if(!root.classList.contains('bad'))setX(rest())}});
 let touched=false;on('sp','input',e=>{stop();setX(+e.target.value)});
 on('bar','pointerdown',e=>{e.preventDefault();stop();const b=$('bar'),r=hero.getBoundingClientRect();b.setPointerCapture(e.pointerId);
@@ -37,6 +42,9 @@ if(!calm)setTimeout(()=>{if(!touched&&scrollY<200)glide(innerWidth<821?80:68,130
 function ruin(){stop();const go=()=>{const o=root.classList.toggle('bad');setX(o?100:rest());scrollTo({top:0,behavior:'instant'});if(!o)fit()};
  if(document.startViewTransition&&!calm)document.startViewTransition(go);else go()}
 all('[data-ruin]').forEach(b=>b.addEventListener('click',ruin));
+
+/* Hero name box: opens the live preview with the name filled in */
+on('quick','submit',e=>{e.preventDefault();const v=$('h-name').value.trim();if(v){$('t-name').value=v;$('t-name').dispatchEvent(new Event('input',{bubbles:true}))}$('try').scrollIntoView();$('t-name').focus({preventScroll:true})});
 
 /* Brand sampler: one set of variables dresses every item */
 const looks={bold:['Bold','Anybody,"Arial Black",sans-serif',900,'115%','-.02em','none',1],classic:['Classic','"DM Serif Display",Georgia,serif',400,'100%','0','none',1.16],fresh:['Friendly','Fredoka,"Trebuchet MS",sans-serif',600,'100%','-.01em','none',1.14],premium:['Premium','"Tenor Sans",Optima,sans-serif',400,'100%','.1em','uppercase',.84]};

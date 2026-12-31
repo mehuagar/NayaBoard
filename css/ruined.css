@@ -15,3 +15,4 @@
 .bad #fix{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:60;background:#ff0!important;font-weight:700!important;font-size:18px!important;animation:nag 1.6s steps(1) infinite}
 @keyframes nag{50%{background:#0f0!important;outline:4px solid #f0f}}
 .bad :is(.posters,.fx,.picked){display:block}.bad .po{background:#fff;color:#000;border:4px outset #ccc;border-radius:0;display:block;width:90%;max-width:480px;min-height:0;margin:10px auto;font:16px "Times New Roman",serif}.bad .po svg{height:70px}.bad .pt{color:#00f;text-decoration:underline;display:block}.bad .pd{display:block;min-height:0}.bad .stamp{display:none}.bad .draft{height:100%}.bad .hr48 b{font:700 60px "Comic Sans MS","Chalkboard SE",cursive;transform:none}.bad .logo span{display:inline;transform:none}
+.bad .quick{display:none}

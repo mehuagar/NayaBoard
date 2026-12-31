@@ -23,7 +23,7 @@ Then visit http://localhost:8000.
 - `img/`: screenshots of the four live projects, the logo mark and the link preview picture.
 - `fonts/`: Anybody, Figtree, Fredoka, DM Serif Display and Tenor Sans, all under the SIL Open Font License.
 
-The site is live at https://mehuagar.github.io/NayaBoard/ and updates whenever `main` changes.
+The site is live at https://mehuagar.github.io/phataphat/ and updates whenever `main` changes.
 
 ## Worth knowing
 
