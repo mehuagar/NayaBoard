@@ -19,7 +19,7 @@
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,14 +32,18 @@
 
 <header class="hero" id="top"><div class="in">
   <h1><span class="s">Small business,</span> <span class="b">big website.</span></h1>
-  <div class="say">
-    <p>We design your brand, build your website and help customers find you. Your first draft is ready in <strong>48 hours</strong>.</p>
-    <div class="go"><a class="btn" href="#hello" data-want>Start my website</a><a class="btn line" href="#work">See our work</a></div>
-  </div>
-  <div class="reel">
-    <a href="https://bhagatjeesteels.com/" target="_blank" rel="noopener" class="win"><span>bhagatjeesteels.com</span><img src="img/bhagat-s.webp" width="960" height="518" alt="Bhagat Jee Steels website"></a>
-    <a href="https://joinelara.com/" target="_blank" rel="noopener" class="win"><span>joinelara.com</span><img src="img/elara-s.webp" width="960" height="518" alt="Elara website"></a>
-    <a href="https://udaipurtiles.in/" target="_blank" rel="noopener" class="win"><span>udaipurtiles.in</span><img src="img/udaipur-s.webp" width="960" height="518" alt="Udaipur Tiles website"></a>
+  <div class="show">
+    <div class="say">
+      <p>We design your brand, build your website and help customers find you. Your first draft is ready in <strong>48 hours</strong>.</p>
+      <div class="go"><a class="btn" href="#hello" data-want>Start my website</a><a class="btn line" href="#work">See our work</a></div>
+    </div>
+    <div class="bill" id="bill">
+      <picture><source media="(max-width:1180px)" srcset="img/3d/hero-small.webp" width="1080" height="1125"><img src="img/3d/hero.webp" width="1920" height="1032" alt="A tiny shop beside a website as big as a building" fetchpriority="high"></picture>
+      <a class="pg" id="pg" href="https://udaipurtiles.in/" target="_blank" rel="noopener" aria-label="Visit udaipurtiles.in"><img src="img/udaipur-long.webp" width="1100" height="2573" alt=""></a>
+      <span class="ad" id="ad" aria-hidden="true">udaipurtiles.in</span>
+      <input class="sn" id="sn" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Your shop" aria-label="Write your shop’s name on the board">
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Websites we built"><button type="button" aria-pressed="true">Udaipur Tiles</button><button type="button" aria-pressed="false">Bhagat Jee Steels</button><button type="button" aria-pressed="false">Elara</button><button type="button" class="hold" id="hold" aria-label="Pause"></button></div>
   </div>
 </div></header>
 
@@ -52,15 +56,15 @@
 </section>
 
 <section class="band blush" id="services"><div class="in">
-  <div class="head"><h2>Pick what your business needs</h2><p>Open a card for the details, or tap the plus to add it to your enquiry. It is all designed to match.</p></div>
+  <div class="head"><h2>The full set, made to match</h2><p>Hawa &amp; Sons is a fan shop we made up. We designed the lot to show you how it all fits together.</p></div>
   <div class="posters" id="posters">
-    <article class="po wide" style="--b:#3a0716;--c:#ffc6da"><svg viewBox="0 0 560 230" aria-hidden="true"><rect x="60" y="26" width="360" height="230" rx="14" fill="#fff"/><path fill="#ffc6da" d="M60 40a14 14 0 0 1 14-14h332a14 14 0 0 1 14 14v16H60z"/><circle cx="80" cy="41" r="5" fill="#3a0716"/><circle cx="96" cy="41" r="5" fill="#3a0716"/><circle cx="112" cy="41" r="5" fill="#3a0716"/><g class="a1"><rect x="82" y="80" width="150" height="20" rx="4" fill="#3a0716"/><rect x="82" y="108" width="110" height="20" rx="4" fill="#3a0716"/><rect x="82" y="144" width="86" height="30" rx="15" fill="#ff4a1c"/></g><rect x="256" y="76" width="142" height="116" rx="8" fill="#ffc24a"/><circle cx="327" cy="128" r="30" fill="#ff4a1c"/><path fill="#3a0716" d="M82 206h96v40H82zM192 206h96v40h-96zM302 206h96v40h-96z" opacity=".18"/><g class="a2"><rect x="400" y="62" width="104" height="190" rx="18" fill="#17131a"/><rect x="407" y="69" width="90" height="176" rx="12" fill="#ff4a1c"/><rect x="417" y="92" width="62" height="12" rx="3" fill="#fff"/><rect x="417" y="110" width="44" height="12" rx="3" fill="#fff"/><rect x="417" y="134" width="50" height="20" rx="10" fill="#ffc24a"/><rect x="417" y="172" width="70" height="50" rx="8" fill="#fff" opacity=".9"/></g></svg><h3 class="pt"><a href="services/websites/">Websites</a></h3><p class="pd">Planned, written, designed and launched. Made for phones first, with WhatsApp and call buttons.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n1" aria-pressed="false" aria-label="Add Websites to my enquiry"></button></article>
-    <article class="po" style="--b:#ff4a1c;--c:#2a0410"><svg viewBox="0 0 280 230" aria-hidden="true"><g class="a3"><circle cx="100" cy="98" r="62" fill="#3a0716"/><path fill="#ffc6da" d="M138 104h84v84h-84z"/><path fill="#fff" d="M100 160h80l-40-70z"/></g></svg><h3 class="pt"><a href="services/logo-and-branding/">Logo and brand</a></h3><p class="pd">A mark, colours and lettering people remember, plus a brand guide.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n2" aria-pressed="false" aria-label="Add Logo and brand to my enquiry"></button></article>
-    <article class="po" style="--b:#ffc24a;--c:#2a0410"><svg viewBox="0 0 280 230" aria-hidden="true"><g class="a4"><g transform="rotate(-10 130 120)"><rect x="46" y="86" width="160" height="94" rx="5" fill="#3a0716"/><circle cx="82" cy="120" r="17" fill="#ff4a1c"/><path fill="#ffc6da" d="M112 108h72v10h-72zM112 126h48v8h-48z"/></g></g><g class="a5"><g transform="rotate(8 170 130)"><rect x="112" y="60" width="102" height="140" fill="#fff"/><path fill="#ff4a1c" d="M112 60h102v72l-102 18z"/><path fill="#3a0716" d="M124 166h62v8h-62zM124 180h40v7h-40z"/></g></g></svg><h3 class="pt"><a href="services/cards-and-print/">Cards and print</a></h3><p class="pd">Visiting cards, pamphlets, letterheads, banners and shop boards, printed through our vendors.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n3" aria-pressed="false" aria-label="Add Cards and print to my enquiry"></button></article>
-    <article class="po" style="--b:#bcc3f5;--c:#241a55"><svg viewBox="0 0 280 230" aria-hidden="true"><rect x="84" y="28" width="112" height="210" rx="20" fill="#241a55"/><rect x="92" y="36" width="96" height="196" rx="13" fill="#fff"/><rect x="104" y="58" width="72" height="42" rx="8" fill="#ff4a1c"/><rect x="104" y="110" width="50" height="9" rx="4" fill="#241a55"/><rect x="104" y="126" width="72" height="8" rx="4" fill="#bcc3f5"/><rect x="104" y="152" width="72" height="30" rx="15" fill="#241a55"/><circle class="a6" cx="119" cy="167" r="11" fill="#ffc24a"/><path class="a7" fill="#fff" stroke="#241a55" stroke-width="4" stroke-linejoin="round" d="M172 160l38 16-16 7-7 16z"/></svg><h3 class="pt"><a href="services/ui-ux-design/">UI/UX design</a></h3><p class="pd">User flows, screens and clickable prototypes for apps, dashboards and online tools.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n6" aria-pressed="false" aria-label="Add UI/UX design to my enquiry"></button></article>
-    <article class="po" style="--b:#12352c;--c:#e9f5ee"><svg viewBox="0 0 280 230" aria-hidden="true"><rect x="38" y="42" width="204" height="40" rx="20" fill="#fff"/><circle cx="62" cy="61" r="8" fill="none" stroke="#12352c" stroke-width="4"/><path stroke="#12352c" stroke-width="4" stroke-linecap="round" d="M68 67l7 7"/><rect x="86" y="58" width="104" height="8" rx="4" fill="#12352c"/><rect x="38" y="138" width="204" height="34" rx="8" fill="#2b5a4c"/><rect x="38" y="180" width="204" height="34" rx="8" fill="#2b5a4c"/><g class="a8"><rect x="38" y="96" width="204" height="34" rx="8" fill="#ff4a1c"/><path fill="#fff" d="M58 122l9-15 9 15z"/><rect x="88" y="109" width="92" height="8" rx="4" fill="#fff"/></g></svg><h3 class="pt"><a href="services/local-seo/">Local SEO</a></h3><p class="pd">Google Business Profile, page titles, location pages and Search Console.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n4" aria-pressed="false" aria-label="Add Local SEO to my enquiry"></button></article>
-    <article class="po wide" style="--b:#fff;--c:#3a0716"><svg viewBox="0 0 280 230" aria-hidden="true"><path stroke="#3a0716" stroke-width="7" stroke-linecap="round" d="M140 168v52M140 190l-34 36M140 190l34 36M140 30V18"/><rect x="38" y="30" width="204" height="140" rx="8" fill="#fff" stroke="#3a0716" stroke-width="7"/><g class="bars"><path fill="#3a0716" d="M70 118h26v34H70z"/><path fill="#ffc24a" d="M108 98h26v54h-26z"/><path fill="#ff93b6" d="M146 82h26v70h-26z"/><path fill="#ff4a1c" d="M184 54h26v98h-26z"/></g></svg><h3 class="pt"><a href="services/presentations/">Presentations</a></h3><p class="pd">Pitch decks, company profiles, and sales and proposal decks that hold a room.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n7" aria-pressed="false" aria-label="Add Presentations to my enquiry"></button></article>
-    <article class="po" style="--b:#7fd3c8;--c:#0b2b2a"><svg viewBox="0 0 280 230" aria-hidden="true"><rect x="66" y="50" width="148" height="154" rx="14" fill="#fff"/><path fill="#0b2b2a" d="M66 64a14 14 0 0 1 14-14h120a14 14 0 0 1 14 14v24H66z"/><path stroke="#0b2b2a" stroke-width="9" stroke-linecap="round" d="M102 38v24M178 38v24"/><g fill="#7fd3c8"><circle cx="96" cy="112" r="10"/><circle cx="125" cy="112" r="10"/><circle cx="155" cy="112" r="10"/><circle cx="184" cy="112" r="10"/><circle cx="96" cy="142" r="10"/><circle cx="125" cy="142" r="10"/><circle cx="184" cy="142" r="10"/><circle cx="96" cy="172" r="10"/><circle cx="125" cy="172" r="10"/><circle cx="155" cy="172" r="10"/></g><g class="a9"><circle cx="155" cy="142" r="22" fill="#ff4a1c"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M145 142l8 8 13-15"/></g></svg><h3 class="pt"><a href="services/monthly-care/">Monthly care</a></h3><p class="pd">New products, photos and pages, with a short report you will actually read.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n5" aria-pressed="false" aria-label="Add Monthly care to my enquiry"></button></article>
+    <article class="po wide"><div class="ph3"><img src="img/3d/web.webp" width="1394" height="850" loading="lazy" alt="Hawa &amp; Sons website on a laptop and a phone, next to a yellow table fan"></div><h3 class="pt"><a href="services/websites/">Websites</a></h3><p class="pd">Planned, written, designed and launched. Made for phones first, with WhatsApp and call buttons where people look for them.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n1" aria-pressed="false" aria-label="Add Websites to my enquiry"></button></article>
+    <article class="po"><div class="ph3"><img src="img/3d/logo.webp" width="1000" height="1000" loading="lazy" alt="Hawa &amp; Sons logo: three yellow fan blades above the name, on a blue wall"></div><h3 class="pt"><a href="services/logo-and-branding/">Logo and brand</a></h3><p class="pd">A mark, colours and lettering people remember, plus a short brand guide.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n2" aria-pressed="false" aria-label="Add Logo and brand to my enquiry"></button></article>
+    <article class="po"><div class="ph3"><img src="img/3d/print.webp" width="1000" height="1000" loading="lazy" alt="Visiting cards, a folded pamphlet and a carry bag for Hawa &amp; Sons"></div><h3 class="pt"><a href="services/cards-and-print/">Cards and print</a></h3><p class="pd">Visiting cards, pamphlets, bags, banners and shop boards, printed through our vendors.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n3" aria-pressed="false" aria-label="Add Cards and print to my enquiry"></button></article>
+    <article class="po"><div class="ph3"><img src="img/3d/ux.webp" width="1000" height="1000" loading="lazy" alt="Two phones showing a repair booking app"></div><h3 class="pt"><a href="services/ui-ux-design/">UI/UX design</a></h3><p class="pd">User flows, screens and clickable prototypes for apps, dashboards and online tools.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n6" aria-pressed="false" aria-label="Add UI/UX design to my enquiry"></button></article>
+    <article class="po"><div class="ph3"><img src="img/3d/seo.webp" width="1000" height="1000" loading="lazy" alt="A large blue map pin with the fan logo, standing taller than the pins around it"></div><h3 class="pt"><a href="services/local-seo/">Local SEO</a></h3><p class="pd">Google Business Profile, page titles and location pages, so that people nearby can find you.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n4" aria-pressed="false" aria-label="Add Local SEO to my enquiry"></button></article>
+    <article class="po wide"><div class="ph3"><img src="img/3d/deck.webp" width="1394" height="850" loading="lazy" alt="Three slides from a Hawa &amp; Sons pitch deck, standing in a row"></div><h3 class="pt"><a href="services/presentations/">Presentations</a></h3><p class="pd">Pitch decks, company profiles and sales presentations that make one point at a time and make it well.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n7" aria-pressed="false" aria-label="Add Presentations to my enquiry"></button></article>
+    <article class="po last3"><div class="ph3"><img src="img/3d/care.webp" width="1000" height="1000" loading="lazy" alt="A desk calendar for April with four days marked, next to an orange fan"></div><h3 class="pt"><a href="services/monthly-care/">Monthly care</a></h3><p class="pd">New products, photos and pages, with a short report you will actually read.</p><span class="more" aria-hidden="true">See details</span><button type="button" class="add" data-pick="n5" aria-pressed="false" aria-label="Add Monthly care to my enquiry"></button></article>
   </div>
   <div class="picked"><p id="pk" role="status"></p><a class="btn" href="#hello">Ask for a fixed price</a></div>
 </div></section>
@@ -68,13 +72,13 @@
 <section class="band" id="work"><div class="in">
   <div class="head"><h2>Real websites, live today</h2><p>Two for businesses in Durgapur and two for our own product.</p></div>
   <div class="cases">
-  <article class="case"><a class="pane" style="--b:#12261f" href="https://udaipurtiles.in/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="win"><span>udaipurtiles.in</span><img src="img/udaipur-2.webp" width="1840" height="992" loading="lazy" alt="Udaipur Tiles product collections"></span></a>
+  <article class="case"><a class="pane" style="--b:#12261f" href="https://udaipurtiles.in/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="win"><span>udaipurtiles.in</span><i><img src="img/udaipur-long.webp" width="1100" height="2573" loading="lazy" alt="Udaipur Tiles product collections"></i></span></a>
     <h3>Udaipur Tiles</h3><p class="kind">Tiles, stone and bathware showroom</p><p>People choose surfaces by eye. Large photographs do the selling, and every page leads to the showroom.</p><a class="to" href="https://udaipurtiles.in/" target="_blank" rel="noopener">Visit udaipurtiles.in</a></article>
-  <article class="case"><a class="pane" style="--b:#c9c4c0" href="https://bhagatjeesteels.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="win"><span>bhagatjeesteels.com</span><img src="img/bhagat.webp" width="1840" height="992" loading="lazy" alt="Bhagat Jee Steels homepage"></span></a>
+  <article class="case"><a class="pane" style="--b:#c9c4c0" href="https://bhagatjeesteels.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="win"><span>bhagatjeesteels.com</span><i><img src="img/bhagat-long.webp" width="1100" height="2573" loading="lazy" alt="Bhagat Jee Steels homepage"></i></span></a>
     <h3>Bhagat Jee Steels</h3><p class="kind">Structural steel manufacturer</p><p>Buyers know the section they want. Sizes, a calculator and the quote button are never far away.</p><a class="to" href="https://bhagatjeesteels.com/" target="_blank" rel="noopener">Visit bhagatjeesteels.com</a></article>
-  <article class="case"><a class="pane" style="--b:#bcc3f5" href="https://joinelara.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="win"><span>joinelara.com</span><img src="img/elara.webp" width="1840" height="992" loading="lazy" alt="Elara homepage with a styling chat"></span></a>
+  <article class="case"><a class="pane" style="--b:#bcc3f5" href="https://joinelara.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="win"><span>joinelara.com</span><i><img src="img/elara-long.webp" width="1100" height="2573" loading="lazy" alt="Elara homepage with a styling chat"></i></span></a>
     <h3>Elara</h3><p class="kind">AI personal stylist app, our own product</p><p>The homepage shows the app working before it asks anyone to download it.</p><a class="to" href="https://joinelara.com/" target="_blank" rel="noopener">Visit joinelara.com</a></article>
-  <article class="case"><a class="pane" style="--b:#4a3f86" href="https://joinelara.shop/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="win"><span>joinelara.shop</span><img src="img/commerce-2.webp" width="1840" height="992" loading="lazy" alt="Elara for Commerce demo storefront"></span></a>
+  <article class="case"><a class="pane" style="--b:#4a3f86" href="https://joinelara.shop/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="win"><span>joinelara.shop</span><i><img src="img/commerce-long.webp" width="1100" height="2296" loading="lazy" alt="Elara for Commerce demo storefront"></i></span></a>
     <h3>Elara for Commerce</h3><p class="kind">AI stylist for Shopify stores, our own product</p><p>Shop owners walk through a sale one step at a time, then see the price.</p><a class="to" href="https://joinelara.shop/" target="_blank" rel="noopener">Visit joinelara.shop</a></article>
   </div>
 </div></section>
@@ -106,15 +110,15 @@
 <section class="try" id="try">
   <div class="hin">
     <div class="pitch">
-      <h2>See your business dressed up</h2>
+      <h2>Now try it with your name</h2>
       <p>Type your name and pick a look. Your board, cards, pamphlet and website change together, the way a real brand should.</p>
       <div class="flds">
         <div><label for="t-name">Your business name</label><input id="t-name" maxlength="24" autocomplete="off" placeholder="Roy Electricals"></div>
         <div><label for="t-do">What you sell</label><input id="t-do" maxlength="26" autocomplete="off" placeholder="Lights and wiring"></div>
         <div><label for="t-town">Town</label><input id="t-town" maxlength="18" autocomplete="off" placeholder="Durgapur"></div>
       </div>
-      <div class="go"><a class="btn" href="#hello" data-want>I want the real one</a></div>
-      <p class="fine">An instant sample. Your real logo is drawn for you, after we have talked.</p>
+      <div class="go"><a class="btn" href="#hello" data-want>I want the real one</a><button class="btn line" type="button" id="share">Share this look</button></div>
+      <p class="fine" id="shmsg" role="status">An instant sample. Your real logo is drawn for you, after we have talked.</p>
     </div>
     <div class="stage">
     <div class="scene" id="scene" data-look="bold" role="img" aria-label="Sample shop board, visiting cards, pamphlet and phone website for the business you typed">
@@ -127,6 +131,15 @@
     </div>
   </div>
 </section>
+
+<section class="band blush" id="who"><div class="in who">
+  <h2>Who you will be working with</h2>
+  <div>
+    <p class="big">Phataphat is run by Mehul Agarwal, a designer who built the Udaipur Tiles and Bhagat Jee Steels websites himself and designed the Elara app.</p>
+    <p>Before this he was a product designer at Dyte, a video calling company, and at Lightmatter, where he set up the design system. Now he does the same careful work for shops, factories and showrooms.</p>
+    <a class="to" href="https://mehul-portfolio-iupui.webflow.io/" target="_blank" rel="noopener">See his earlier work</a>
+  </div>
+</div></section>
 
 <section class="band" id="how"><div class="in">
   <h2>Easy from the first chat</h2>
@@ -164,7 +177,7 @@
 </div></footer>
 
 <div class="dock" id="dock"><a class="btn hot" href="#hello" data-want>Start my website</a><a class="btn line" href="tel:+918653157139">Call</a></div>
-<script src="js/common.js?v=10"></script>
-<script src="js/main.js?v=10"></script>
+<script src="js/common.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

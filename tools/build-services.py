@@ -119,6 +119,20 @@ PAGES = [
   pairs=['websites', 'local-seo', 'cards-and-print']),
 ]
 
+# Pictures of our sample shop: file, width, height, description, caption
+SHOW = {
+ 'websites': ('web', 1394, 850, 'Hawa & Sons website on a laptop and a phone, next to a yellow table fan', 'One website, two screens. The laptop page sells fans. The phone page gets the broken ones fixed.'),
+ 'logo-and-branding': ('logo', 1000, 1000, 'Hawa & Sons logo: three yellow fan blades above the name, on a blue wall', 'Three blades, one name. It works on a wall, a stamp and a WhatsApp photo.'),
+ 'cards-and-print': ('print', 1000, 1000, 'Visiting cards, a folded pamphlet and a carry bag for Hawa & Sons', 'Cards, a pamphlet and a bag that all belong to the same shop.'),
+ 'ui-ux-design': ('ux', 1000, 1000, 'Two phones showing a repair booking app', 'Booking a repair: one question on each screen, then a face and a time.'),
+ 'local-seo': ('seo', 1000, 1000, 'A large blue map pin with the fan logo, standing taller than the pins around it', 'The aim is simple. Be the pin people notice.'),
+ 'presentations': ('deck', 1394, 850, 'Three slides from a Hawa & Sons pitch deck, standing in a row', 'One point on each slide, big enough to read from the back.'),
+ 'monthly-care': ('care', 1000, 1000, 'A desk calendar for April with four days marked, next to an orange fan', 'A few marked days a month keep a website fresh.'),
+}
+def show(slug):
+    f, w, h, alt, cap = SHOW[slug]
+    return f'<figure class="fig{" wide3" if w > h else ""}"><img src="../../img/3d/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt)}"><figcaption>{cap} Hawa &amp; Sons is a shop we made up.</figcaption></figure>'
+
 home = (ROOT / 'index.html').read_text()
 nav = re.search(r'<nav id="nav".*?</nav>', home, re.S)[0]
 foot = re.search(r'<footer.*?</footer>', home, re.S)[0]
@@ -129,7 +143,7 @@ UP = '../../'
 def rel(s):
     s = re.sub(r'href="#top"', f'href="{UP}"', s)
     s = re.sub(r'href="#(\w+)"', rf'href="{UP}#\1"', s)
-    return s.replace('href="services/', f'href="{UP}services/').replace('back to top', 'home')
+    return s.replace('src="img/', f'src="{UP}img/').replace('href="services/', f'href="{UP}services/').replace('back to top', 'home')
 
 for p in PAGES:
     here = f'{SITE}services/{p["slug"]}/'
@@ -139,7 +153,7 @@ for p in PAGES:
     n = n.replace('fill="#3a0716"', 'fill="currentColor"', 1)
     ld = [{'@context': 'https://schema.org', '@type': 'Service', 'name': p['title'], 'description': p['desc'], 'url': here, 'provider': {'@type': 'ProfessionalService', 'name': 'Phataphat', 'url': SITE, 'telephone': '+918653157139'}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': p['name'], 'item': here}]}]
-    pairs = ''.join(re.sub(r'<button type="button" class="add".*?</button>', '', rel(cards[s])).replace('po wide', 'po') for s in p['pairs'])
+    pairs = ''.join(re.sub(r'<button type="button" class="add".*?</button>', '', rel(cards[s])).replace('po wide', 'po').replace('po last3', 'po') for s in p['pairs'])
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -179,7 +193,7 @@ for p in PAGES:
 
 <main id="main">
 {EXTRA.get(p["slug"], "")}
-<section class="band{" blush" if p["slug"] in EXTRA else ""}"><div class="in"><h2>{p["geth"]}</h2><div class="get">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in p["get"])}</div></div></section>
+<section class="band{" blush" if p["slug"] in EXTRA else ""}"><div class="in"><h2>{p["geth"]}</h2><div class="kit{" kw" if SHOW[p["slug"]][1] > SHOW[p["slug"]][2] else ""}">{show(p["slug"])}<div class="get">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in p["get"])}</div></div></div></section>
 <section class="band{"" if p["slug"] in EXTRA else " blush"}"><div class="in"><h2>How it goes</h2><ol class="path">{"".join(f'<li style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(p["steps"]))}</ol></div></section>
 <section class="band tips"><div class="in"><h2>Good to know, whoever you hire</h2><ul>{"".join(f"<li><strong>{t}</strong>{d}</li>" for t, d in p["tips"])}</ul></div></section>
 <section class="band"><div class="in qa"><h2>Common questions</h2><div>{"".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(p["faq"]))}</div></div></section>

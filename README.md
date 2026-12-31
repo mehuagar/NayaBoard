@@ -20,12 +20,16 @@ Then visit http://localhost:8000.
 - `css/style.css`: the design. Colours and spacing are set at the top in `:root`.
 - `js/common.js`: the menu and logo, on every page. `js/main.js`: the home page. `js/service.js`: the demos on the service pages.
 - `services/`: one page per service. They are written by `tools/build-services.py`, which holds all their wording.
-- `img/`: screenshots of our websites and design work, the logo mark and the link preview picture.
+- `img/`: captures of our websites and design work, the logo mark and the link preview picture. `img/3d/` holds the pictures of the hero scene and of Hawa & Sons, a sample shop we made up.
 - `fonts/`: Anybody, Figtree, Fredoka, DM Serif Display and Tenor Sans, all under the SIL Open Font License.
 
 The site is live at https://mehuagar.github.io/phataphat/ and updates whenever `main` changes.
 
 ## Worth knowing
+
+- The hero is one picture (`img/3d/hero.webp`, or `hero-small.webp` under 1180px). The scrolling website, its address and the name on the shop board are placed over it by `.pg`, `.ad` and `.sn` in `css/style.css`.
+- To refresh a website in the hero or work section, replace its `img/*-long.webp` with a new capture of the same size.
+- `?shop=Sen+Sweets&sell=Mishti&town=Asansol&look=classic&colour=green#try` opens the site with that business already dressed up. Useful to send to a possible client.
 
 - The phone number is `WHATSAPP` in `js/main.js` and also appears in `index.html`. Search for `8653157139` and change every match.
 - When a custom domain is added, update the `canonical` and `og:` addresses at the top of `index.html`.
