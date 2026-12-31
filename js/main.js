@@ -20,7 +20,7 @@ const hero=$('top'),rest=()=>parseFloat(getComputedStyle(hero).getPropertyValue(
 function fit(){if(root.classList.contains('bad'))return;
  const say=document.querySelector('.say'),c=getComputedStyle(say),w=say.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),b=$('big');
  b.style.fontSize='100px';b.style.fontSize=Math.min(100*w/b.getBoundingClientRect().width,hero.clientHeight*.2)+'px'}
-const setX=v=>{v=Math.max(0,Math.min(100,v));hero.style.setProperty('--x',v+'%');$('sp').value=v;$('b0').setAttribute('aria-pressed',v>=50);$('b1').setAttribute('aria-pressed',v<50)};
+const setX=v=>{v=Math.max(0,Math.min(100,v));hero.style.setProperty('--x',v+'%');hero.style.setProperty('--s',Math.max(0,1-v/rest()));$('sp').value=v;$('b0').setAttribute('aria-pressed',v>=50);$('b1').setAttribute('aria-pressed',v<50)};
 let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;fit();if(!root.classList.contains('bad'))setX(rest())}});
 let touched=false;on('sp','input',e=>{stop();setX(+e.target.value)});
 on('bar','pointerdown',e=>{e.preventDefault();stop();const b=$('bar'),r=hero.getBoundingClientRect();b.setPointerCapture(e.pointerId);
@@ -29,7 +29,7 @@ on('bar','pointerdown',e=>{e.preventDefault();stop();const b=$('bar'),r=hero.get
 setX(rest());fit();document.fonts.ready.then(fit);
 let anim=0;const stop=()=>{touched=true;cancelAnimationFrame(anim)};
 const glide=(to,ms,then)=>{cancelAnimationFrame(anim);if(calm){setX(to);return}const a=+$('sp').value,t0=performance.now();anim=requestAnimationFrame(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));setX(a+(to-a)*(k<.5?4*k**3:1-(2-2*k)**3/2));if(k<1)anim=requestAnimationFrame(f);else if(then)then()})};
-on('b0','click',()=>{stop();glide(innerWidth<821?86:92,900)});on('b1','click',()=>{stop();glide(innerWidth<821?rest():8,900)});
+on('b0','click',()=>{stop();glide(innerWidth<821?86:92,900)});on('b1','click',()=>{stop();glide(0,900)});
 // Plays once: the old site comes out, then the new one takes over
 if(!calm)setTimeout(()=>{if(!touched&&scrollY<200)glide(innerWidth<821?80:68,1300,()=>setTimeout(()=>{if(!touched)glide(rest(),1500)},450))},1200);
 
