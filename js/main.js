@@ -15,32 +15,17 @@ const dock=()=>$('dock').classList.toggle('on',!heroIn&&!helloIn);
 new IntersectionObserver(([e])=>{heroIn=e.isIntersecting;$('nav').classList.toggle('off',!heroIn);dock()},{rootMargin:'-80px 0px 0px'}).observe($('top'));
 new IntersectionObserver(([e])=>{helloIn=e.isIntersecting||e.boundingClientRect.top<0;dock()}).observe($('hello'));
 
-/* Hero: fit the headline, drag the line */
-const hero=$('top'),rest=()=>parseFloat(getComputedStyle(hero).getPropertyValue('--rest'));
-function fit(){if(root.classList.contains('bad'))return;
- const say=document.querySelector('.say'),c=getComputedStyle(say),w=say.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),b=$('big');
- b.style.fontSize='100px';b.style.fontSize=Math.min(100*w/b.getBoundingClientRect().width,hero.clientHeight*.2)+'px'}
-const setX=v=>{v=Math.max(0,Math.min(100,v));hero.style.setProperty('--x',v+'%');$('sp').value=v};
-let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;fit();if(!root.classList.contains('bad'))setX(rest())}});
-on('sp','input',e=>setX(+e.target.value));
-let touched=false;
-on('bar','pointerdown',e=>{e.preventDefault();touched=true;const b=$('bar'),r=hero.getBoundingClientRect();b.setPointerCapture(e.pointerId);
- const mv=e=>setX((e.clientX-r.left)/r.width*100),up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up)};
- b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
-setX(rest());fit();document.fonts.ready.then(fit);
-if(!calm){const a=rest(),t0=performance.now()+1100;requestAnimationFrame(function f(t){if(touched)return;const k=(t-t0)/1300;if(k<1){if(k>0)setX(a+Math.sin(k*Math.PI)*6);requestAnimationFrame(f)}else setX(a)})}
-
 /* Ruin and repair */
-function ruin(){touched=true;const go=()=>{const o=root.classList.toggle('bad');setX(o?100:rest());scrollTo({top:0,behavior:'instant'});if(!o)fit()};
+function ruin(){const go=()=>{root.classList.toggle('bad');scrollTo({top:0,behavior:'instant'})};
  if(document.startViewTransition&&!calm)document.startViewTransition(go);else go()}
 all('[data-ruin]').forEach(b=>b.addEventListener('click',ruin));
 
 /* Brand sampler: one set of variables dresses every item */
 const looks={bold:['Bold','Anybody,"Arial Black",sans-serif',900,'115%','-.02em','none',1],classic:['Classic','"DM Serif Display",Georgia,serif',400,'100%','0','none',1.16],fresh:['Friendly','Fredoka,"Trebuchet MS",sans-serif',600,'100%','-.01em','none',1.14],premium:['Premium','"Tenor Sans",Optima,sans-serif',400,'100%','.1em','uppercase',.84]};
-const hues=[['Tomato','#d23a1a','#fff','#fdeae4','#ffc24a'],['Green','#17523f','#fff','#e6f1ea','#f0b944'],['Blue','#1d49d6','#fff','#e4ecff','#ffd84d'],['Plum','#6a1f5c','#fff','#f7e6f3','#ff9f7a'],['Black','#1c1a1e','#f6efe4','#eeebe6','#d9b27c']];
-let look='bold',hue=0;const scene=$('scene'),val=i=>$(i).value.trim();
-function dress(){const L=looks[look],H=hues[hue],n=val('t-name')||'Your business',d=val('t-do')||'What you do',t=val('t-town')||'Your town',set=(k,v)=>scene.style.setProperty(k,v),long=x=>Math.max(...x.split(/\s+/).map(w=>w.length));
- scene.dataset.look=look;[['--f',L[1]],['--fw',L[2]],['--fs',L[3]],['--ls',L[4]],['--tt',L[5]],['--m',H[1]],['--on',H[2]],['--p',H[3]],['--a',H[4]]].forEach(x=>set(...x));
+const hues=[['Tomato','#d23a1a','#fff','#fdeae4','#ffc24a','#ffc6da'],['Green','#17523f','#fff','#e6f1ea','#f0b944','#cde6d3'],['Blue','#1d49d6','#fff','#e4ecff','#ffd84d','#cbdaff'],['Plum','#6a1f5c','#fff','#f7e6f3','#ff9f7a','#eecbe6'],['Black','#1c1a1e','#f6efe4','#eeebe6','#d9b27c','#e2d8c9']];
+let look='bold',hue=0;const scene=$('scene'),val=i=>$(i).value.trim(),shown=i=>val(i)||$(i).placeholder;
+function dress(){const L=looks[look],H=hues[hue],n=shown('t-name'),d=shown('t-do'),t=shown('t-town'),set=(k,v)=>scene.style.setProperty(k,v),long=x=>Math.max(...x.split(/\s+/).map(w=>w.length));
+ scene.dataset.look=look;root.style.setProperty('--tint',H[5]);[['--f',L[1]],['--fw',L[2]],['--fs',L[3]],['--ls',L[4]],['--tt',L[5]],['--m',H[1]],['--on',H[2]],['--p',H[3]],['--a',H[4]]].forEach(x=>set(...x));
  set('--k',L[6]*Math.min(1,14/n.length,10/long(n)));set('--k2',L[6]*Math.min(1,7/long(d),17/d.length));
  const ini=n.split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).slice(0,2).map(w=>[...w][0]).join('')||'B',url=(n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'')||'yourbusiness')+'.in',put=(a,x)=>scene.querySelectorAll(`[data-${a}]`).forEach(e=>e.textContent=x);
  put('i',ini);put('n',n);put('l',`${d}, ${t}`);put('d',d);put('t',`In ${t}. Open today.`);put('u',url);put('a',`${t}. Visit us at ${url}`);
@@ -50,10 +35,10 @@ $('dots').innerHTML=hues.map((h,i)=>`<button type="button" data-k="${i}" aria-la
 on('looks','click',e=>{const b=e.target.closest('button');if(b){look=b.dataset.k;dress()}});
 on('dots','click',e=>{const b=e.target.closest('button');if(b){hue=+b.dataset.k;dress()}});
 on('mixup','click',()=>{const other=(a,x)=>{const o=a.filter(y=>y!==x);return o[Math.random()*o.length|0]};look=other(Object.keys(looks),look);hue=other([0,1,2,3,4],hue);dress()});
-on('t-name','input',()=>{const x=$('t-name').value;$('r-biz').value=x;$('q-biz').value=x;dress();climb();link()});
+on('t-name','input',()=>{const x=$('t-name').value;$('r-biz').value=x||'Roy Electricals';$('q-biz').value=x;dress();climb();link()});
 on('t-do','input',()=>{$('q-sell').value=$('t-do').value;dress();climb();link()});
 on('t-town','input',()=>{$('q-town').value=$('t-town').value;dress();climb();link()});
-on('want','click',()=>{for(const i of['n1','n2','n3'])$(i).checked=true;link()});
+all('[data-want]').forEach(a=>a.addEventListener('click',()=>{$('n1').checked=true;link()}));
 
 /* Udaipur Tiles: swap two tiles at a time */
 let order=[...Array(12).keys()],sel=-1;const laid=()=>order.every((n,i)=>n===i);
@@ -75,6 +60,20 @@ const lines=['Lovely choice. Where are you wearing it?','A wedding? Add the gold
 on('shopb','click',e=>{const s=$('shop'),r=s.getBoundingClientRect(),key=!e.detail,x=key?r.width/2:e.clientX-r.left,y=key?r.height/2:e.clientY-r.top;s.querySelectorAll('.bub').forEach((b,i,a)=>{if(i<a.length-1)b.remove()});
  const b=document.createElement('div');b.className='bub';b.textContent=lines[li];b.style.left=Math.min(x,Math.max(8,r.width-262))+'px';b.style.bottom=Math.min(r.height-y,r.height-76)+'px';s.append(b);$('sho').textContent=`“${lines[li]}”`;li=(li+1)%lines.length});
 
+/* Before and after: drag anywhere, tap a button, or use the arrow keys */
+const bas=$('bas');let pos=50,anim=0;
+function setX(v){pos=Math.max(0,Math.min(100,v));bas.style.setProperty('--x',pos+'%');$('bar').value=pos;
+ $('b0').setAttribute('aria-pressed',pos>85);$('b1').setAttribute('aria-pressed',pos<15);
+ const t=pos>85?'Really, bhai? The phone number is on page 7.':pos<15?'Now that is a shop you would call.':'Which one would you call, bhai?';if($('ans').textContent!==t)$('ans').textContent=t}
+function glide(to,ms=900){cancelAnimationFrame(anim);if(calm)return setX(to);const a=pos,t0=performance.now();anim=requestAnimationFrame(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));setX(a+(to-a)*(k<.5?4*k**3:1-(2-2*k)**3/2));if(k<1)anim=requestAnimationFrame(f)})}
+on('b0','click',()=>glide(100));on('b1','click',()=>glide(0));on('bar','input',e=>{cancelAnimationFrame(anim);setX(+e.target.value)});
+const drag=e=>{const r=bas.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};let seen=false;
+bas.addEventListener('pointerdown',e=>{if(e.button)return;seen=true;cancelAnimationFrame(anim);if(e.pointerType==='mouse'){bas.setPointerCapture(e.pointerId);drag(e)}});
+bas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'?e.buttons&1:e.pressure>0||e.buttons)drag(e)});
+bas.addEventListener('click',e=>{if(e.clientX)drag(e)});
+// Shows the old website first, then sweeps to the middle once it is on screen
+if(!calm){setX(100);const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();setTimeout(()=>{if(!seen&&pos===100)glide(innerWidth<761?0:50,2000)},700)},{threshold:.55});io.observe(bas)}else setX(50);
+
 /* The visitor's own clock */
 function tick(){const d=new Date(),h=d.getHours();$('clk').innerHTML=`${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}<small>${h<12?'am':'pm'}</small>`;
  $('clkt').textContent=h>=21||h<9?'Your shop may be closed. A website is still open.':h<12?'The day has just started. A website is already greeting customers.':h<17?'You are busy with a customer. A website can look after the next one.':'People are home and on their phones. A website meets them there.'}
@@ -85,7 +84,7 @@ const jobs=['Say what you sell and where in the title','Claim your Google Busine
 $('jobs').innerHTML=jobs.map((j,i)=>`<label><input type="checkbox" id="j${i}"><span>${j}</span></label>`).join('');
 $('rk').innerHTML=others.map(o=>`<div><b>${o[0]}</b><small>${o[1]}</small></div>`).join('')+'<div class="me"><b></b><small></small></div>';
 const rows=[...$('rk').children],me=rows.pop();
-function climb(){const n=jobs.filter((j,i)=>$('j'+i).checked).length,pos=5-n,name=val('r-biz')||'Your business',what=val('t-do')||'What you sell',town=val('t-town')||'your town';
+function climb(){const n=jobs.filter((j,i)=>$('j'+i).checked).length,pos=5-n,name=val('r-biz')||'Your business',what=shown('t-do'),town=shown('t-town');
  $('rq').textContent=`${what} in ${town}`.toLowerCase();me.children[0].textContent=name;me.children[1].textContent=$('j0').checked?`${what} in ${town}`:'Home';
  me.style.transform=`translateY(${pos*64}px)`;rows.forEach((r,i)=>r.style.transform=`translateY(${(i<pos?i:i+1)*64}px)`);
  $('rko').textContent=n===0?`${name} is at the bottom. Switch on a job.`:n<5?`Up ${n} ${n===1?'place':'places'}. Keep going.`:`${name} is on top. That was five real jobs, no magic.`}
@@ -94,7 +93,7 @@ on('jobs','change',climb);on('r-biz','input',()=>{$('q-biz').value=$('r-biz').va
 /* Enquiry */
 const needs=all('[name=need]');
 function text(){const nd=needs.filter(x=>x.checked).map(x=>x.value),n=val('q-name'),b=val('q-biz'),s=val('q-sell'),t=val('q-town');
- return `Hello! I'm ${n}${b?' from '+b:''}.`+(s?` We sell ${s}${t?' in '+t:''}.`:t?` We are in ${t}.`:'')+(nd.length?` We need ${nd.length>1?nd.slice(0,-1).join(', ')+' and '+nd.at(-1):nd[0]}.`:'')}
+ return `Hello bhai! I'm ${n}${b?' from '+b:''}.`+(s?` We sell ${s}${t?' in '+t:''}.`:t?` We are in ${t}.`:'')+(nd.length?` We need ${nd.length>1?nd.slice(0,-1).join(', ')+' and '+nd.at(-1):nd[0]}.`:'')}
 function link(){$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text())}`}
 all('[data-need]').forEach(a=>a.addEventListener('click',()=>{$(a.dataset.need).checked=true;link()}));
 const ok=()=>{if(val('q-name'))return true;$('msg').textContent='Add your name so we know who is writing.';$('q-name').focus();return false};
@@ -102,7 +101,7 @@ on('f','input',link);on('f','submit',e=>e.preventDefault());on('wa','click',e=>{
 on('cp','click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(text());$('msg').textContent='Message copied.'}catch{$('msg').textContent='Copying was blocked. Use Open in WhatsApp instead.'}});
 
 /* Closing name stretches towards the pointer */
-$('end').innerHTML=[...'NAYABOARD'].map(c=>`<span>${c}</span>`).join('');const letters=[...$('end').children];
+$('end').innerHTML=[...'BHAIBHAI'].map(c=>`<span>${c}</span>`).join('');const letters=[...$('end').children];
 on('end','pointermove',e=>{const mid=letters.map(l=>{const r=l.getBoundingClientRect();return r.left+r.width/2});letters.forEach((l,i)=>l.style.fontStretch=Math.max(50,120-Math.abs(e.clientX-mid[i])/innerWidth*260)+'%')});
 on('end','pointerleave',()=>letters.forEach(l=>l.style.fontStretch=''));
 
