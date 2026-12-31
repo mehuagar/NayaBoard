@@ -18,10 +18,9 @@ Then visit http://localhost:8000.
 
 - `index.html`: the page content.
 - `css/style.css`: the design. Colours and spacing are set at the top in `:root`.
-- `css/ruined.css`: the deliberately awful look behind the "Ruin this website" button.
 - `js/common.js`: the menu and logo, on every page. `js/main.js`: the home page. `js/service.js`: the demos on the service pages.
 - `services/`: one page per service. They are written by `tools/build-services.py`, which holds all their wording.
-- `img/`: screenshots of the four live projects, the logo mark and the link preview picture.
+- `img/`: screenshots of our websites and design work, the logo mark and the link preview picture.
 - `fonts/`: Anybody, Figtree, Fredoka, DM Serif Display and Tenor Sans, all under the SIL Open Font License.
 
 The site is live at https://mehuagar.github.io/phataphat/ and updates whenever `main` changes.

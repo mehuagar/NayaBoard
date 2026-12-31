@@ -15,6 +15,24 @@ def seg(id, items):
 
 DRAFT = '''<div class="draft" id="draft" data-s="4" aria-hidden="true"><div class="dh"><b class="w" data-nm></b><span>Products</span><span>Our work</span><u>WhatsApp</u></div><div class="dz"><div><strong data-hd></strong><p>See the range, ask for a price or visit the shop today.</p><u>Get a price</u></div><svg viewBox="0 0 260 200" preserveAspectRatio="xMidYMax slice"><path class="f1" d="M0 0h260v200H0z"/><circle class="f2" cx="206" cy="44" r="24"/><path class="f3" d="M36 70h188v130H36z"/><path class="f4" d="M26 62h208l14 36H12z"/><path class="f5" d="M52 62h26l-4 36H44zM104 62h26v36h-29zM156 62h26l6 36h-29zM208 62h26l14 36h-32z"/><path class="f4" d="M58 120h50v80H58z"/><path class="f5" d="M126 120h78v46h-78z"/></svg></div><div class="dc"><div><i></i><b>Best sellers</b></div><div><i></i><b>New this week</b></div><div><i></i><b>Find our shop</b></div></div></div>'''
 
+# Sections that only one page has, shown right under its demo
+EXTRA = {
+ 'local-seo': '''<section class="band" id="climb"><div class="in">
+  <div class="head"><h2>Climb the search results</h2><p>Switch on the jobs we do and watch your business move up.</p></div>
+  <div class="cl">
+    <div><div class="jobs" id="jobs"></div></div>
+    <div class="serp"><div class="q" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span id="rq"></span></div><div class="rk" id="rk" aria-hidden="true"></div><p id="rko" role="status"></p></div>
+  </div>
+  <p class="fine">This is a simplified picture. Real rankings depend on many things, and nobody can honestly promise a position. We promise the work.</p>
+</div></section>''',
+ 'ui-ux-design': '''<section class="band"><div class="in"><div class="head"><h2>Products we have designed</h2><p>Our own app, and earlier work by our founder.</p></div><div class="shots">
+<article><img src="../../img/elara.webp" width="1840" height="992" loading="lazy" alt="Elara website showing the app’s styling chat on a phone"><h3>Elara</h3><p class="kind">AI personal stylist, our own product</p><p>An app you talk to about what to wear. We designed the app and the website that introduces it.</p><a class="to" href="https://joinelara.com/" target="_blank" rel="noopener">Visit joinelara.com</a></article>
+<article><img src="../../img/dyte-portal.webp" width="1290" height="806" loading="lazy" alt="Dyte developer portal: organisation settings with a list of members"><h3>Dyte developer portal</h3><p class="kind">Mehul Agarwal, lead product designer, 2023</p><p>A redesign shaped by more than 25 interviews with developers. Simpler navigation, separate personal and company settings, and clearer billing.</p><a class="to" href="https://mehul-portfolio-iupui.webflow.io/projects/developer-portal-dyte" target="_blank" rel="noopener">Read the case study</a></article>
+<article><img src="../../img/dyte-kit.webp" width="1290" height="806" loading="lazy" alt="Buttons and meeting controls from Dyte’s design system"><h3>Dyte design system</h3><p class="kind">Mehul Agarwal, product designer</p><p>One shared set of colours, type, buttons and controls for a video calling product, built from scratch.</p><a class="to" href="https://mehul-portfolio-iupui.webflow.io/projects/dyte" target="_blank" rel="noopener">Read the case study</a></article>
+<article><img src="../../img/cubes.webp" width="1290" height="806" loading="lazy" alt="Elemental Cubes title art with laboratory toys"><h3>Elemental Cubes</h3><p class="kind">Mehul Agarwal and a teammate</p><p>Chemistry taught with small smart blocks. Bring two elements together to see whether they react, then try the next pair.</p><a class="to" href="https://mehul-portfolio-iupui.webflow.io/projects/elemental-cubes" target="_blank" rel="noopener">Read the case study</a></article>
+</div><p class="credit">Mehul founded Phataphat. He was a product designer at Dyte from 2021 to 2023 and at Lightmatter in 2024, where he set up the company’s design system. That work was done as part of those teams, and they are not Phataphat clients.</p></div></section>''',
+}
+
 PAGES = [
  dict(slug='websites', need='n1', demo='websites', name='Websites', b='#3a0716', c='#ffc6da',
   title='Website Design for Small Businesses', desc='Websites for small businesses, planned, written, designed and launched. First draft in 48 hours, at a fixed price, with the domain in your name.',
@@ -61,7 +79,7 @@ PAGES = [
   get=[('User flows', 'A map of every step, so nothing is forgotten and nothing is extra.'), ('Wireframes', 'Plain layouts first, because changing a box is cheaper than changing code.'), ('Finished screens', 'For phone and computer, including empty, loading and error states.'), ('A clickable prototype', 'Try the app on your own phone before anyone builds it.'), ('A set of parts', 'Buttons, fields and colours your developers can reuse.'), ('Notes for developers', 'Sizes, spacing and behaviour, written down.')],
   steps=[('Understand', 'Who uses it, what for, and where they get stuck today.'), ('Map and sketch', 'Flows and simple layouts you can argue with early.'), ('Design', 'The real screens, in your brand.'), ('Test and hand over', 'People try the prototype, we fix what trips them, and your developers get the files.')],
   tips=[('Watch, do not ask', 'Give someone your app and one task, then stay quiet. You will learn more than from any survey.'), ('Design the bad days too', 'No internet, no results and a wrong password are screens as well.'), ('Fewer steps win', 'Every field you remove is one less reason to give up.')],
-  faq=[('Do you build the app as well?', 'We design the screens and the prototype, and we build websites. If you need an app built, tell us at the start and we will be clear about what we can take on.'), ('Can you improve an app that already exists?', 'Yes. We go through it first and list what to fix, starting with what hurts most.'), ('Have you designed an app before?', 'Yes. Elara, our own AI personal stylist, is an app for iPhone, Android and web. You can see its website in our work.'), ('What do my developers receive?', 'The screens, the reusable parts and written notes, in a format we agree with them first.')],
+  faq=[('Do you build the app as well?', 'We design the screens and the prototype, and we build websites. If you need an app built, tell us at the start and we will be clear about what we can take on.'), ('Can you improve an app that already exists?', 'Yes. We go through it first and list what to fix, starting with what hurts most.'), ('Have you designed an app before?', 'Yes. We designed Elara, our own AI personal stylist app. You can see it above, along with earlier product work by our founder.'), ('What do my developers receive?', 'The screens, the reusable parts and written notes, in a format we agree with them first.')],
   pairs=['websites', 'presentations', 'logo-and-branding']),
 
  dict(slug='local-seo', need='n4', demo='seo', name='Local SEO', b='#12352c', c='#e9f5ee',
@@ -113,8 +131,6 @@ def rel(s):
     s = re.sub(r'href="#(\w+)"', rf'href="{UP}#\1"', s)
     return s.replace('href="services/', f'href="{UP}services/').replace('back to top', 'home')
 
-foot = re.sub(r'<button class="ruin".*?</button>', '', foot)
-
 for p in PAGES:
     here = f'{SITE}services/{p["slug"]}/'
     e = html.escape
@@ -162,10 +178,11 @@ for p in PAGES:
 </div></header>
 
 <main id="main">
-<section class="band"><div class="in"><h2>{p["geth"]}</h2><div class="get">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in p["get"])}</div></div></section>
-<section class="band blush"><div class="in"><h2>How it goes</h2><ol class="path">{"".join(f'<li style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(p["steps"]))}</ol></div></section>
+{EXTRA.get(p["slug"], "")}
+<section class="band{" blush" if p["slug"] in EXTRA else ""}"><div class="in"><h2>{p["geth"]}</h2><div class="get">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in p["get"])}</div></div></section>
+<section class="band{"" if p["slug"] in EXTRA else " blush"}"><div class="in"><h2>How it goes</h2><ol class="path">{"".join(f'<li style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(p["steps"]))}</ol></div></section>
 <section class="band tips"><div class="in"><h2>Good to know, whoever you hire</h2><ul>{"".join(f"<li><strong>{t}</strong>{d}</li>" for t, d in p["tips"])}</ul></div></section>
-<section class="band"><div class="in qa"><h2>Fair questions</h2><div>{"".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(p["faq"]))}</div></div></section>
+<section class="band"><div class="in qa"><h2>Common questions</h2><div>{"".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(p["faq"]))}</div></div></section>
 <section class="band blush"><div class="in"><h2>Goes well with</h2><div class="pairs">{pairs}</div></div></section>
 <section class="band dark last"><h2>Ready when you are</h2><p>Tell us what you need and you get a fixed price in writing before any work starts.</p><div class="go"><a class="btn hot" href="{ask}">{p["cta"]}</a><a class="btn line" data-wa="{e(p["wa"])}" href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
 </main>
