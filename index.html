@@ -217,7 +217,7 @@ nav a:not(.logo,.btn){font-weight:600;text-decoration:none;padding:12px 0}nav a:
 </style>
 <section class="band" id="do"><h2>One team for how your business looks</h2>
 <div class="w"><h3>Brand</h3><div><p>A look people recognise, drawn for your business and ready to use everywhere.</p><ul><li>Logo design</li><li>Colours and lettering</li><li>Brand guide</li></ul><a href="#hello" data-need="n2">I need a logo</a></div></div>
-<div class="w"><h3>Print</h3><div><p>Things you can hand to a customer, designed to match and supplied ready for the printer.</p><ul><li>Visiting cards</li><li>Pamphlets</li><li>Letterheads</li><li>Banners</li><li>Shop boards</li></ul><a href="#hello" data-need="n3">I need cards or pamphlets</a></div></div>
+<div class="w"><h3>Print</h3><div><p>Things you can hand to a customer. We design them to match, then get them printed through our trusted vendors.</p><ul><li>Visiting cards</li><li>Pamphlets</li><li>Letterheads</li><li>Banners</li><li>Shop boards</li></ul><a href="#hello" data-need="n3">I need cards or pamphlets</a></div></div>
 <div class="w"><h3>Build</h3><div><p>Your whole website, made for phones first, with contact buttons where thumbs can find them.</p><ul><li>Page plan and writing</li><li>Design and build</li><li>WhatsApp and call buttons</li><li>Domain and launch</li></ul><a href="#hello" data-need="n1">I need a website</a></div></div>
 <div class="w"><h3>Rank</h3><div><p>Local SEO, so people nearby find you when they search for what you sell.</p><ul><li>Google Business Profile</li><li>Page titles</li><li>Product and location pages</li><li>Search Console</li></ul><a href="#hello" data-need="n4">I need to be found</a></div></div>
 <div class="w"><h3>Care</h3><div><p>Monthly upkeep and a short report that you will actually read.</p><ul><li>New products and photos</li><li>New pages</li><li>Clicks and enquiries</li></ul><a href="#hello" data-need="n5">I need looking after</a></div></div>
@@ -251,6 +251,7 @@ details{border-top:3px solid var(--ox)}details:last-child{border-bottom:3px soli
 <div class="qa" id="ask"><h2>Fair questions</h2><div>
 <details open><summary>Will I own the website?</summary><p>Yes. The domain and accounts are in your name, and you keep them if we ever part ways.</p></details>
 <details><summary>Can I order only a logo or visiting cards?</summary><p>Yes. Start with one thing and add the rest when you are ready. Everything we make is designed to match later.</p></details>
+<details><summary>Do you print the cards and pamphlets too?</summary><p>We design them and arrange the printing through our vendors, so you deal with one team. If you already have a printer, we can give you the print-ready files instead.</p></details>
 <details><summary>Will my website look like this one?</summary><p>Only if that suits you. A steel plant and a stylist app need very different sites, as you can see above. Yours will look like your business.</p></details>
 <details><summary>Can you get me to number one on Google?</summary><p>Nobody can honestly promise that. We do the work, then show you the clicks and enquiries each month.</p></details>
 <details><summary>I already have a website. Can you fix it?</summary><p>Yes. We look at it first and tell you whether it needs a few repairs or a fresh start.</p></details>
@@ -263,13 +264,14 @@ details{border-top:3px solid var(--ox)}details:last-child{border-bottom:3px soli
 .ml input{border:0;border-bottom:3px solid var(--tom);background:none;color:#fff;font-weight:600;padding:0 6px;min-width:5.4em;max-width:100%;width:7.5em;field-sizing:content;border-radius:0;line-height:1.35}@supports(field-sizing:content){.ml input{width:auto}}.ml input::placeholder{color:#ffc6da99;font-weight:400}.ml input:focus{outline:0;background:#ffffff1f}
 .ml .n{position:relative;display:inline-block;margin:0 4px 0 0}.ml .n input{position:absolute;opacity:0;inset:0;width:100%;min-width:0;cursor:pointer}.ml .n span{display:inline-block;border:2px solid var(--pink);border-radius:99px;padding:.05em .6em;line-height:1.45;transition:background .2s}.ml .n input:checked+span{background:var(--tom);border-color:var(--tom);color:#2a0410}.ml .n input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 .snd{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}#hello .btn{background:var(--pink);color:var(--ox)}#hello .btn:hover{background:#fff}#hello .btn.alt{background:none;color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+.tel{margin-top:6px}.tel a{color:#fff;font-weight:700;display:inline-block;padding:8px 0}
 #msg{min-height:1.6em;margin-top:14px;font-weight:600}
 .end{display:flex;justify-content:space-between;margin-top:clamp(40px,7vw,90px);font:900 clamp(44px,12.4vw,210px)/.9 Anybody,"Arial Black",sans-serif;color:var(--tom);white-space:nowrap;overflow:hidden;cursor:default}.end span{font-stretch:60%;transition:font-stretch .18s}
 #ruin{position:fixed;right:16px;bottom:16px;z-index:50;min-height:46px;padding:8px 18px;font-size:15px;background:#fff;color:var(--ox);box-shadow:0 6px 24px #3a071655,inset 0 0 0 2px var(--ox)}#ruin:hover{background:var(--tom)}
 </style>
 <section class="band" id="hello"><h2>Your website starts with one sentence</h2>
 <form id="f" novalidate><p class="ml">Hello! I’m <input id="q-name" autocomplete="name" placeholder="your name" aria-label="Your name"> from <input id="q-biz" autocomplete="organization" placeholder="your business" aria-label="Business name">. We sell <input id="q-sell" placeholder="your best thing" aria-label="What you sell"> in <input id="q-town" autocomplete="address-level2" placeholder="your town" aria-label="Town">, and we need <label class="n"><input type="checkbox" name="need" id="n1" value="a website"><span>a website</span></label> <label class="n"><input type="checkbox" name="need" id="n2" value="a logo"><span>a logo</span></label> <label class="n"><input type="checkbox" name="need" id="n3" value="visiting cards or pamphlets"><span>cards or pamphlets</span></label> <label class="n"><input type="checkbox" name="need" id="n4" value="local SEO"><span>to be found</span></label> <label class="n"><input type="checkbox" name="need" id="n5" value="monthly care"><span>looking after</span></label>.</p>
-<div class="snd"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Open in WhatsApp</a><button class="btn alt" type="button" id="cp">Copy message</button></div><p id="msg" role="status">WhatsApp opens with your message ready. Nothing is sent until you press send there.</p></form>
+<div class="snd"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Open in WhatsApp</a><button class="btn alt" type="button" id="cp">Copy message</button></div><p id="msg" role="status">WhatsApp opens with your message ready. Nothing is sent until you press send there.</p><p class="tel">Prefer to talk? Call or WhatsApp <a href="tel:+918653157139">+91 86531 57139</a></p></form>
 <div class="end" id="end" aria-hidden="true"></div></section>
 </main>
 <button class="btn" type="button" id="ruin" aria-pressed="false">Ruin this website</button>
@@ -289,9 +291,8 @@ details{border-top:3px solid var(--ox)}details:last-child{border-bottom:3px soli
 </style>
 <script>
 {
-// The firm's WhatsApp number with country code and no plus sign, e.g. 91XXXXXXXXXX.
-// While it is empty, WhatsApp asks the visitor to choose a contact.
-const WHATSAPP='';
+// The firm's WhatsApp number, with country code and no plus sign.
+const WHATSAPP='918653157139';
 const $=i=>document.getElementById(i),on=(i,e,f)=>$(i).addEventListener(e,f),root=document.documentElement;
 
 // Scale a line of type so that it fills its container

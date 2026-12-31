@@ -23,5 +23,5 @@ Fonts load from Google Fonts.
 
 ## Before launch
 
-- Set the WhatsApp number: find `const WHATSAPP=''` in `index.html` and add the number with country code and no plus sign, for example `91XXXXXXXXXX`. Until then, WhatsApp asks the visitor to choose a contact.
+- The WhatsApp number is `const WHATSAPP` in `index.html`. The same number appears as a phone link in the enquiry section, so change both together.
 - Check the promises under the first screen and in the questions section.
