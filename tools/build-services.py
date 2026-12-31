@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Writes services/*/index.html and sitemap.xml.
+
+The menu, footer and card artwork are copied from index.html, so after changing
+those there, or any wording below, run:  python3 tools/build-services.py
+"""
+import html, json, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = 'https://mehuagar.github.io/phataphat/'
+V = re.search(r'style\.css\?v=(\d+)', (ROOT / 'index.html').read_text())[1]
+
+def seg(id, items):
+    return f'<div class="seg" id="{id}" role="group">' + ''.join(f'<button type="button" data-v="{v}" aria-pressed="{str(i == on).lower()}">{t}</button>' for i, (v, t) in enumerate(items[1:]) for on in [items[0]]) + '</div>'
+
+DRAFT = '''<div class="draft" id="draft" data-s="4" aria-hidden="true"><div class="dh"><b class="w" data-nm></b><span>Products</span><span>Our work</span><u>WhatsApp</u></div><div class="dz"><div><strong data-hd></strong><p>See the range, ask for a price or visit the shop today.</p><u>Get a price</u></div><svg viewBox="0 0 260 200" preserveAspectRatio="xMidYMax slice"><path class="f1" d="M0 0h260v200H0z"/><circle class="f2" cx="206" cy="44" r="24"/><path class="f3" d="M36 70h188v130H36z"/><path class="f4" d="M26 62h208l14 36H12z"/><path class="f5" d="M52 62h26l-4 36H44zM104 62h26v36h-29zM156 62h26l6 36h-29zM208 62h26l14 36h-32z"/><path class="f4" d="M58 120h50v80H58z"/><path class="f5" d="M126 120h78v46h-78z"/></svg></div><div class="dc"><div><i></i><b>Best sellers</b></div><div><i></i><b>New this week</b></div><div><i></i><b>Find our shop</b></div></div></div>'''
+
+PAGES = [
+ dict(slug='websites', need='n1', demo='websites', name='Websites', b='#3a0716', c='#ffc6da',
+  title='Website Design for Small Businesses', desc='Websites for small businesses, planned, written, designed and launched. First draft in 48 hours, at a fixed price, with the domain in your name.',
+  h1='A website that brings people to your door', lead='We plan it, write it, design it and put it online. Your first draft is ready in 48 hours.',
+  cta='Start my website', wa='Hello! I need a website for my business.',
+  panel='<h2>Try it on both screens</h2><div class="two2"><div><label for="w-name">Business name</label><input id="w-name" maxlength="22" autocomplete="off" placeholder="Roy Electricals"></div><div><label for="w-do">What you do</label><input id="w-do" maxlength="26" autocomplete="off" placeholder="Lights and wiring"></div></div>' + seg('w-seg', [1, ('desk', 'Computer'), ('phone', 'Phone')]) + '<div class="dev mob" id="dev">' + DRAFT + '</div>',
+  geth='What comes with every website',
+  get=[('A page plan', 'We decide what each page is for before anyone draws anything.'), ('The words', 'We write them with you, in plain language your customers use.'), ('Design for phones first', 'Buttons a thumb can reach, and text nobody has to pinch to read.'), ('Easy ways to contact you', 'WhatsApp, call, enquiry form and a map to your door.'), ('Search basics', 'Clear titles and descriptions, and Search Console switched on from day one.'), ('A proper launch', 'Domain, hosting and accounts set up in your name.')],
+  steps=[('Send your details', 'Your product list, photos and contact details. Phone photos are a fine start.'), ('See a draft in 48 hours', 'You get a link to open on your own phone.'), ('Tell us what to change', 'We work through your notes until it is right.'), ('Go live', 'We connect your domain and check everything works.')],
+  tips=[('Own your domain', 'Whoever holds the domain controls the website. Make sure it is registered to you, not to your developer.'), ('Photos matter most', 'Ten honest photos of your shop, work and products do more than any slogan.'), ('One page, one job', 'If a page asks people to do five things, they do none. Pick one.')],
+  faq=[('What do I get in 48 hours?', 'A working first draft, sent as a link. The clock starts when we have your product list, photos and contact details. It is a first version for you to react to, not the finished website.'), ('Can I update it myself later?', 'Yes, if you want to. Tell us at the start and we will set it up that way. Or leave it to us with monthly care.'), ('Can I sell online?', 'Yes. Tell us how many products you have and how you deliver, and we will price it with a shop included.'), ('I already have a website. Do I need a new one?', 'Not always. We look at it first and tell you whether it needs a few repairs or a fresh start.')],
+  pairs=['logo-and-branding', 'local-seo', 'monthly-care']),
+
+ dict(slug='logo-and-branding', need='n2', demo='branding', name='Logo and brand', b='#ff4a1c', c='#2a0410',
+  title='Logo Design and Branding for Small Businesses', desc='Logo design, brand colours, lettering and a brand guide for small businesses, drawn to work on a shop board, a visiting card and a phone screen.',
+  h1='A logo people remember', lead='And the colours, lettering and rules that make your board, your cards and your website look like one business.',
+  cta='Start my logo', wa='Hello! I need a logo and branding for my business.',
+  panel='<h2>Your name in six moods</h2><label for="b-name">Business name</label><input id="b-name" maxlength="22" autocomplete="off" placeholder="Roy Electricals"><div class="logos" id="logos" aria-hidden="true"></div><p class="note">Quick samples to find a direction. Your real logo is drawn from scratch.</p>',
+  geth='What you get',
+  get=[('A main logo', 'Drawn for your business, never picked from a template.'), ('A small version', 'For your WhatsApp photo, stamp and browser tab.'), ('Your colours', 'With the exact codes for print and for screens.'), ('Your lettering', 'Fonts that match your logo and are easy to read.'), ('A short brand guide', 'A few pages your printer and painter can follow.'), ('All the files', 'For print, web and WhatsApp. They are yours to keep.')],
+  steps=[('Talk', 'Who buys from you, who you compete with and what you like.'), ('Directions', 'We show you different ideas, not ten versions of one.'), ('Refine', 'You pick one. We tune it until it feels right.'), ('Hand over', 'Final files and the brand guide, ready to use.')],
+  tips=[('Test it tiny', 'If your logo is not clear as a WhatsApp photo, it is too complicated.'), ('Test it in one colour', 'Stamps, bills and engraving have no gradients.'), ('Look down your street', 'If every shop near you is red and yellow, that is a good reason not to be.')],
+  faq=[('Can I order only a logo?', 'Yes. You can add cards, a website or anything else later, and it will all match.'), ('Can you improve my old logo?', 'Yes. If customers already know it, we keep what they recognise and clean up the rest.'), ('Will anyone else have the same logo?', 'We draw yours from scratch and will not sell it to anyone else. If you plan to register it, a trademark professional should run a proper search first.'), ('What does it cost?', 'It depends on how much you need beyond the logo. You get a fixed price in writing before we start.')],
+  pairs=['cards-and-print', 'websites', 'presentations']),
+
+ dict(slug='cards-and-print', need='n3', demo='print', name='Cards and print', b='#ffc24a', c='#2a0410',
+  title='Visiting Card, Pamphlet and Print Design', desc='Visiting cards, pamphlets, letterheads, banners and shop boards, designed to match your brand and printed through our vendors.',
+  h1='Cards and pamphlets worth keeping', lead='We design them and get them printed through our vendors, so you deal with one team from idea to delivery.',
+  cta='Order my cards', wa='Hello! I need visiting cards or pamphlets for my business.',
+  panel='<h2>Make a card. Tap it to turn it over.</h2><div class="two2"><div><label for="c-biz">Business name</label><input id="c-biz" maxlength="22" autocomplete="off" placeholder="Roy Electricals"></div><div><label for="c-you">Your name</label><input id="c-you" maxlength="24" autocomplete="off" placeholder="Anita Roy"></div></div><button type="button" class="flip" id="flip" aria-label="Turn the card over"><span><span class="fc1"><b data-biz></b></span><span class="fc2"><span><b id="c-n"></b><small data-biz></small></span><small>Your phone number<br><span id="c-u"></span></small></span></span></button><div class="row2">' + seg('c-seg', [0, ('matt', 'Matt'), ('gloss', 'Gloss'), ('kraft', 'Kraft')]) + '<button type="button" class="txt" id="c-bl" aria-pressed="false">Show safe area</button></div>',
+  geth='What we design and print',
+  get=[('Visiting cards', 'One or two sided, in matt, gloss or textured paper.'), ('Pamphlets and flyers', 'One clear offer that people understand at arm’s length.'), ('Letterheads and bills', 'So that your paperwork looks as good as your shop.'), ('Banners and standees', 'Big type, few words and a phone number you can read from the road.'), ('Shop boards', 'Designed to be read from across the street, by day and by night.'), ('Menus and catalogues', 'Laid out so that people find things, and order more of them.')],
+  steps=[('Tell us what and how many', 'Size, quantity, and when you need it.'), ('Approve the design', 'You check every word and number. We print nothing without your yes.'), ('We get it printed', 'Our vendors print it, and we deal with them for you.'), ('Get it delivered', 'Ready to hand out.')],
+  tips=[('Read the number aloud', 'Check every phone number digit by digit before you approve. A wrong one is expensive to reprint.'), ('Colours shift in print', 'Screens glow and paper does not. Ask to see a sample before a large order.'), ('Leave some space', 'A card with six things on it is easier to remember than a card with sixteen.')],
+  faq=[('Do you print them yourselves?', 'We design them and get them printed through our vendors, so you deal with one team.'), ('Can I use my own printer?', 'Yes. We will give you print-ready files with the right size, margins and colours.'), ('What if there is a mistake?', 'You approve a final proof before printing. If the print does not match the proof you approved, tell us and we will sort it out with the vendor.'), ('How long does it take?', 'It depends on the paper, quantity and finish. We give you a date with your price.')],
+  pairs=['logo-and-branding', 'websites', 'presentations']),
+
+ dict(slug='ui-ux-design', need='n6', demo='uiux', name='UI/UX design', b='#bcc3f5', c='#241a55',
+  title='UI/UX Design for Apps and Web Tools', desc='UI/UX design for apps, dashboards and online tools: user flows, wireframes, finished screens and clickable prototypes, ready for your developers.',
+  h1='Screens people understand the first time', lead='For apps, dashboards and online tools. We work out what people are trying to do, then clear everything else out of the way.',
+  cta='Talk about my app', wa='Hello! I need UI/UX design for an app or online tool.',
+  panel='<h2>Fix this order form</h2><div class="ux"><div class="scrn" id="scrn" aria-hidden="true"><div class="t" id="u-t"></div><div class="fl"><span>Your name</span><i>Name</i></div><div class="fl"><span>Phone number</span><i>Ph.</i></div><div class="fl"><span>Address</span><i>Addr. line 1</i></div><div class="er" id="u-e"></div><div class="bt" id="u-b"></div></div><div class="fixes"><p class="uxn" id="u-n" role="status"></p><label><input type="checkbox" id="x1">Say what the screen is for</label><label><input type="checkbox" id="x2">Label every field</label><label><input type="checkbox" id="x3">Make the button obvious</label><label><input type="checkbox" id="x4">Explain the error</label></div></div>',
+  geth='What you get',
+  get=[('User flows', 'A map of every step, so nothing is forgotten and nothing is extra.'), ('Wireframes', 'Plain layouts first, because changing a box is cheaper than changing code.'), ('Finished screens', 'For phone and computer, including empty, loading and error states.'), ('A clickable prototype', 'Try the app on your own phone before anyone builds it.'), ('A set of parts', 'Buttons, fields and colours your developers can reuse.'), ('Notes for developers', 'Sizes, spacing and behaviour, written down.')],
+  steps=[('Understand', 'Who uses it, what for, and where they get stuck today.'), ('Map and sketch', 'Flows and simple layouts you can argue with early.'), ('Design', 'The real screens, in your brand.'), ('Test and hand over', 'People try the prototype, we fix what trips them, and your developers get the files.')],
+  tips=[('Watch, do not ask', 'Give someone your app and one task, then stay quiet. You will learn more than from any survey.'), ('Design the bad days too', 'No internet, no results and a wrong password are screens as well.'), ('Fewer steps win', 'Every field you remove is one less reason to give up.')],
+  faq=[('Do you build the app as well?', 'We design the screens and the prototype, and we build websites. If you need an app built, tell us at the start and we will be clear about what we can take on.'), ('Can you improve an app that already exists?', 'Yes. We go through it first and list what to fix, starting with what hurts most.'), ('Have you designed an app before?', 'Yes. Elara, our own AI personal stylist, is an app for iPhone, Android and web. You can see its website in our work.'), ('What do my developers receive?', 'The screens, the reusable parts and written notes, in a format we agree with them first.')],
+  pairs=['websites', 'presentations', 'logo-and-branding']),
+
+ dict(slug='local-seo', need='n4', demo='seo', name='Local SEO', b='#12352c', c='#e9f5ee',
+  title='Local SEO for Small Businesses', desc='Local SEO for small businesses: Google Business Profile, page titles, product and location pages, reviews and Search Console, with honest monthly reporting.',
+  h1='Get found by people nearby', lead='When someone in your town searches for what you sell, we help your business show up and look like the right choice.',
+  cta='Help people find me', wa='Hello! I need help with local SEO for my business.',
+  panel='<h2>Write your search listing</h2><div class="two2"><div><label for="s-do">What you sell</label><input id="s-do" maxlength="34" autocomplete="off" placeholder="Lights and wiring"></div><div><label for="s-town">Town</label><input id="s-town" maxlength="22" autocomplete="off" placeholder="Durgapur"></div></div><label for="s-name">Business name</label><input id="s-name" maxlength="28" autocomplete="off" placeholder="Roy Electricals"><div class="lenb" id="s-bar"><i id="s-i"></i></div><p class="note" id="s-l" style="margin:0 0 16px"></p><div class="hit"><small id="s-u"></small><strong id="s-t"></strong><p id="s-p"></p></div><p class="note">A preview. Search engines may word yours differently.</p>',
+  geth='What we work on',
+  get=[('Google Business Profile', 'Claimed, complete and correct: hours, photos, services and location.'), ('Page titles', 'Each one says what you sell and where, in words customers use.'), ('Product and location pages', 'A page for each main thing you sell and each area you serve.'), ('Speed and phones', 'We fix what makes pages slow or hard to use.'), ('Reviews', 'A simple, honest way to ask happy customers for one.'), ('Search Console', 'Set up so that you can see which searches bring people in.')],
+  steps=[('Check', 'We look at your website, your profile and who shows up now.'), ('Fix the basics', 'Profile, titles and anything broken.'), ('Add pages', 'For the products and places people search for.'), ('Report', 'Clicks and enquiries every month, in plain words.')],
+  tips=[('Nobody can promise number one', 'Rankings depend on many things no agency controls. Be careful with anyone who guarantees a position.'), ('Never buy reviews', 'Fake reviews break Google’s rules, and customers can usually smell them.'), ('Same details everywhere', 'Use the same name, address and phone number on your website, profile and directories.')],
+  faq=[('How long does it take?', 'Usually months, not days. Fixing your Google Business Profile can help sooner, while new pages take longer. We report every month so that you can judge it yourself.'), ('Do I need a website first?', 'You can start with only a Google Business Profile. A website gives you far more to work with.'), ('Is this the same as Google Ads?', 'No. Ads stop when you stop paying. This work improves the unpaid results and your map listing.'), ('Will you need my passwords?', 'No. You add us as a manager on your accounts, and you can remove us at any time.')],
+  pairs=['websites', 'monthly-care', 'logo-and-branding']),
+
+ dict(slug='presentations', need='n7', demo='slides', name='Presentations', b='#ffc6da', c='#3a0716',
+  title='Pitch Deck and Presentation Design', desc='Pitch decks, company profiles, and sales and proposal presentations for small businesses, written and designed so people remember the point.',
+  h1='Slides that hold the room', lead='Pitch decks, company profiles and sales presentations. We help you decide what to say, then make it look like you mean it.',
+  cta='Start my deck', wa='Hello! I need a presentation or pitch deck.',
+  panel='<h2>Same facts, better slide</h2>' + seg('p-seg', [0, ('before', 'Before'), ('after', 'After')]) + '''<div id="deckd"><div class="slide"><div class="bd"><h4>INTRODUCTION ABOUT OUR COMPANY</h4><ul><li>We are a leading company in the field of electrical goods</li><li>We provide all types of lights, fans, wires, switches and also repair services to our valued customers</li><li>Our mission is to provide best quality products at best price</li><li>Our vision is to become number one company</li></ul></div><div class="g"><strong>We keep the lights on in Durgapur.</strong><em>Lights, fans, wiring and same-day repairs</em></div></div><div class="slide" hidden><div class="bd"><h4>SALES PERFORMANCE DATA ANALYSIS</h4><ul><li>In 2023 total sales was 42 lakh</li><li>In 2024 total sales was 51 lakh</li><li>In 2025 total sales was 63 lakh</li><li>In 2026 total sales was 84 lakh which is increase of 100 percent compared to 2023 (see annexure 4)</li></ul></div><div class="g"><strong>Sales doubled in three years.</strong><div class="gb"><i style="height:50%"></i><i style="height:61%"></i><i style="height:75%"></i><i style="height:100%"></i></div><em>₹42 lakh to ₹84 lakh, 2023 to 2026</em></div></div><div class="slide" hidden><div class="bd"><h4>REQUIREMENT OF FUND</h4><ul><li>We are requiring fund for the purpose of expansion of business</li><li>Amount will be utilised for deposit, interior, stock, staff salary and miscellaneous</li><li>Kindly consider our request and do the needful</li></ul></div><div class="g"><strong>₹10 lakh opens our second shop.</strong><em>Half for stock, half for the space</em></div></div></div>''' + '<div class="row2"><button type="button" class="pill" id="p-prev">Previous</button><span id="p-c" role="status"></span><button type="button" class="pill" id="p-next">Next</button></div><p class="note">Roy Electricals and its numbers are made up.</p>',
+  geth='What we make',
+  get=[('Pitch decks', 'For investors, banks and partners.'), ('Company profiles', 'The document people ask for before they meet you.'), ('Sales presentations', 'Built around the customer’s problem, not your history.'), ('Proposals', 'Clear scope, clear price and a clear next step.'), ('Charts and diagrams', 'Your numbers, drawn so that the point is obvious.'), ('A template', 'So that your own slides match from now on.')],
+  steps=[('The story', 'Who is in the room, and what should they do afterwards?'), ('The outline', 'One line for each slide, agreed before any design.'), ('The design', 'In your brand, and easy to read from the back row.'), ('The handover', 'An editable file, plus a PDF to send.')],
+  tips=[('One idea per slide', 'If you need the word “and” to explain it, it is two slides.'), ('Say the point in the title', '“Sales doubled in three years” beats “Sales data”.'), ('End with the ask', 'Tell people exactly what you want them to say yes to.')],
+  faq=[('Can you work from my old slides?', 'Yes. Send what you have, however messy. We will sort out what stays.'), ('Will I be able to edit it?', 'Yes. Tell us whether you use PowerPoint, Google Slides or something else, and you will get an editable file for it.'), ('Can you help with the content too?', 'Yes. We help you shape and write it. The facts and numbers have to come from you, and they need to be true.'), ('My meeting is very soon. Can you help?', 'Tell us the date first. We will say honestly what can be done by then.')],
+  pairs=['logo-and-branding', 'cards-and-print', 'ui-ux-design']),
+
+ dict(slug='monthly-care', need='n5', demo='care', name='Monthly care', b='#7fd3c8', c='#0b2b2a',
+  title='Monthly Website Care and Updates', desc='Monthly website care for small businesses: new products and photos, new pages, small fixes, and a short report on clicks and enquiries.',
+  h1='We look after it, so you can run the shop', lead='New products, fresh photos, small fixes and a report short enough to read over tea.',
+  cta='Look after my website', wa='Hello! I need monthly care for my website.',
+  panel='<div class="row2"><h2 style="margin:0">Your month on one page</h2>' + seg('k-seg', [2, ('oct', 'Oct'), ('nov', 'Nov'), ('dec', 'Dec')]) + '</div><div class="kp"><div><b id="k1"></b><span>Visits from search</span></div><div><b id="k2"></b><span>WhatsApp enquiries</span></div><div><b id="k3"></b><span>Phone calls</span></div></div><div class="kbar" aria-hidden="true"><div>Visits<i id="h1"></i></div><div>WhatsApp<i id="h2"></i></div><div>Calls<i id="h3"></i></div></div><ul class="did" id="did"></ul><p class="note">A sample report with made-up numbers. Each bar has its own scale.</p>',
+  geth='What we do each month',
+  get=[('Updates', 'New products, prices, photos and holiday hours.'), ('New pages', 'For things people search for or keep asking about.'), ('Small fixes', 'Broken links, slow pages and anything that looks odd on a new phone.'), ('Reviews', 'A gentle nudge to happy customers, and help with replies.'), ('Renewals', 'We remind you before your domain or hosting runs out.'), ('One-page report', 'Visits, enquiries, what we did and what is next.')],
+  steps=[('Agree the list', 'What you need each month, at a fixed price.'), ('Send things as they come', 'A WhatsApp message with a photo is enough.'), ('We update', 'And check that it looks right on phones.'), ('Read the report', 'One page at the end of the month.')],
+  tips=[('Old prices cost sales', 'Nothing annoys a customer like a price that is not true any more.'), ('Holiday hours matter', 'A closed shutter after a long drive is a lost customer. Update your hours before each festival.'), ('Know your renewal date', 'If your domain lapses, your website and email can stop, and someone else may buy it.')],
+  faq=[('Is there a long contract?', 'We agree the notice period with you in writing before we start. Your website stays yours if you leave.'), ('You did not build my website. Can you still look after it?', 'Often, yes. We check how it is built first, then tell you what we can and cannot do.'), ('What if I need nothing one month?', 'We still check that everything works and send the report. If it keeps happening, you may need a smaller plan.'), ('Can I see the numbers myself?', 'Yes. Search Console and your profile are in your name, so you can look whenever you like.')],
+  pairs=['websites', 'local-seo', 'cards-and-print']),
+]
+
+home = (ROOT / 'index.html').read_text()
+nav = re.search(r'<nav id="nav".*?</nav>', home, re.S)[0]
+foot = re.search(r'<footer.*?</footer>', home, re.S)[0]
+cards = {m[1]: m[0] for m in re.finditer(r'<article class="po[^>]*>(?:(?!</article>).)*?href="services/([\w-]+)/".*?</article>', home, re.S)}
+assert len(cards) == len(PAGES) == 7, (len(cards), len(PAGES))
+UP = '../../'
+
+def rel(s):
+    s = re.sub(r'href="#top"', f'href="{UP}"', s)
+    s = re.sub(r'href="#(\w+)"', rf'href="{UP}#\1"', s)
+    return s.replace('href="services/', f'href="{UP}services/').replace('back to top', 'home')
+
+foot = re.sub(r'<button class="ruin".*?</button>', '', foot)
+
+for p in PAGES:
+    here = f'{SITE}services/{p["slug"]}/'
+    e = html.escape
+    ask = f'{UP}?need={p["need"]}#hello'
+    n = rel(nav).replace(f'href="{UP}#hello" data-want>Start my website', f'href="{ask}">{p["cta"]}').replace(f'services/{p["slug"]}/"', f'services/{p["slug"]}/" aria-current="page"')
+    n = n.replace('fill="#3a0716"', 'fill="currentColor"', 1)
+    ld = [{'@context': 'https://schema.org', '@type': 'Service', 'name': p['title'], 'description': p['desc'], 'url': here, 'provider': {'@type': 'ProfessionalService', 'name': 'Phataphat', 'url': SITE, 'telephone': '+918653157139'}},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': p['name'], 'item': here}]}]
+    pairs = ''.join(re.sub(r'<button type="button" class="add".*?</button>', '', rel(cards[s])).replace('po wide', 'po') for s in p['pairs'])
+    out = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Written by tools/build-services.py. Edit that file, not this one. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(p["title"])} | Phataphat</title>
+<meta name="description" content="{e(p["desc"])}">
+<link rel="canonical" href="{here}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{here}">
+<meta property="og:title" content="{e(p["h1"])} | Phataphat">
+<meta property="og:description" content="{e(p["desc"])}">
+<meta property="og:image" content="{SITE}img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{p["b"]}">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="icon" href="{UP}img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="{UP}fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{UP}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{UP}css/style.css?v={V}">
+<link rel="stylesheet" href="{UP}css/service.css?v={V}">
+</head>
+<body class="sv" data-demo="{p["demo"]}" style="--b:{p["b"]};--c:{p["c"]}">
+<a class="skip" href="#main">Skip to content</a>
+{n}
+
+<header class="sh" id="top"><div class="shin">
+  <div>
+    <p class="crumb"><a href="{UP}#services">All services</a></p>
+    <h1>{p["h1"]}</h1>
+    <p class="lead">{p["lead"]}</p>
+    <div class="go"><a class="btn" href="{ask}">{p["cta"]}</a><a data-wa="{e(p["wa"])}" href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+  </div>
+  <div class="demo">{p["panel"]}</div>
+</div></header>
+
+<main id="main">
+<section class="band"><div class="in"><h2>{p["geth"]}</h2><div class="get">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in p["get"])}</div></div></section>
+<section class="band blush"><div class="in"><h2>How it goes</h2><ol class="path">{"".join(f'<li style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(p["steps"]))}</ol></div></section>
+<section class="band tips"><div class="in"><h2>Good to know, whoever you hire</h2><ul>{"".join(f"<li><strong>{t}</strong>{d}</li>" for t, d in p["tips"])}</ul></div></section>
+<section class="band"><div class="in qa"><h2>Fair questions</h2><div>{"".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(p["faq"]))}</div></div></section>
+<section class="band blush"><div class="in"><h2>Goes well with</h2><div class="pairs">{pairs}</div></div></section>
+<section class="band dark last"><h2>Ready when you are</h2><p>Tell us what you need and you get a fixed price in writing before any work starts.</p><div class="go"><a class="btn hot" href="{ask}">{p["cta"]}</a><a class="btn line" data-wa="{e(p["wa"])}" href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+</main>
+{rel(foot)}
+
+<div class="dock" id="dock"><a class="btn hot" href="{ask}">{p["cta"]}</a><a class="btn line" href="tel:+918653157139">Call</a></div>
+<script src="{UP}js/common.js?v={V}"></script>
+<script src="{UP}js/service.js?v={V}"></script>
+</body>
+</html>
+'''
+    d = ROOT / 'services' / p['slug']
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(out)
+
+urls = [SITE] + [f'{SITE}services/{p["slug"]}/' for p in PAGES]
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+print('Wrote', len(PAGES), 'pages and sitemap.xml')

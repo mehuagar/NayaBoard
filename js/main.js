@@ -1,15 +1,10 @@
 {
 // The firm's WhatsApp number, with country code and no plus sign.
-const WHATSAPP='918653157139';
+const WHATSAPP='918653157139'; // also in js/service.js
 const $=i=>document.getElementById(i),on=(i,e,f)=>$(i).addEventListener(e,f),all=q=>[...document.querySelectorAll(q)];
 const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Navigation */
-const menu=o=>{$('links').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
-on('burger','click',()=>menu(!$('links').classList.contains('open')));
-on('links','click',()=>menu(false));
-addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-document.addEventListener('click',e=>{if(!e.target.closest('nav'))menu(false)});
 let heroIn=true,helloIn=false;
 const dock=()=>$('dock').classList.toggle('on',!heroIn&&!helloIn);
 new IntersectionObserver(([e])=>{heroIn=e.isIntersecting;$('nav').classList.toggle('off',!heroIn);dock()},{rootMargin:'-80px 0px 0px'}).observe($('top'));
@@ -118,20 +113,14 @@ on('jobs','change',climb);on('r-biz','input',()=>{$('q-biz').value=$('r-biz').va
 const needs=all('[name=need]');
 function text(){const nd=needs.filter(x=>x.checked).map(x=>x.value),n=val('q-name'),b=val('q-biz'),s=val('q-sell'),t=val('q-town');
  return `Hello! I'm ${n}${b?' from '+b:''}.`+(s?` We sell ${s}${t?' in '+t:''}.`:t?` We are in ${t}.`:'')+(nd.length?` We need ${nd.length>1?nd.slice(0,-1).join(', ')+' and '+nd.at(-1):nd[0]}.`:'')}
-function link(){const n=needs.filter(x=>x.checked).length;all('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',$(b.dataset.pick).checked));$('pk').textContent=n?`${n} picked. We will price ${n>1?'them together':'it for you'}.`:'Nothing picked yet. Tap a card.';
+function link(){const n=needs.filter(x=>x.checked).length;all('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',$(b.dataset.pick).checked));$('pk').textContent=n?`${n} picked. We will price ${n>1?'them together':'it for you'}.`:'Nothing picked yet. Tap a plus to add a service.';
  $('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text())}`}
 all('[data-need]').forEach(a=>a.addEventListener('click',()=>{$(a.dataset.need).checked=true;link()}));
 const ok=()=>{if(val('q-name'))return true;$('msg').textContent='Add your name so we know who is writing.';$('q-name').focus();return false};
 on('f','input',link);on('f','submit',e=>e.preventDefault());on('wa','click',e=>{if(!ok())e.preventDefault()});
 on('cp','click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(text());$('msg').textContent='Message copied.'}catch{$('msg').textContent='Copying was blocked. Use Open in WhatsApp instead.'}});
 
-/* The logo's eyes follow the pointer */
-const eyes=all('.eyes');addEventListener('pointermove',e=>{for(const s of eyes){const r=s.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*.65,d=Math.hypot(x,y)||1,k=Math.min(3.6,d/22);for(const p of s.querySelectorAll('.pu'))p.style.transform=`translate(${x/d*k-2}px,${y/d*k}px)`}},{passive:true});
-
-/* Closing name stretches towards the pointer */
-$('end').innerHTML=[...'PHATAPHAT'].map((c,i)=>`<span style="--n:${i}">${c}</span>`).join('');const letters=[...$('end').children];
-on('end','pointermove',e=>{const mid=letters.map(l=>{const r=l.getBoundingClientRect();return r.left+r.width/2});letters.forEach((l,i)=>l.style.fontStretch=Math.max(50,120-Math.abs(e.clientX-mid[i])/innerWidth*260)+'%')});
-on('end','pointerleave',()=>letters.forEach(l=>l.style.fontStretch=''));
-
 dress();tiles();heat();climb();link();
+// Links from the service pages arrive with a service already picked, such as ?need=n2#hello
+const asked=new URLSearchParams(location.search).get('need');if(needs.some(x=>x.id===asked)){$(asked).checked=true;link()}
 }
