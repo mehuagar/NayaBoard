@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes services/*/index.html and sitemap.xml.
+"""Writes services/*/index.html, about/index.html and sitemap.xml.
 
 The menu, footer and card artwork are copied from index.html, so after changing
 those there, or any wording below, run:  python3 tools/build-services.py
@@ -32,6 +32,31 @@ EXTRA = {
 <article><img src="../../img/cubes.webp" width="1290" height="806" loading="lazy" alt="Elemental Cubes title art with laboratory toys"><h3>Elemental Cubes</h3><p class="kind">Mehul Agarwal and a teammate</p><p>Chemistry taught with small smart blocks. Bring two elements together to see whether they react, then try the next pair.</p><a class="to" href="https://mehul-portfolio-iupui.webflow.io/projects/elemental-cubes" target="_blank" rel="noopener">Read the case study</a></article>
 </div><p class="credit">Mehul founded Phataphat. He was a product designer at Dyte from 2021 to 2023 and at Lightmatter in 2024, where he set up the company’s design system. That work was done as part of those teams, and they are not Phataphat clients.</p></div></section>''',
 }
+
+def flat(f, w, h, alt, cap):
+    return f'<figure><img src="../../img/3d/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
+MADE = '<p class="fine">Hawa &amp; Sons is a shop we made up to show how we work.</p>'
+
+EXTRA['logo-and-branding'] = '<section class="band"><div class="in"><div class="head"><h2>One logo, every job</h2><p>A logo spends little time on a big white page. This is where yours will really live.</p></div><div class="uses">' + flat('l-stamp', 900, 675, 'The logo as a round red rubber stamp', '<strong>On a stamp.</strong> One colour, a bit wonky, still clear.') + flat('l-chat', 900, 675, 'The logo as a small round photo in a list of chats', '<strong>On WhatsApp.</strong> Easy to spot between the cousins and the building society.') + flat('l-bill', 900, 675, 'The logo at the top of a printed bill', '<strong>On a bill.</strong> The page your customers keep.') + flat('l-tab', 900, 675, 'The logo in a browser tab', '<strong>In a browser tab.</strong> Tiny, and still a fan.') + '</div>' + MADE + '</div></section>'
+EXTRA['cards-and-print'] = '<section class="band"><div class="in"><div class="head"><h2>Take a closer look</h2><p>The same pieces, laid flat, the way you would check them before printing.</p></div><div class="proofs"><div>' + flat('f-cardf', 900, 514, 'Front of a blue visiting card with the shop’s logo', '<strong>Card, front.</strong> Only the name, so it is the name they remember.') + flat('f-cardb', 900, 514, 'Back of a yellow visiting card with a name, the services and an address', '<strong>Card, back.</strong> Who, what and where.') + '</div>' + flat('f-pam', 800, 1131, 'Pamphlet front with a drawing of a table fan and the words Too hot to think?', '<strong>Pamphlet, front.</strong> One question, one picture.') + flat('f-pam2', 800, 1131, 'Pamphlet back with a table matching rooms to fans', '<strong>Pamphlet, back.</strong> Useful enough to keep on the fridge.') + '</div>' + MADE + '</div></section>'
+EXTRA['presentations'] = '<section class="band"><div class="in"><div class="head"><h2>A whole pitch in four slides</h2><p>Why now, what we do, and what we want you to say yes to.</p></div><div class="uses deck">' + flat('f-sl1', 1000, 563, 'Title slide: Our plan for a hot summer', '<strong>Open</strong> with the subject, not the company history.') + flat('f-sl2', 1000, 563, 'Bar chart slide: Summer starts in March. So do we.', '<strong>Prove it</strong> with one chart and one conclusion.') + flat('f-sl3', 1000, 563, 'Three boxes: Sell, Fit and Fix', '<strong>Explain</strong> it in words a tired person can follow.') + flat('f-sl4', 1000, 563, 'Closing slide: Fewer hot afternoons. Open a second shop in Benachity by April.', '<strong>Ask</strong> for something exact, with a date.') + '</div>' + MADE + '</div></section>'
+EXTRA['monthly-care'] = '''<section class="band"><div class="in talk"><div><h2>An update is one message away</h2><p>No login to remember and no form to fill in. Send it the way you would tell a colleague, and we do the rest.</p><p class="fine">A made-up chat, to show how it works.</p></div><div class="chat"><p class="you">Table fans are ₹1,450 now. New photo also</p><p class="you pic"><img src="../../img/3d/care.webp" width="1000" height="1000" loading="lazy" alt="A photo of an orange table fan next to a calendar"></p><p class="us">Got it. Should the old price show as crossed out, or go completely?</p><p class="you">Remove it</p><p class="us">Done. The new price and photo are live. Please check it on your phone.</p><p class="you">Looks good 👍</p></div></div></section>'''
+EXTRA['local-seo'] += '''
+<section class="band"><div class="in"><div class="head"><h2>Two real listings we wrote</h2><p>From the websites we built for a showroom and a steel plant, both in Durgapur.</p></div><div class="hits"><a class="hit" href="https://udaipurtiles.in/" target="_blank" rel="noopener"><small>udaipurtiles.in</small><strong>Tiles Showroom in Durgapur: Tiles &amp; Bathware | Udaipur Tiles</strong><p>What it is, where it is, what it sells, and only then the name.</p></a><a class="hit" href="https://bhagatjeesteels.com/" target="_blank" rel="noopener"><small>bhagatjeesteels.com</small><strong>Structural Steel Manufacturer in Durgapur | Bhagat Jee Steels</strong><p>“Manufacturer” is there on purpose. Buyers search for it to skip the traders.</p></a></div></div></section>'''
+
+# What to have ready, and what changes the price
+READY = {
+ 'websites': (['A list of what you sell', 'Photos of your shop, work or products', 'Your phone number, address and opening hours', 'Your logo, if you have one', 'Your domain name, if you already own one'], ['How many pages you need', 'Whether you sell online or only take enquiries', 'How much of the writing and photography is ready', 'Whether you need more than one language']),
+ 'logo-and-branding': (['Your business name, spelt exactly as it should appear', 'One line on what you sell and to whom', 'Two or three brands whose look you like', 'Where the logo will be used first', 'Your old logo, if you have one'], ['Whether we start fresh or improve an old logo', 'How much you need beyond the logo itself', 'How many items you want designed along with it']),
+ 'cards-and-print': (['Names, numbers and addresses, checked twice', 'Your logo file, or a clear photo of it', 'How many copies you need', 'The date you need them by', 'A card or pamphlet you like, if you have one'], ['How many copies you print', 'The paper and the finish', 'The size, and whether both sides are printed', 'How soon you need it']),
+ 'ui-ux-design': (['One sentence on what the app helps people do', 'Who uses it, and where they get stuck', 'Screenshots or rough sketches, however messy', 'Whether it is for phones, computers or both', 'Your developer’s contact, if you have one'], ['How many screens there are', 'How clear the steps are before we begin', 'Whether we test it with real people', 'How detailed the notes for your developers must be']),
+ 'local-seo': (['Your exact business name, address and phone number', 'The towns or areas you serve', 'The main things you sell, most important first', 'Whether you already have a Google Business Profile', 'Your website address, if you have one'], ['How many products and areas need their own page', 'The state of your website today', 'How many others compete for the same searches', 'Whether you want a one-time fix or monthly work']),
+ 'presentations': (['Who will be in the room', 'The one thing you want them to say yes to', 'Your facts and numbers', 'Old slides or documents, however messy', 'The date of the meeting'], ['How many slides you need', 'Whether the story is clear or needs working out', 'How many charts and diagrams there are', 'How soon the meeting is']),
+ 'monthly-care': (['Your website address', 'Who built it, and with what, if you know', 'What changes most often: prices, photos or offers', 'One person who can approve changes', 'New photos, whenever you take them'], ['How many updates you need in a month', 'Whether you want new pages as well', 'Whether local SEO is included', 'How your website was built']),
+}
+def ready(p):
+    need, price = READY[p['slug']]
+    return f'''<div class="in rdy"><div><h2>What to have ready</h2><p class="sub">Tick what you already have. Missing something? Start anyway, and we will help you get the rest.</p><div class="ticks" id="ticks" data-wa="{html.escape(p["wa"])}">{"".join(f'<label><input type="checkbox" value="{html.escape(n)}"><span>{n}</span></label>' for n in need)}</div><div class="tsend"><p id="tn" role="status">0 of {len(need)} ready</p><a class="btn" id="ts" href="https://wa.me/918653157139" target="_blank" rel="noopener">Send this list on WhatsApp</a></div></div><div class="cost"><h2>What decides the price</h2><ul>{"".join(f"<li>{x}</li>" for x in price)}</ul><p>We ask about these first. Then you get one fixed price in writing, and nothing starts until you agree to it.</p></div></div>'''
 
 PAGES = [
  dict(slug='websites', need='n1', demo='websites', name='Websites', b='#3a0716', c='#ffc6da',
@@ -137,13 +162,17 @@ home = (ROOT / 'index.html').read_text()
 nav = re.search(r'<nav id="nav".*?</nav>', home, re.S)[0]
 foot = re.search(r'<footer.*?</footer>', home, re.S)[0]
 cards = {m[1]: m[0] for m in re.finditer(r'<article class="po[^>]*>(?:(?!</article>).)*?href="services/([\w-]+)/".*?</article>', home, re.S)}
+cases = re.search(r'<div class="cases">.*?</article>\s*</div>', home, re.S)[0]
 assert len(cards) == len(PAGES) == 7, (len(cards), len(PAGES))
 UP = '../../'
 
-def rel(s):
+def rel(s, UP=UP):
     s = re.sub(r'href="#top"', f'href="{UP}"', s)
     s = re.sub(r'href="#(\w+)"', rf'href="{UP}#\1"', s)
+    s = s.replace('href="about/"', f'href="{UP}about/"')
     return s.replace('src="img/', f'src="{UP}img/').replace('href="services/', f'href="{UP}services/').replace('back to top', 'home')
+
+EXTRA['websites'] = f'<section class="band"><div class="in"><div class="head"><h2>Websites we have built</h2><p>All live. Open them on your phone and be strict.</p></div>{rel(cases)}</div></section>'
 
 for p in PAGES:
     here = f'{SITE}services/{p["slug"]}/'
@@ -191,13 +220,14 @@ for p in PAGES:
 </div></header>
 
 <main id="main">
-{EXTRA.get(p["slug"], "")}
-<section class="band{" blush" if p["slug"] in EXTRA else ""}"><div class="in"><h2>{p["geth"]}</h2><div class="kit{" kw" if SHOW[p["slug"]][1] > SHOW[p["slug"]][2] else ""}">{show(p["slug"])}<div class="get">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in p["get"])}</div></div></div></section>
-<section class="band{"" if p["slug"] in EXTRA else " blush"}"><div class="in"><h2>How it goes</h2><ol class="path">{"".join(f'<li style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(p["steps"]))}</ol></div></section>
+{EXTRA[p["slug"]]}
+<section class="band blush"><div class="in"><h2>{p["geth"]}</h2><div class="kit{" kw" if SHOW[p["slug"]][1] > SHOW[p["slug"]][2] else ""}">{show(p["slug"])}<div class="get">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in p["get"])}</div></div></div></section>
+<section class="band"><div class="in"><h2>How it goes</h2><ol class="path">{"".join(f'<li style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(p["steps"]))}</ol></div></section>
+<section class="band blush">{ready(p)}</section>
 <section class="band tips"><div class="in"><h2>Good to know, whoever you hire</h2><ul>{"".join(f"<li><strong>{t}</strong>{d}</li>" for t, d in p["tips"])}</ul></div></section>
 <section class="band"><div class="in qa"><h2>Common questions</h2><div>{"".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(p["faq"]))}</div></div></section>
 <section class="band blush"><div class="in"><h2>Goes well with</h2><div class="pairs">{pairs}</div></div></section>
-<section class="band dark last"><h2>Ready when you are</h2><p>Tell us what you need and you get a fixed price in writing before any work starts.</p><div class="go"><a class="btn hot" href="{ask}">{p["cta"]}</a><a class="btn line" data-wa="{e(p["wa"])}" href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="band dark last"><h2>Ready when you are</h2><p>Tell us what you need and you get a fixed price in writing before any work starts. You will be working with Mehul Agarwal, founder of Elara. <a href="{UP}about/">Read about us</a></p><div class="go"><a class="btn hot" href="{ask}">{p["cta"]}</a><a class="btn line" data-wa="{e(p["wa"])}" href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
 </main>
 {rel(foot)}
 
@@ -211,6 +241,113 @@ for p in PAGES:
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(out)
 
-urls = [SITE] + [f'{SITE}services/{p["slug"]}/' for p in PAGES]
+# ---------- About page
+AUP = '../'
+LI = 'https://www.linkedin.com/in/mehul-agarwal-4b484717a/'
+STORY = [
+ ('School in Durgapur', '2006 to 2018', 'Twelve years of it, in the same town as our first two client websites.'),
+ ('Computer science at VIT, Vellore', '2018 to 2022', 'So he knows how a website is built, as well as how it should look.'),
+ ('Product designer at Dyte, Bengaluru', '2021 to 2023', 'He led the redesign of its developer portal after talking to more than 25 developers, and built its design system.'),
+ ('Master’s in Human-Computer Interaction, Indiana University', '2023 to 2025', 'Two years of studying how people use technology, and where they give up.'),
+ ('Product designer at Lightmatter, USA', '2024', 'He set up the company’s design system.'),
+ ('Founder of Elara', 'Now', 'An AI personal stylist, with an app for shoppers and a version for online stores.'),
+]
+HOLD = [
+ ('The price is fixed, in writing', 'You approve it before we start. If you ask for something extra later, we agree a price for that first.'),
+ ('A draft in 48 hours', 'For websites, counted from when we have your product list, photos and contact details.'),
+ ('It all belongs to you', 'The domain, files and accounts are in your name. If you leave, they leave with you.'),
+ ('Nothing prints without your yes', 'You check every word and number on a final proof before it goes to the printer.'),
+ ('No promises about being number one', 'Nobody controls search rankings. We do the work and show you the clicks and enquiries.'),
+ ('Made-up things are labelled', 'Hawa &amp; Sons and Roy Electricals on this website are our inventions, and we say so.'),
+]
+ld = {'@context': 'https://schema.org', '@type': 'AboutPage', 'url': SITE + 'about/', 'mainEntity': {'@type': 'ProfessionalService', 'name': 'Phataphat', 'url': SITE, 'telephone': '+918653157139', 'founder': {'@type': 'Person', 'name': 'Mehul Agarwal', 'sameAs': [LI], 'jobTitle': 'Founder and designer'}}}
+an = rel(nav, AUP).replace('href="../about/"', 'href="../about/" aria-current="page"')
+desc = 'Phataphat designs websites, logos and print for local businesses. Meet Mehul Agarwal, who runs it, see why he started it and what you can hold us to.'
+about = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Written by tools/build-services.py. Edit that file, not this one. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us: Who Runs Phataphat, and Why | Phataphat</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}about/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}about/">
+<meta property="og:title" content="Good shops deserve good websites | About Phataphat">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{SITE}img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc6da">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v={V}">
+<link rel="stylesheet" href="../css/service.css?v={V}">
+</head>
+<body class="ab">
+<a class="skip" href="#main">Skip to content</a>
+{an}
+
+<header class="ah" id="top"><div class="in">
+  <h1>Good shops deserve good websites</h1>
+  <p>Phataphat designs logos, print and websites for local businesses, and explains all of it in plain words.</p>
+</div><div class="in"><img src="../img/3d/desk.webp" width="1800" height="1000" fetchpriority="high" alt="A desk with a sketchbook of our logo, a cut-out letter p, colour samples, a pencil, a phone and a glass of chai"></div></header>
+
+<main id="main">
+<section class="band" id="why"><div class="in who">
+  <h2>Why we started</h2>
+  <div>
+    <p class="big">Many good businesses look smaller online than they really are.</p>
+    <p>The sweets are gone by noon. The mechanic has a queue. The tailor knows every customer by name. Then somebody new looks them up on a phone and finds an old page, a wrong number or nothing at all.</p>
+    <p>Large companies have whole teams to stop that from happening. A family business usually gets a ready-made template, or a quote full of words nobody explains.</p>
+    <p>Mehul loves this craft and has practised it inside technology companies in India and the United States. He started Phataphat to put the same care into the businesses around the corner.</p>
+  </div>
+</div></section>
+
+<section class="band blush" id="who"><div class="in">
+  <div class="head"><h2>Who runs it</h2><p>Mehul Agarwal, founder and designer. This is how he got here.</p></div>
+  <ol class="life">{"".join(f'<li><span>{w}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for t, w, d in STORY)}</ol>
+  <div class="after"><p>Away from the screen it is cricket, Formula 1 and Hindi films, so feel free to start there.</p><a class="btn line" href="{LI}" target="_blank" rel="noopener">Mehul on LinkedIn</a></div>
+</div></section>
+
+<section class="band dark" id="promises"><div class="in">
+  <div class="head"><h2>What you can hold us to</h2><p>Save this page. If we ever forget one of these, send it back to us.</p></div>
+  <div class="hold6">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in HOLD)}</div>
+</div></section>
+
+<section class="band" id="check"><div class="in who">
+  <h2>We are new, so please check us</h2>
+  <div>
+    <p class="big">Phataphat is a new name. The work behind it is not. Here is how to find out for yourself, before you spend anything.</p>
+    <ol class="chk">
+      <li><h3>Open the websites we built</h3><p>Use your own phone and your own patience. Try <a href="https://udaipurtiles.in/" target="_blank" rel="noopener">udaipurtiles.in</a>, <a href="https://bhagatjeesteels.com/" target="_blank" rel="noopener">bhagatjeesteels.com</a> and <a href="https://joinelara.com/" target="_blank" rel="noopener">joinelara.com</a>.</p></li>
+      <li><h3>Look Mehul up</h3><p>His studies and past jobs are on <a href="{LI}" target="_blank" rel="noopener">LinkedIn</a>.</p></li>
+      <li><h3>Ask an awkward question</h3><p>Call <a href="tel:+918653157139">+91 86531 57139</a> and ask what we would not do for you. The answer will tell you a lot.</p></li>
+      <li><h3>Compare our price</h3><p>You get ours in writing. Take your time and show it to someone you trust.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band blush" id="help"><div class="in who">
+  <h2>Who else is involved</h2>
+  <div><p class="big">Printing is done by vendors we work with.</p><p>Cards, pamphlets, banners and boards are designed by us and printed by them. We place the order, check it against the proof you approved and deal with them if anything is wrong, so you only have to talk to us.</p></div>
+</div></section>
+
+<section class="band dark last"><h2>Tell us about your shop</h2><p>What you sell, who buys it, and what you wish more people knew. That is enough to begin.</p><div class="go"><a class="btn hot" href="../#hello">Start with one sentence</a><a class="btn line" href="tel:+918653157139">Call us</a></div></section>
+</main>
+{rel(foot, AUP)}
+
+<div class="dock" id="dock"><a class="btn hot" href="../#hello">Start my website</a><a class="btn line" href="tel:+918653157139">Call</a></div>
+<script src="../js/common.js?v={V}"></script>
+<script src="../js/service.js?v={V}"></script>
+</body>
+</html>
+'''
+(ROOT / 'about').mkdir(exist_ok=True)
+(ROOT / 'about' / 'index.html').write_text(about)
+
+urls = [SITE, SITE + 'about/'] + [f'{SITE}services/{p["slug"]}/' for p in PAGES]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-print('Wrote', len(PAGES), 'pages and sitemap.xml')
+print('Wrote', len(PAGES), 'service pages, the about page and sitemap.xml')

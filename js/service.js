@@ -30,5 +30,10 @@ slides(){let i=0,g=false;const S=$('deckd').children,show=()=>{[...S].forEach((s
 care(){const D={oct:[310,18,7,['Added the Diwali lights page','Replaced six product photos','Asked nine customers for reviews']],nov:[365,24,9,['Wrote a guide on choosing fans','Fixed two slow pages','Updated the holiday hours']],dec:[420,31,12,['Added LED panel lights','New photos of the shopfront','Renewed the domain']]},B=[450,45,20];
  const run=v=>{const d=D[v];['k1','k2','k3'].forEach((k,i)=>$(k).textContent=d[i]);['h1','h2','h3'].forEach((k,i)=>$(k).style.width=d[i]/B[i]*100+'%');$('did').replaceChildren(...d[3].map(t=>{const l=document.createElement('li');l.textContent=t;return l}))};seg('k-seg',run);run('dec')}
 };
-demos[document.body.dataset.demo]();
+demos[document.body.dataset.demo]?.();
+
+/* What to have ready: ticks become a WhatsApp message */
+const T=$('ticks');if(T){const box=[...T.querySelectorAll('input')],low=x=>x[0].toLowerCase()+x.slice(1),run=()=>{const a=box.filter(x=>x.checked).map(x=>low(x.value)),b=box.filter(x=>!x.checked).map(x=>low(x.value));
+ $('tn').textContent=b.length?`${a.length} of ${box.length} ready`:'All ready. Send it over.';
+ $('ts').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(T.dataset.wa+(a.length?'\n\nI have ready:\n- '+a.join('\n- '):'')+(a.length&&b.length?'\n\nStill to find:\n- '+b.join('\n- '):''))}`};T.addEventListener('change',run);run()}
 }
