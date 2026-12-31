@@ -1,0 +1,110 @@
+{
+// The firm's WhatsApp number, with country code and no plus sign.
+const WHATSAPP='918653157139';
+const $=i=>document.getElementById(i),on=(i,e,f)=>$(i).addEventListener(e,f),all=q=>[...document.querySelectorAll(q)];
+const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Navigation */
+const menu=o=>{$('links').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
+on('burger','click',()=>menu(!$('links').classList.contains('open')));
+on('links','click',()=>menu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))menu(false)});
+let heroIn=true,helloIn=false;
+const dock=()=>$('dock').classList.toggle('on',!heroIn&&!helloIn);
+new IntersectionObserver(([e])=>{heroIn=e.isIntersecting;$('nav').classList.toggle('off',!heroIn);dock()},{rootMargin:'-80px 0px 0px'}).observe($('top'));
+new IntersectionObserver(([e])=>{helloIn=e.isIntersecting||e.boundingClientRect.top<0;dock()}).observe($('hello'));
+
+/* Hero: fit the headline, drag the line */
+const hero=$('top'),rest=()=>parseFloat(getComputedStyle(hero).getPropertyValue('--rest'));
+function fit(){if(root.classList.contains('bad'))return;
+ const say=document.querySelector('.say'),c=getComputedStyle(say),w=say.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),b=$('big');
+ b.style.fontSize='100px';b.style.fontSize=Math.min(100*w/b.getBoundingClientRect().width,hero.clientHeight*.2)+'px'}
+const setX=v=>{v=Math.max(0,Math.min(100,v));hero.style.setProperty('--x',v+'%');$('sp').value=v};
+let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;fit();if(!root.classList.contains('bad'))setX(rest())}});
+on('sp','input',e=>setX(+e.target.value));
+let touched=false;
+on('bar','pointerdown',e=>{e.preventDefault();touched=true;const b=$('bar'),r=hero.getBoundingClientRect();b.setPointerCapture(e.pointerId);
+ const mv=e=>setX((e.clientX-r.left)/r.width*100),up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up)};
+ b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
+setX(rest());fit();document.fonts.ready.then(fit);
+if(!calm){const a=rest(),t0=performance.now()+1100;requestAnimationFrame(function f(t){if(touched)return;const k=(t-t0)/1300;if(k<1){if(k>0)setX(a+Math.sin(k*Math.PI)*6);requestAnimationFrame(f)}else setX(a)})}
+
+/* Ruin and repair */
+function ruin(){touched=true;const go=()=>{const o=root.classList.toggle('bad');setX(o?100:rest());scrollTo({top:0,behavior:'instant'});if(!o)fit()};
+ if(document.startViewTransition&&!calm)document.startViewTransition(go);else go()}
+all('[data-ruin]').forEach(b=>b.addEventListener('click',ruin));
+
+/* Brand sampler: one set of variables dresses every item */
+const looks={bold:['Bold','Anybody,"Arial Black",sans-serif',900,'115%','-.02em','none',1],classic:['Classic','"DM Serif Display",Georgia,serif',400,'100%','0','none',1.16],fresh:['Friendly','Fredoka,"Trebuchet MS",sans-serif',600,'100%','-.01em','none',1.14],premium:['Premium','"Tenor Sans",Optima,sans-serif',400,'100%','.1em','uppercase',.84]};
+const hues=[['Tomato','#d23a1a','#fff','#fdeae4','#ffc24a'],['Green','#17523f','#fff','#e6f1ea','#f0b944'],['Blue','#1d49d6','#fff','#e4ecff','#ffd84d'],['Plum','#6a1f5c','#fff','#f7e6f3','#ff9f7a'],['Black','#1c1a1e','#f6efe4','#eeebe6','#d9b27c']];
+let look='bold',hue=0;const scene=$('scene'),val=i=>$(i).value.trim();
+function dress(){const L=looks[look],H=hues[hue],n=val('t-name')||'Your business',d=val('t-do')||'What you do',t=val('t-town')||'Your town',set=(k,v)=>scene.style.setProperty(k,v),long=x=>Math.max(...x.split(/\s+/).map(w=>w.length));
+ scene.dataset.look=look;[['--f',L[1]],['--fw',L[2]],['--fs',L[3]],['--ls',L[4]],['--tt',L[5]],['--m',H[1]],['--on',H[2]],['--p',H[3]],['--a',H[4]]].forEach(x=>set(...x));
+ set('--k',L[6]*Math.min(1,14/n.length,10/long(n)));set('--k2',L[6]*Math.min(1,7/long(d),17/d.length));
+ const ini=n.split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).slice(0,2).map(w=>[...w][0]).join('')||'B',url=(n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'')||'yourbusiness')+'.in',put=(a,x)=>scene.querySelectorAll(`[data-${a}]`).forEach(e=>e.textContent=x);
+ put('i',ini);put('n',n);put('l',`${d}, ${t}`);put('d',d);put('t',`In ${t}. Open today.`);put('u',url);put('a',`${t}. Visit us at ${url}`);
+ for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.k===look);for(const b of $('dots').children)b.setAttribute('aria-pressed',+b.dataset.k===hue)}
+$('looks').innerHTML=Object.entries(looks).map(([k,l])=>`<button type="button" data-k="${k}" style='font-family:${l[1]};font-weight:${l[2]}'>${l[0]}</button>`).join('');
+$('dots').innerHTML=hues.map((h,i)=>`<button type="button" data-k="${i}" aria-label="${h[0]}" style="--d:${h[1]}"></button>`).join('');
+on('looks','click',e=>{const b=e.target.closest('button');if(b){look=b.dataset.k;dress()}});
+on('dots','click',e=>{const b=e.target.closest('button');if(b){hue=+b.dataset.k;dress()}});
+on('mixup','click',()=>{const other=(a,x)=>{const o=a.filter(y=>y!==x);return o[Math.random()*o.length|0]};look=other(Object.keys(looks),look);hue=other([0,1,2,3,4],hue);dress()});
+on('t-name','input',()=>{const x=$('t-name').value;$('r-biz').value=x;$('q-biz').value=x;dress();climb();link()});
+on('t-do','input',()=>{$('q-sell').value=$('t-do').value;dress();climb();link()});
+on('t-town','input',()=>{$('q-town').value=$('t-town').value;dress();climb();link()});
+on('want','click',()=>{for(const i of['n1','n2','n3'])$(i).checked=true;link()});
+
+/* Udaipur Tiles: swap two tiles at a time */
+let order=[...Array(12).keys()],sel=-1;const laid=()=>order.every((n,i)=>n===i);
+function tiles(){$('tl').classList.toggle('mix',!laid());$('mix').textContent=laid()?'Shuffle them':'Lay them for me';$('tl').innerHTML=order.map((n,i)=>`<button type="button" data-i="${i}" aria-label="Tile ${n+1}" style="--px:${n%4*100/3}%;--py:${(n/4|0)*50}%"></button>`).join('')}
+on('mix','click',()=>{sel=-1;if(laid()){for(let i=11;i>0;i--){const j=Math.random()*i|0;[order[i],order[j]]=[order[j],order[i]]}$('tlo').textContent='Tap two tiles to swap them.'}else{order.sort((a,b)=>a-b);$('tlo').textContent='Done. We are quite good at this.'}tiles()});
+on('tl','click',e=>{const b=e.target.closest('button');if(!b)return;if(laid()){$('tlo').textContent='Shuffle them first.';return}const i=+b.dataset.i;if(sel<0){sel=i;b.classList.add('sel');return}
+ [order[i],order[sel]]=[order[sel],order[i]];sel=-1;tiles();$('tl').children[i].focus({preventScroll:true});if(laid())$('tlo').textContent='Perfectly laid. You could work at the showroom.'});
+
+/* Bhagat Jee Steels: the name expands as it heats */
+const stops=[[0,[190,196,206]],[.33,[190,66,44]],[.7,[255,122,26]],[1,[255,240,205]]];
+function heat(){const c=+$('heat').value,t=(c-25)/1475;let i=0;while(i<2&&t>stops[i+1][0])i++;const [a,x]=stops[i],[b,y]=stops[i+1],k=(t-a)/(b-a),s=$('st').style;
+ s.fontStretch=66+84*t+'%';s.color=`rgb(${x.map((v,j)=>Math.round(v+(y[j]-v)*k))})`;s.textShadow=c>500?`0 0 ${t*46}px rgba(255,106,19,${t*.8})`:'none';$('glow').style.opacity=t*.7;
+ $('ho').textContent=c.toLocaleString('en-IN')+' °C. '+(c<525?'Cold. Drag to the right.':c<1000?'Glowing, and growing.':c<1300?'Hot enough to roll.':c<1450?'Careful now.':'About to melt. So is the headline.')}
+on('heat','input',heat);
+
+/* Elara: outfits for the name, opinions from the stylist */
+on('wear','click',e=>{const b=e.target.closest('button');if(!b)return;$('el').className=b.dataset.w;for(const x of $('wear').children)x.setAttribute('aria-pressed',x===b)});
+const lines=['Lovely choice. Where are you wearing it?','A wedding? Add the gold earrings.','Skip the belt. Trust me.','You already own shoes for this.','Size M. We both know it.','Shall I put it in your bag?'];let li=0;
+on('shopb','click',e=>{const s=$('shop'),r=s.getBoundingClientRect(),key=!e.detail,x=key?r.width/2:e.clientX-r.left,y=key?r.height/2:e.clientY-r.top;s.querySelectorAll('.bub').forEach((b,i,a)=>{if(i<a.length-1)b.remove()});
+ const b=document.createElement('div');b.className='bub';b.textContent=lines[li];b.style.left=Math.min(x,Math.max(8,r.width-262))+'px';b.style.bottom=Math.min(r.height-y,r.height-76)+'px';s.append(b);$('sho').textContent=`“${lines[li]}”`;li=(li+1)%lines.length});
+
+/* The visitor's own clock */
+function tick(){const d=new Date(),h=d.getHours();$('clk').innerHTML=`${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}<small>${h<12?'am':'pm'}</small>`;
+ $('clkt').textContent=h>=21||h<9?'Your shop may be closed. A website is still open.':h<12?'The day has just started. A website is already greeting customers.':h<17?'You are busy with a customer. A website can look after the next one.':'People are home and on their phones. A website meets them there.'}
+tick();setInterval(tick,5000);
+
+/* Search results */
+const jobs=['Say what you sell and where in the title','Claim your Google Business Profile','Give each main product its own page','Make it fast and easy on a phone','Ask happy customers for reviews'],others=[['Business directory','Last updated in 2014'],['A shop two towns away','Open, but not close'],['Somebody’s old blog','“My weekend in 2011”'],['A marketplace page','Out of stock'],['A photo of a menu','Not even the right menu']];
+$('jobs').innerHTML=jobs.map((j,i)=>`<label><input type="checkbox" id="j${i}"><span>${j}</span></label>`).join('');
+$('rk').innerHTML=others.map(o=>`<div><b>${o[0]}</b><small>${o[1]}</small></div>`).join('')+'<div class="me"><b></b><small></small></div>';
+const rows=[...$('rk').children],me=rows.pop();
+function climb(){const n=jobs.filter((j,i)=>$('j'+i).checked).length,pos=5-n,name=val('r-biz')||'Your business',what=val('t-do')||'What you sell',town=val('t-town')||'your town';
+ $('rq').textContent=`${what} in ${town}`.toLowerCase();me.children[0].textContent=name;me.children[1].textContent=$('j0').checked?`${what} in ${town}`:'Home';
+ me.style.transform=`translateY(${pos*64}px)`;rows.forEach((r,i)=>r.style.transform=`translateY(${(i<pos?i:i+1)*64}px)`);
+ $('rko').textContent=n===0?`${name} is at the bottom. Switch on a job.`:n<5?`Up ${n} ${n===1?'place':'places'}. Keep going.`:`${name} is on top. That was five real jobs, no magic.`}
+on('jobs','change',climb);on('r-biz','input',()=>{$('q-biz').value=$('r-biz').value;climb();link()});
+
+/* Enquiry */
+const needs=all('[name=need]');
+function text(){const nd=needs.filter(x=>x.checked).map(x=>x.value),n=val('q-name'),b=val('q-biz'),s=val('q-sell'),t=val('q-town');
+ return `Hello! I'm ${n}${b?' from '+b:''}.`+(s?` We sell ${s}${t?' in '+t:''}.`:t?` We are in ${t}.`:'')+(nd.length?` We need ${nd.length>1?nd.slice(0,-1).join(', ')+' and '+nd.at(-1):nd[0]}.`:'')}
+function link(){$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text())}`}
+all('[data-need]').forEach(a=>a.addEventListener('click',()=>{$(a.dataset.need).checked=true;link()}));
+const ok=()=>{if(val('q-name'))return true;$('msg').textContent='Add your name so we know who is writing.';$('q-name').focus();return false};
+on('f','input',link);on('f','submit',e=>e.preventDefault());on('wa','click',e=>{if(!ok())e.preventDefault()});
+on('cp','click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(text());$('msg').textContent='Message copied.'}catch{$('msg').textContent='Copying was blocked. Use Open in WhatsApp instead.'}});
+
+/* Closing name stretches towards the pointer */
+$('end').innerHTML=[...'NAYABOARD'].map(c=>`<span>${c}</span>`).join('');const letters=[...$('end').children];
+on('end','pointermove',e=>{const mid=letters.map(l=>{const r=l.getBoundingClientRect();return r.left+r.width/2});letters.forEach((l,i)=>l.style.fontStretch=Math.max(50,120-Math.abs(e.clientX-mid[i])/innerWidth*260)+'%')});
+on('end','pointerleave',()=>letters.forEach(l=>l.style.fontStretch=''));
+
+dress();tiles();heat();climb();link();
+}

@@ -16,12 +16,17 @@ Then visit http://localhost:8000.
 
 ## Files
 
-- `index.html`: the whole page. Each section has its styles directly above its HTML, and the script is at the end.
-- `img/`: screenshots of the four live projects.
+- `index.html`: the page content.
+- `css/style.css`: the design. Colours and spacing are set at the top in `:root`.
+- `css/ruined.css`: the deliberately awful look behind the "ruin this one" button.
+- `js/main.js`: all interactions, grouped by section.
+- `img/`: screenshots of the four live projects, the logo mark and the link preview picture.
+- `fonts/`: Anybody, Figtree, Fredoka, DM Serif Display and Tenor Sans, all under the SIL Open Font License.
 
-Fonts load from Google Fonts.
+The site is live at https://mehuagar.github.io/NayaBoard/ and updates whenever `main` changes.
 
-## Before launch
+## Worth knowing
 
-- The WhatsApp number is `const WHATSAPP` in `index.html`. The same number appears as a phone link in the enquiry section, so change both together.
+- The phone number is `WHATSAPP` in `js/main.js` and also appears in `index.html`. Search for `8653157139` and change every match.
+- When a custom domain is added, update the `canonical` and `og:` addresses at the top of `index.html`.
 - Check the promises under the first screen and in the questions section.
