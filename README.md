@@ -1,6 +1,6 @@
-# Bhai Bhai
+# Phataphat
 
-Website for Bhai Bhai: branding, print design, websites and local SEO for small businesses.
+Website for Phataphat: branding, print, websites, UI/UX, presentations and local SEO for small businesses.
 
 A static site with no build step and no dependencies to install.
 

@@ -1,7 +1,7 @@
 /* What the page looks like after someone presses "ruin this one" */
 .bad body{background:#fdfcc0 radial-gradient(#9fd8f0 2px,transparent 2.5px) 0 0/18px 18px;color:#000;font:16px/1.35 "Times New Roman",Times,serif}
 .bad :is(.band,.p,.vow,footer){background:none;color:#000;padding:16px;text-align:center;min-height:0;height:auto;max-height:none;position:static;display:block;border:0;border-bottom:6px ridge #c0c0c0;border-radius:0}
-.bad :is(h1,h2,.p h3,.w h3,.st h3,summary,#el,.logo,#clk){font:700 28px/1.2 "Comic Sans MS","Comic Sans","Chalkboard SE",cursive!important;color:#e00000!important;background:none!important;text-shadow:2px 2px #ff0!important;width:auto;max-width:none;text-decoration:underline;letter-spacing:0;padding:8px;font-stretch:100%!important}
+.bad :is(h1,h2,.p h3,.w h3,.st h3,summary,#el,.logo){font:700 28px/1.2 "Comic Sans MS","Comic Sans","Chalkboard SE",cursive!important;color:#e00000!important;background:none!important;text-shadow:2px 2px #ff0!important;width:auto;max-width:none;text-decoration:underline;letter-spacing:0;padding:8px;font-stretch:100%!important}
 .bad :is(.w h3,.st h3){color:#080!important}.bad summary{font-size:18px!important;color:#808!important;display:block}
 .bad :is(.head,.cl,.pg,.w,.qa,.st,.st li,.ckr,.fc,.fc>div){display:block;background:none;color:#000;box-shadow:none;border-radius:0}
 .bad :is(.cl,.pg,.w,.st li,.qa){border:3px inset #ddd;background:#fff;margin:10px auto;padding:10px;max-width:760px}
@@ -14,3 +14,4 @@
 .bad .snd{justify-content:center}.bad .end{font-family:"Comic Sans MS","Chalkboard SE",cursive;color:#0a0;font-size:44px;line-height:1.2;justify-content:center;gap:10px}.bad .dock{display:none}
 .bad #fix{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:60;background:#ff0!important;font-weight:700!important;font-size:18px!important;animation:nag 1.6s steps(1) infinite}
 @keyframes nag{50%{background:#0f0!important;outline:4px solid #f0f}}
+.bad :is(.posters,.fx,.picked){display:block}.bad .po{background:#fff;color:#000;border:4px outset #ccc;border-radius:0;display:block;width:90%;max-width:480px;min-height:0;margin:10px auto;font:16px "Times New Roman",serif}.bad .po svg{height:70px}.bad .pt{color:#00f;text-decoration:underline;display:block}.bad .pd{display:block;min-height:0}.bad .stamp{display:none}.bad .draft{height:100%}.bad .hr48 b{font:700 60px "Comic Sans MS","Chalkboard SE",cursive;transform:none}.bad .logo span{display:inline;transform:none}
