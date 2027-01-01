@@ -35,7 +35,7 @@ EXTRA = {
 
 def flat(f, w, h, alt, cap):
     return f'<figure><img src="../../img/3d/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
-MADE = '<p class="fine">Hawa &amp; Sons is a shop we made up to show how we work.</p>'
+MADE = '<p class="fine">Hawa &amp; Sons is our sample brand.</p>'
 
 EXTRA['logo-and-branding'] = '<section class="band"><div class="in"><div class="head"><h2>One logo, every job</h2><p>A logo spends little time on a big white page. This is where yours will really live.</p></div><div class="uses">' + flat('l-stamp', 900, 675, 'The logo as a round red rubber stamp', '<strong>On a stamp.</strong> One colour, a bit wonky, still clear.') + flat('l-chat', 900, 675, 'The logo as a small round photo in a list of chats', '<strong>On WhatsApp.</strong> Easy to spot between the cousins and the building society.') + flat('l-bill', 900, 675, 'The logo at the top of a printed bill', '<strong>On a bill.</strong> The page your customers keep.') + flat('l-tab', 900, 675, 'The logo in a browser tab', '<strong>In a browser tab.</strong> Tiny, and still a fan.') + '</div>' + MADE + '</div></section>'
 EXTRA['cards-and-print'] = '<section class="band"><div class="in"><div class="head"><h2>Take a closer look</h2><p>The same pieces, laid flat, the way you would check them before printing.</p></div><div class="proofs"><div>' + flat('f-cardf', 900, 514, 'Front of a blue visiting card with the shop’s logo', '<strong>Card, front.</strong> Only the name, so it is the name they remember.') + flat('f-cardb', 900, 514, 'Back of a yellow visiting card with a name, the services and an address', '<strong>Card, back.</strong> Who, what and where.') + '</div>' + flat('f-pam', 800, 1131, 'Pamphlet front with a drawing of a table fan and the words Too hot to think?', '<strong>Pamphlet, front.</strong> One question, one picture.') + flat('f-pam2', 800, 1131, 'Pamphlet back with a table matching rooms to fans', '<strong>Pamphlet, back.</strong> Useful enough to keep on the fridge.') + '</div>' + MADE + '</div></section>'
@@ -156,7 +156,7 @@ SHOW = {
 }
 def show(slug):
     f, w, h, alt, cap = SHOW[slug]
-    return f'<figure class="fig{" wide3" if w > h else ""}"><img src="../../img/3d/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt)}"><figcaption>{cap} Hawa &amp; Sons is a shop we made up.</figcaption></figure>'
+    return f'<figure class="fig{" wide3" if w > h else ""}"><img src="../../img/3d/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt)}"><figcaption>{cap} Hawa &amp; Sons is our sample brand.</figcaption></figure>'
 
 home = (ROOT / 'index.html').read_text()
 nav = re.search(r'<nav id="nav".*?</nav>', home, re.S)[0]
