@@ -17,7 +17,7 @@ DRAFT = '''<div class="draft" id="draft" data-s="4" aria-hidden="true"><div clas
 
 # Sections that only one page has, shown right under its demo
 EXTRA = {
- 'local-seo': '''<section class="band" id="climb"><div class="in">
+ 'local-seo': '''<section class="band blush" id="climb"><div class="in">
   <div class="head"><h2>Climb the search results</h2><p>Switch on the jobs we do and watch your business move up.</p></div>
   <div class="cl">
     <div><div class="jobs" id="jobs"></div></div>

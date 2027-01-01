@@ -37,7 +37,7 @@ label,.l{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
 nav{color:var(--ox);position:sticky;top:0;z-index:40;height:var(--nav);display:flex;align-items:center;gap:30px;padding:0 max(var(--g),calc((100% - 1280px)/2));background:#fff;transition:background .3s,color .3s,box-shadow .3s}
 nav.off{box-shadow:0 1px var(--line)}
 /* Home: the menu sits on the night street until you scroll past it */
-.hm nav:not(.off){background:linear-gradient(#1b0f4db3,transparent);color:#fff}.hm nav:not(.off)>.btn{background:#fff;color:var(--ox)}.hm nav:not(.off)>.btn:hover{background:var(--hot)}.hm nav:not(.off):has(.links.open){background:#fff;color:var(--ox)}
+.hm nav:not(.off){background:linear-gradient(#1b0f4db3,transparent);color:#fff}.hm nav.mv:not(.off){background:#1b0f4d}.hm nav:not(.off)>.btn{background:#fff;color:var(--ox)}.hm nav:not(.off)>.btn:hover{background:var(--hot)}.hm nav:not(.off):has(.links.open){background:#fff;color:var(--ox)}
 .logo{display:block;flex:none;color:inherit}.wm{display:block;height:39px;width:auto;margin-top:5px;overflow:visible}.wm use{fill:currentColor}.wm .mid{fill:var(--mid,var(--hot))}
 nav .logo{margin-right:auto}.links{display:flex;gap:30px}.links a{white-space:nowrap;font-weight:600;font-size:17px;text-decoration:none;padding:12px 0}.links a:hover{text-decoration:underline}
 nav .btn{min-height:46px;padding:8px 20px;font-size:16px}
@@ -88,8 +88,8 @@ h1{margin:0;font-family:"Mona Sans","Arial Black",sans-serif;font-weight:800;fon
 @media(max-width:620px){.pitch>p{font-size:18px;margin:14px 0 18px}.tools{border-radius:22px;padding:10px 14px;width:100%;justify-content:space-between}.lk{width:100%;justify-content:space-between}.lk button{padding:6px 11px;font-size:16px}.pitch .go .btn{flex:1 0 auto;padding-inline:18px}}
 
 /* Promises */
-.vow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px clamp(24px,3vw,44px);max-width:calc(1280px + 2*var(--g));margin:auto;padding:clamp(48px,5.4vw,84px) var(--g)}
-.vow p{font-size:16px;line-height:1.45;color:var(--soft);border-top:3px solid var(--ox);padding-top:16px}.vow strong{display:block;color:var(--ox);font-size:clamp(19px,1.6vw,23px);line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}
+.vow{background:var(--hot);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px clamp(24px,3vw,44px);padding:clamp(44px,4.4vw,68px) max(var(--g),calc((100% - 1280px)/2))}
+.vow p{font-size:17px;line-height:1.45;color:var(--ox);border-top:3px solid var(--ox);padding-top:16px}.vow strong{display:block;color:var(--ox);font-size:clamp(19px,1.6vw,23px);line-height:1.2;letter-spacing:-.01em;margin-bottom:6px}
 @media(max-width:900px){.vow{grid-template-columns:1fr 1fr}}
 
 /* Brand sampler */
@@ -116,7 +116,7 @@ h1{margin:0;font-family:"Mona Sans","Arial Black",sans-serif;font-weight:800;fon
 @media(max-width:620px){.scene{grid-template-columns:1fr 1fr}.sg{grid-column:1/-1}.phn{grid-column:2;grid-row:2}.pm{grid-column:1;grid-row:2}.cds{grid-column:1/-1;width:92%;justify-self:center}}
 
 /* Work */
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,5.4vw,88px) clamp(20px,2vw,36px)}#work .in{max-width:max(1280px,88vw)}#work h2{font-size:clamp(40px,6.2vw,104px);line-height:.96;letter-spacing:-.045em}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,5.4vw,88px) clamp(20px,2vw,36px)}#work .in{max-width:max(1280px,80vw)}#work h2{font-size:clamp(40px,6.2vw,104px);line-height:.96;letter-spacing:-.045em}
 .pane{display:block;background:var(--b);border-radius:28px;padding:clamp(18px,2.8vw,48px) clamp(18px,2.8vw,48px) 0;overflow:hidden;text-decoration:none}.pane .win{border-radius:12px 12px 0 0;box-shadow:0 24px 50px -20px #00000080;transition:transform .5s var(--ease)}.pane .win i{display:block;position:relative;aspect-ratio:16/10.4;overflow:hidden}.pane .win i img{position:absolute;inset:0 0 auto;width:100%}.case:hover .pane .win{transform:translateY(-8px)}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.pane{view-timeline:--pane block}.pane .win i img{animation:pan linear both;animation-timeline:--pane;animation-range:contain 0% exit 90%}@keyframes pan{from{transform:none}to{transform:translateY(-62%)}}}}
 .case h3{font-size:clamp(24px,2vw,30px);font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-top:26px}.kind{color:var(--soft);margin:4px 0 12px}.case p{max-width:46ch}.to{display:inline-block;font-weight:600;padding:12px 0}

@@ -7,6 +7,7 @@ const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:red
 /* Navigation */
 let heroIn=true,helloIn=false;
 const dock=()=>$('dock').classList.toggle('on',!heroIn&&!helloIn);
+const mv=()=>$('nav').classList.toggle('mv',scrollY>24);addEventListener('scroll',mv,{passive:true});mv();
 new IntersectionObserver(([e])=>{heroIn=e.isIntersecting;if(roll&&!held)heroIn?roll.play():roll.pause();$('nav').classList.toggle('off',!heroIn);dock()},{rootMargin:'-80px 0px 0px'}).observe($('top'));
 new IntersectionObserver(([e])=>{helloIn=e.isIntersecting||e.boundingClientRect.top<0;dock()}).observe($('hello'));
 
