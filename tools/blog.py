@@ -1,0 +1,241 @@
+"""The blog: every word of it. Run  python3 tools/build-services.py  after a change.
+
+To add an article, copy one block in ARTICLES, change everything in it, and put a
+3:2 picture at img/blog/<pic>.webp. The first article in the list is the big one
+on the blog's front page. Dates are year-month-day.
+"""
+LINK = lambda u, t: f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
+G = 'https://support.google.com/business/answer/'
+
+
+def copy(label, text):
+    """A message the reader can copy with one tap."""
+    return f'<figure class="msg"><figcaption>{label}</figcaption><p>{text}</p><button type="button" class="btn" data-copy>Copy this message</button></figure>'
+
+
+def ticks(title, note, items, done):
+    """A tick list that counts itself. done: what it says at none, some and all."""
+    return (f'<section class="tally" data-none="{done[0]}" data-some="{done[1]}" data-all="{done[2]}"><h2>{title}</h2><p>{note}</p><div class="ticks">'
+            + ''.join(f'<label><input type="checkbox"><span>{i}</span></label>' for i in items)
+            + f'</div><p class="tot" role="status">{done[0]}</p></section>')
+
+
+ARTICLES = [
+ dict(slug='google-your-own-shop', pic='pin', tint='#cabffc', ink='#1b0f4d', date='2027-01-02', topic='Getting found',
+  title='Google your own shop: five things to check today',
+  seo='Is Your Shop Right on Google? Five Things to Check',
+  desc='Search for your own shop on your phone and check the name, opening hours, phone number, photos and map pin. How to fix each one yourself, for free.',
+  alt='A large orange map pin with five dark discs in front of it, each with a yellow tick',
+  short='Search for your shop by name on your phone. Check five things: the name, the hours, the phone number, the photos and the pin on the map. If one is wrong, you can correct it yourself, and Google does not charge for it.',
+  body=f'''
+<p>A customer who wants your address will probably not ask you for it. They will type your shop’s name into a phone and believe whatever comes up. So it is worth seeing what they see.</p>
+<p>Do it on your own phone first. Then ask a friend in another part of town to try, because Google also looks at {LINK(G + "7091?hl=en", "how far the person searching is from the business")}.</p>
+
+<h2>1. The name</h2>
+<p>It should match the name on your board. If the board says “Roy Electricals”, the listing should say “Roy Electricals”. (We made Roy up. The mistake is real.) Adding words such as “best” or “cheap” makes it look like an advertisement, and {LINK(G + "3038177", "Google’s guidelines")} ask for the real name of the business.</p>
+
+<h2>2. The opening hours</h2>
+<p>Wrong hours are worse than no hours. Somebody crosses town, finds the shutter down and does not come back. Set your normal week, including the day you stay closed. Then add special hours for Durga Puja, Diwali, Eid and any other day you open late or not at all.</p>
+
+<h2>3. The phone number</h2>
+<p>Tap the call button from another phone. Does it ring where you want it to? Old numbers stay on old listings for years, and nobody tells you, because nobody can reach you.</p>
+
+<h2>4. The photos</h2>
+<p>The most useful photo is the plainest one: your shop front in daylight, with the board readable and a little of the street on both sides. It helps a new customer recognise the place. After that, add the inside, your main products, and the people a customer will meet.</p>
+
+<h2>5. The pin on the map</h2>
+<p>Tap Directions and follow the last hundred metres on the screen. A pin dropped in the next lane sends every new customer to your neighbour’s gate. If yours is off, move it to your door.</p>
+''' + ticks('How does your shop score?', 'Tick what is already right.', ['The name matches the board', 'The hours are right, holidays too', 'The phone rings in the right place', 'The front of the shop is easy to recognise', 'The pin is at your door'], ['Nothing ticked yet. Start with the name.', 'out of 5. Fix the rest in the order above.', 'Five out of five. Now help your neighbour with theirs.']) + f'''
+
+<h2>How to correct it</h2>
+<p>The listing is called a Business Profile. {LINK(G + "2911778?hl=en", "Adding or claiming one costs nothing")}. If your shop is already on the map but you have never managed it:</p>
+<ol>
+<li>Open Google Maps on a computer and find your shop.</li>
+<li>Choose <strong>Claim this business</strong>, then <strong>Manage now</strong>.</li>
+<li>Pick one of the ways Google offers to check that you really run it, and follow the steps.</li>
+<li>Once it is verified, correct the details.</li>
+</ol>
+<p>If it says somebody else already manages the listing, it may be a relative, an old employee or whoever made your last website. Google lets you ask the present owner to hand it over.</p>
+
+<h2>Will this put me at the top?</h2>
+<p>Nobody can promise that. Google says local results depend mainly on how well you match the search, how close you are, and how well known you are. It also says there is {LINK(G + "7091?hl=en", "no way to pay for a better local position")}. Complete and correct details give you a fair chance, and they stop you losing the customers who were already looking for you.</p>''',
+  service=('local-seo', 'Want someone to sort it out for you?', 'We can claim, correct and complete your listing with you. The account stays in your name.')),
+
+ dict(slug='who-owns-your-website', pic='key', tint='#ffd078', ink='#1b0f4d', date='2027-01-02', topic='Websites',
+  title='Who really owns your website?',
+  seo='Who Really Owns Your Website? How to Check Your Domain',
+  desc='Your website is only yours if the domain is. How to check whose name it is in, what you should have in your own hands, and how to ask for it back politely.',
+  alt='A large dark blue key with an orange tag that says .in',
+  short='Whoever controls the domain controls the website. Check that yours is registered in your name, with an email address you can open, and that you can log in to the account yourself.',
+  body=f'''
+<p>It usually comes out at a bad time. The developer has changed his number, the website is down, and the shop owner learns that the address on every card and bill belongs to somebody else.</p>
+<p>Ten minutes today can prevent that.</p>
+
+<h2>A website is three separate things</h2>
+<p>Think of it as a shop.</p>
+<ul>
+<li><strong>The domain</strong> is your address, such as yourshop.in. You register it for a year or more and then renew it.</li>
+<li><strong>The hosting</strong> is the rented space where the website sits.</li>
+<li><strong>The files and words</strong> are everything inside: the pages, the photos and the design.</li>
+</ul>
+<p>You can move to a new space and change the fittings, and customers will still find you. If you lose the address, you start again. That is why the domain matters most.</p>
+
+<h2>Check whose name it is in</h2>
+<p>For an address ending in .in, use the WHOIS search at {LINK("https://registry.in/", "registry.in")}, which is run for the whole country. For .com and most others, try {LINK("https://lookup.icann.org/", "lookup.icann.org")}. Look for two things:</p>
+<ul>
+<li><strong>The registrant.</strong> This is the owner. {LINK("https://registry.in/faqs", "The .in registry advises")} checking that it names you or someone authorised to act for your business.</li>
+<li><strong>The registrar.</strong> This is the company it was bought from, and the one to call if anything goes wrong.</li>
+</ul>
+<p>Sometimes the owner’s details are hidden for privacy. In that case, ask for the bill and try to log in. If you can do neither, treat it as not yours yet.</p>
+''' + ticks('What should be in your hands', 'Tick what you have today.', ['The domain is registered in my name', 'It uses an email address I can open', 'I can log in to the domain account', 'I know the renewal date', 'I know where the website is hosted', 'I have a copy of the photos and words'], ['Nothing ticked yet. Start with the domain.', 'out of 6. The domain comes first, then the rest.', 'All six. You own your website, and you can prove it.']) + f'''
+
+<h2>If it is in somebody else’s name</h2>
+<p>Stay friendly. Most of the time nobody meant any harm. It was simply quicker to buy it on their own account. Ask in writing, so that you both have a record.</p>
+''' + copy('To your old developer', 'Hello! I am putting all our business accounts in one place. Could you please move our domain to my name and my email address, or send me the transfer code? I will pay any renewal fee that is due. Thank you for your help.') + f'''
+<p>The transfer code, also called an auth code, works like a password for the domain. In the .in system, a registrar {LINK("https://registry.in/faqs", "has to give the code when the registrant asks for it")}. Notice the word “registrant”. If the domain is in another person’s name, that person has to ask.</p>
+<p>A new domain often cannot be moved to another company for its first 60 days, so do not worry if you are told to wait.</p>
+
+<h2>Do not let it expire</h2>
+<p>Reminders go to the email address on the account. If that address is dead, you will never see them. Switch on automatic renewal and put the date in your phone as well.</p>
+<p>When a .in domain is deleted, {LINK("https://registry.in/faqs", "the website and its email stop working")}. There is a 30-day period in which it can still be recovered. About five days after that, anyone can register it.</p>
+
+<h2>Before you hire anyone, including us</h2>
+<p>Ask one question: “Whose name will the domain be in?” The only good answer is yours, from the first day.</p>''',
+  service=('websites', 'Need a website that is really yours?', 'We register everything in your name from the start: domain, hosting and accounts.')),
+
+ dict(slug='ask-for-google-reviews', pic='star', tint='#1b0f4d', ink='#ffffff', date='2027-01-02', topic='Getting found',
+  title='How to ask for Google reviews without feeling awkward',
+  seo='How to Ask Customers for Google Reviews (Messages to Copy)',
+  desc='When to ask, how to get your review link or QR code, three messages to copy in English and Hinglish, and the mistakes that break Google’s rules.',
+  alt='Five shiny yellow stars standing in a row on a dark blue floor',
+  short='Ask soon after the job is done, send a link that opens the right page, and say thank you whatever they write. Never offer a discount or a gift for a review, because Google does not allow it.',
+  body=f'''
+<p>Happy customers rarely think of writing a review. It is not that they mind. Nobody asked, and the phone went back in the pocket.</p>
+
+<h2>Ask at the right moment</h2>
+<p>The best time is soon after you have helped, while they still remember it. The fan works again. The blouse fits. The cake arrived in one piece. Say it in person first, then send the link, because nobody will search for the right page on their own.</p>
+
+<h2>Get your link or QR code</h2>
+<ol>
+<li>Sign in to the Google account that manages your Business Profile and open the profile.</li>
+<li>Choose <strong>Read reviews</strong>, then <strong>Get more reviews</strong>.</li>
+<li>Copy the link, or save the QR code. Google says the {LINK(G + "16816815?hl=en", "QR code can only be made in a browser on a computer")} for now.</li>
+</ol>
+<p>Keep the link as a saved message on WhatsApp. Put the QR code near the counter, on the bill or inside the box.</p>
+
+<h2>Three messages you can use</h2>
+''' + copy('After a purchase', 'Thank you for visiting us today! If you have a minute, would you write a few honest words about us on Google? It helps people nearby find the shop. Here is the link: [your link]')
+   + copy('In Hinglish', 'Namaste! Aaj dukaan aane ke liye shukriya. Agar ek minute ho, toh Google pe apna sach-sach experience likh dijiye. Naye customers ko bahut madad milti hai. Link yeh raha: [your link]')
+   + copy('After a repair or delivery', 'Hello! Just checking that everything is working well. If anything is wrong, tell me and I will fix it. We would also value an honest Google review, good or bad: [your link]') + f'''
+
+<h2>What not to do</h2>
+<ul>
+<li><strong>No gifts or discounts.</strong> Google says {LINK(G + "3474122?hl=en-IN", "free or cheaper goods in return for reviews")} are not allowed. That includes asking someone to change or remove a bad one.</li>
+<li><strong>No invented reviews.</strong> Not from you, your cousin or a service that sells them. Customers notice when ten strangers praise you in the same words on the same day.</li>
+<li><strong>Do not ask only your fans.</strong> A few honest complaints among the praise make the praise easier to believe.</li>
+</ul>
+
+<h2>When a bad one arrives</h2>
+<p>Wait until you are calm. You are really writing for the next hundred people who will read it. Check what happened, be polite, say what you will do and offer a number to call. Never share the customer’s private details, even to prove a point.</p>
+''' + copy('A reply to a bad review', 'I am sorry your visit went this way. I would like to understand what happened and put it right. Please call me on [your number] and ask for [your name].') + '''
+<p>If the review is fake or abusive, you can report it to Google instead. Being unhappy with your shop is not enough reason for Google to remove it.</p>
+
+<h2>Make it a habit</h2>
+<p>Asking one customer a day is easy to keep up, and a few new reviews every month look more natural than fifty in one week.</p>''',
+  service=('local-seo', 'Want more people nearby to find you?', 'We set up your profile, your review link and the pages that answer what people search for.')),
+
+ dict(slug='visiting-card-checklist', pic='card', tint='#ffc1dc', ink='#1b0f4d', date='2027-01-02', topic='Print',
+  title='What to put on a visiting card, and what to leave off',
+  seo='What to Put on a Visiting Card: A Checklist Before You Print',
+  desc='What belongs on a visiting card, what makes it harder to remember, the size and bleed to ask your printer about, and a checklist to use before you approve it.',
+  alt='Two visiting cards standing up, a dark blue one with the Phataphat logo and a white one for a made-up shop called Roy Electricals',
+  short='Put your shop’s name, what you sell, one phone number and where to find you. Leave off almost everything else. If a stranger cannot say what you do after three seconds, the card has too much on it.',
+  body='''
+<p>Pick up your present card and hand it to somebody who does not know you. Count to three and take it back. Ask them what you sell.</p>
+<p>If they can tell you, the card works. If they only remember that it was yellow, read on.</p>
+
+<h2>What belongs on it</h2>
+<ul>
+<li><strong>Your shop’s name</strong>, as the biggest thing on the card.</li>
+<li><strong>What you sell</strong>, in three to five words. “Lights, fans and repairs” is better than “All types of electrical solutions”.</li>
+<li><strong>One phone number.</strong> Choose the one somebody always answers. If it is on WhatsApp too, say so.</li>
+<li><strong>Your name</strong>, if customers deal with you.</li>
+<li><strong>Where you are</strong>, with a landmark people really use. “Beside the post office” helps more than a plot number.</li>
+<li><strong>Your website or a QR code</strong>, for everything that did not fit.</li>
+</ul>
+
+<h2>What to leave off</h2>
+<ul>
+<li>The full list of everything you sell. That is the website’s job.</li>
+<li>A second, third and fourth phone number.</li>
+<li>“Quality is our motto.” Every card in town says it.</li>
+<li>Pictures of products the size of a fingernail.</li>
+<li>A fax number.</li>
+</ul>
+<p>You still have the back of the card. Use it for one useful thing: your hours, a small map, or space to write a price or a date.</p>
+
+<h2>What to ask the printer</h2>
+<div class="tw"><table>
+<tr><th scope="col">Ask about</th><th scope="col">What to expect</th></tr>
+<tr><td>Size</td><td>Common sizes in India are about 89 × 51 mm and 90 × 54 mm. Printers differ, so ask before you design.</td></tr>
+<tr><td>Bleed</td><td>Extra background around the edge that gets cut off, usually 3 mm on each side. Without it, a thin white line can show.</td></tr>
+<tr><td>Safe area</td><td>Keep words and numbers at least 3 mm inside the edge.</td></tr>
+<tr><td>Pictures</td><td>300 dpi at the printed size. A logo saved from WhatsApp is often too small, so send the original file.</td></tr>
+<tr><td>Colour</td><td>Print files use CMYK. Bright screen colours can look duller on paper, so ask to see a sample.</td></tr>
+</table></div>
+''' + ticks('Before you say “print it”', 'Do this with the final proof in your hand.', ['I read the phone number aloud, digit by digit', 'Someone else read it aloud too', 'I called the number on the proof', 'I scanned the QR code', 'The name and address are spelt correctly', 'A stranger passed the three-second test'], ['Nothing ticked yet. Start with the phone number.', 'out of 6. Do not print yet.', 'All six. Print it.']) + '''
+
+<h2>How many should you print?</h2>
+<p>Start with a small lot, even if each card costs a little more. You will spot something you want to change within a month, and it hurts less with a hundred cards left than with a thousand.</p>''',
+  service=('cards-and-print', 'Want us to design and print it?', 'We design the card, you approve every digit, and our vendors print it.')),
+
+ dict(slug='before-you-ask-for-a-website', pic='list', tint='#cdd4fb', ink='#1b0f4d', date='2027-01-02', topic='Websites',
+  title='What to keep ready before you ask for a website',
+  seo='What to Keep Ready Before You Ask for a Website',
+  desc='A short list for shop owners: what you sell, ten photos from your phone, your contact details and one person who decides. What you can skip, too.',
+  alt='A clipboard with a checklist titled Ready, four boxes ticked and two open, next to a yellow pencil',
+  short='You need four things: a list of what you sell, about ten clear photos, your contact details, and one person who can say yes. You do not need finished writing, a logo or any technical knowledge.',
+  body='''
+<p>Websites are rarely late because of the website. They are late because a folder of photos is still “coming tomorrow”. An hour of preparation saves weeks, whoever builds it for you.</p>
+
+<h2>1. One sentence about your shop</h2>
+<p>Say it the way you would to somebody on a train: “We sell and repair fans, and we come to your house the same day.” If you can say that, the front page is half written.</p>
+
+<h2>2. A list of what you sell</h2>
+<p>Pen and paper is fine. Put the thing people ask for most at the top. Add prices if you are happy to show them. If you are not, decide what you would like people to do instead, such as asking on WhatsApp.</p>
+
+<h2>3. Ten photos from your phone</h2>
+<p>You do not need a photographer to begin. Wipe the lens, go near a window or outside, and hold the phone still. Take these:</p>
+<ol class="two">
+<li>The shop front, with the board</li>
+<li>The inside, from the door</li>
+<li>Your best seller</li>
+<li>Your second-best seller</li>
+<li>A full shelf or display</li>
+<li>Work in progress</li>
+<li>A finished job</li>
+<li>You, or your team</li>
+<li>A small detail you are proud of</li>
+<li>The street, so people can find you</li>
+</ol>
+<p>Ask before you photograph customers. Send the pictures as documents on WhatsApp, because ordinary photo messages are made smaller.</p>
+
+<h2>4. Your details, checked</h2>
+<p>Name, address, phone number, opening hours and weekly holiday. Use the same spelling everywhere. If you already own a domain or an old website, find out who holds the login. <a href="../who-owns-your-website/">Here is how to check</a>.</p>
+
+<h2>5. One person who decides</h2>
+<p>Listen to the whole family, then let one person give the answer. Five people sending changes separately is the slowest way to make a website.</p>
+''' + ticks('Are you ready?', 'Tick what you already have.', ['One sentence about the shop', 'A list of what we sell', 'Ten clear photos', 'Our contact details and hours', 'One person who decides'], ['Nothing ticked yet. Start with the sentence.', 'out of 5. That is enough to start a conversation.', 'All five. You are more ready than most.']) + '''
+
+<h2>What you do not need</h2>
+<ul>
+<li><strong>Finished writing.</strong> Notes or a voice message will do. Good designers ask questions and write it with you.</li>
+<li><strong>A logo.</strong> It helps, but a website can start without one.</li>
+<li><strong>A plan of every page.</strong> Say what you want customers to do, and the pages follow from that.</li>
+<li><strong>Technical words.</strong> If somebody uses one and does not explain it, ask. It is their job to make it clear.</li>
+</ul>
+
+<h2>Two questions to ask in return</h2>
+<p>Whose name will the domain be in? And what exactly is included in the price? Get both answers in writing before you pay anything.</p>''',
+  service=('websites', 'Have your list?', 'Send it to us on WhatsApp. Once we have your details, the first draft takes 48 hours.')),
+]

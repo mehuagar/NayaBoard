@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Writes services/*/index.html, about/index.html and sitemap.xml.
+"""Writes services/*/index.html, about/index.html, blog/, the blog section of index.html and sitemap.xml.
+
+The articles themselves are in tools/blog.py.
 
 The menu, footer and card artwork are copied from index.html, so after changing
 those there, or any wording below, run:  python3 tools/build-services.py
 """
-import html, json, pathlib, re
+import datetime, html, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
+from blog import ARTICLES
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://mehuagar.github.io/phataphat/'
@@ -169,7 +173,7 @@ UP = '../../'
 def rel(s, UP=UP):
     s = re.sub(r'href="#top"', f'href="{UP}"', s)
     s = re.sub(r'href="#(\w+)"', rf'href="{UP}#\1"', s)
-    s = s.replace('href="about/"', f'href="{UP}about/"')
+    s = s.replace('href="about/"', f'href="{UP}about/"').replace('href="blog/"', f'href="{UP}blog/"')
     return s.replace('src="img/', f'src="{UP}img/').replace('href="services/', f'href="{UP}services/').replace('back to top', 'home')
 
 EXTRA['websites'] = f'<section class="band"><div class="in"><div class="head"><h2>Websites we have built</h2><p>All live. Open them on your phone and be strict.</p></div>{rel(cases)}</div></section>'
@@ -348,6 +352,105 @@ about = f'''<!DOCTYPE html>
 (ROOT / 'about').mkdir(exist_ok=True)
 (ROOT / 'about' / 'index.html').write_text(about)
 
-urls = [SITE, SITE + 'about/'] + [f'{SITE}services/{p["slug"]}/' for p in PAGES]
+# ---------- Blog
+def plain(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
+for a in ARTICLES:
+    a['mins'] = max(1, round(len((a['short'] + ' ' + plain(a['body'])).split()) / 210))
+    a['cups'] = 'half a cup' if a['mins'] <= 2 else 'one cup' if a['mins'] <= 5 else 'two cups'
+    d = datetime.date.fromisoformat(a['date']); a['day'] = f'{d.day} {d:%B %Y}'
+CHAI = '<svg class="cup" viewBox="0 0 24 28" aria-hidden="true"><path class="tea" d="M5.1 9h13.8l-1.7 15.4a1.6 1.6 0 0 1-1.6 1.4H8.4a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M3.6 2h16.8l-2.5 22.6A1.9 1.9 0 0 1 16 26.3H8a1.9 1.9 0 0 1-1.9-1.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>'
+meta = lambda a: f'<p class="rt">{CHAI}<span>{a["mins"]} minutes, about {a["cups"]} of chai</span></p>'
+pic = lambda a, up, lazy=True: f'<img src="{up}img/blog/{a["pic"]}.webp" width="1500" height="1000"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else " fetchpriority=" + chr(34) + "high" + chr(34)} alt="{html.escape(a["alt"])}">'
+def post(a, up, h='h3', cls=''):
+    return f'<article class="pc{cls}">{pic(a, up)}<div><p class="tp">{a["topic"]}</p><{h}><a href="{up}blog/{a["slug"]}/">{a["title"]}</a></{h}><p class="ds">{a["desc"]}</p>{meta(a)}</div></article>'
+
+def shell(title, desc, url, og, image, ld, theme, up, cls, style, body, cta=('#hello', 'Start my website')):
+    e = html.escape
+    n = rel(nav, up)
+    n = n.replace(f'href="{up}blog/"', f'href="{up}blog/" aria-current="page"') if cls == 'bi' else n
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Written by tools/build-services.py. The words are in tools/blog.py. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{'website' if cls == 'bi' else 'article'}">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(og)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{theme}">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="icon" href="{up}img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="{up}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{up}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}css/style.css?v={V}">
+<link rel="stylesheet" href="{up}css/service.css?v={V}">
+<link rel="stylesheet" href="{up}css/blog.css?v={V}">
+</head>
+<body class="{cls}"{style}>
+<a class="skip" href="#main">Skip to content</a>
+{n}
+
+{body}
+{rel(foot, up)}
+
+<div class="dock" id="dock"><a class="btn hot" href="{up}#hello">{cta[1]}</a><a class="btn line" href="tel:+918653157139">Call</a></div>
+<script src="{up}js/common.js?v={V}"></script>
+<script src="{up}js/service.js?v={V}"></script>
+<script src="{up}js/blog.js?v={V}"></script>
+</body>
+</html>
+"""
+PUB = {'@type': 'Organization', 'name': 'Phataphat', 'url': SITE, 'logo': {'@type': 'ImageObject', 'url': SITE + 'img/share.jpg'}}
+SV = {p['slug']: p for p in PAGES}
+for i, a in enumerate(ARTICLES):
+    up, here = '../../', f'{SITE}blog/{a["slug"]}/'
+    e = html.escape
+    ld = [{'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': a['title'], 'description': a['desc'], 'image': f'{SITE}img/blog/{a["pic"]}.webp', 'datePublished': a['date'], 'dateModified': a.get('updated', a['date']), 'author': {'@type': 'Organization', 'name': 'Phataphat', 'url': SITE + 'about/'}, 'publisher': PUB, 'mainEntityOfPage': here, 'inLanguage': 'en-IN'},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'name': t, 'item': u} for n, (t, u) in enumerate([('Home', SITE), ('Blog', SITE + 'blog/'), (a['title'], here)])]}]
+    slug, ask_h, ask_p = a['service']; sp = SV[slug]
+    others = [x for x in ARTICLES if x is not a]
+    nxt = ([x for x in others if x['topic'] == a['topic']] + [x for x in others if x['topic'] != a['topic']])[:2]
+    import urllib.parse as up_
+    share = 'https://wa.me/?text=' + up_.quote(f'{a["title"]} {here}')
+    body = f"""<header class="ph" id="top"><div class="in phg">
+  <div><p class="crumb"><a href="{up}blog/">All articles</a></p><h1>{a['title']}</h1>{meta(a)}</div>
+  {pic(a, up, False)}
+</div></header>
+
+<main id="main">
+<article class="in art">
+  <aside><p class="by">By Phataphat<br><time datetime="{a['date']}">{a['day']}</time></p><a class="btn line" href="{share}" target="_blank" rel="noopener">Send on WhatsApp</a></aside>
+  <div class="prose"><p class="short"><strong>The short answer</strong>{a['short']}</p>{a['body']}</div>
+</article>
+<section class="band dark last"><h2>{ask_h}</h2><p>{ask_p}</p><div class="go"><a class="btn hot" href="{up}services/{slug}/">See {sp['name'] if slug == 'local-seo' else sp['name'].lower()}</a><a class="btn line" data-wa="{e(sp['wa'])}" href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+<section class="band blush"><div class="in"><div class="head"><h2>Still some chai left?</h2><p>Two more for your next break.</p></div><div class="pcs">{''.join(post(x, up) for x in nxt)}</div></div></section>
+</main>"""
+    d = ROOT / 'blog' / a['slug']; d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(shell(f'{a["seo"]} | Phataphat', a['desc'], here, a['title'], f'img/blog/{a["pic"]}.jpg', ld, a['tint'], up, 'bp', f' style="--b:{a["tint"]};--c:{a["ink"]}"', body))
+
+bdesc = 'Short, practical articles for shop owners: getting found on Google, owning your website, asking for reviews, and printing cards that work.'
+ld = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'The Phataphat blog', 'url': SITE + 'blog/', 'description': bdesc, 'publisher': PUB, 'blogPost': [{'@type': 'BlogPosting', 'headline': a['title'], 'url': f'{SITE}blog/{a["slug"]}/', 'datePublished': a['date']} for a in ARTICLES]}
+body = f"""<header class="bh" id="top"><img src="../img/blog/chai.webp" width="1600" height="1300" fetchpriority="high" alt="A glass of milky chai with two biscuits beside it"><div class="in"><h1>Read it over chai</h1><p>Short, useful articles for people who run a shop. Plain words, and things you can do today without paying anyone.</p></div></header>
+
+<main id="main">
+<section class="band"><div class="in">{post(ARTICLES[0], '../', 'h2', ' big')}<div class="pcs">{''.join(post(x, '../', 'h2') for x in ARTICLES[1:])}</div></div></section>
+<section class="band dark last"><h2>What should we explain next?</h2><p>Send us the thing about websites, logos or Google that nobody has explained to you properly. We will answer you, and it may become an article.</p><div class="go"><a class="btn hot" data-wa="Hello! Here is something I would like you to explain: " href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
+</main>"""
+(ROOT / 'blog').mkdir(exist_ok=True)
+(ROOT / 'blog' / 'index.html').write_text(shell('Blog: Websites, Google and Design for Shop Owners | Phataphat', bdesc, SITE + 'blog/', 'Read it over chai | The Phataphat blog', 'img/blog/chai.jpg', ld, '#ff8a55', '../', 'bi', '', body))
+
+# The home page shows the first three
+sec = f'<section class="band blush" id="read"><div class="in"><div class="head"><h2>Read it over chai</h2><p>Useful things for shop owners, in plain words. <a href="blog/">All articles</a></p></div><div class="pcs three">{"".join(post(x, "") for x in ARTICLES[:3])}</div></div></section>'
+home2 = re.sub(r'(<!-- blog: [^>]*-->).*?(<!-- /blog -->)', lambda m: m[1] + '\n' + sec + '\n' + m[2], home, flags=re.S)
+assert 'id="read"' in home2
+(ROOT / 'index.html').write_text(home2)
+
+urls = [SITE, SITE + 'about/', SITE + 'blog/'] + [f'{SITE}blog/{a["slug"]}/' for a in ARTICLES] + [f'{SITE}services/{p["slug"]}/' for p in PAGES]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-print('Wrote', len(PAGES), 'service pages, the about page and sitemap.xml')
+print('Wrote', len(PAGES), 'service pages, the about page,', len(ARTICLES), 'articles and sitemap.xml')
