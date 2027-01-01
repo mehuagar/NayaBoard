@@ -33,3 +33,9 @@ English and Hinglish, like a friendly person from Durgapur who is good at design
 8. Visiting card before and after, the three-second test.
 9. Hi, I'm Mehul.
 10. Comment your shop's name and we put it up in lights.
+
+## Stories
+
+Size 1080 x 1920. Use `story()` for plain frames and `sstreet()` for the tall 3D shop, then `render(..., h=1920)`. `stories-first-weekend.py` shows how. Keep words out of the top 250 px and the bottom 260 px. One to four frames a day, quick and playful, each series ending in something to reply to.
+
+Used: guess the shop from what customers say (tailor); dukaan bingo with scores.
