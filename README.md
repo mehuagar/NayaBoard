@@ -21,13 +21,13 @@ Then visit http://localhost:8000.
 - `js/common.js`: the menu and closing name, on every page. `js/main.js`: the home page. `js/service.js`: the demos on the service pages.
 - `services/` and `about/`: one page per service, and the About us page. They are written by `tools/build-services.py`, which holds all their wording.
 - `img/`: captures of our websites and design work, the logo (`logo.svg`, `logo-light.svg` for dark backgrounds, `mark.svg` for small spaces) and the link preview picture. `img/3d/` holds the pictures of the hero scene and of Hawa & Sons, a sample shop we made up.
-- `fonts/`: Anybody, Figtree, Fredoka, DM Serif Display and Tenor Sans, all under the SIL Open Font License.
+- `fonts/`: Mona Sans, Anybody, Figtree, Fredoka, DM Serif Display and Tenor Sans, all under the SIL Open Font License.
 
 The site is live at https://mehuagar.github.io/phataphat/ and updates whenever `main` changes.
 
 ## Worth knowing
 
-- The hero is one picture (`img/3d/hero.webp`, or `hero-small.webp` under 1180px). The scrolling website, its address and the name on the shop board are placed over it by `.pg`, `.ad` and `.sn` in `css/style.css`.
+- The hero is one picture, `img/3d/street.webp`. The website in the shop window, the shutter and the sign are placed over it by `.pg`, `.shut` and `.sn` in `css/style.css`. `street-off.webp` is the same street before opening time; the shutter rolls up once per visit.
 - To refresh a website in the hero or work section, replace its `img/*-long.webp` with a new capture of the same size.
 - `?shop=Sen+Sweets&sell=Mishti&town=Asansol&look=classic&colour=green#try` opens the site with that business already dressed up. Useful to send to a possible client.
 

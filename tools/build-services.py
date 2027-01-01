@@ -59,7 +59,7 @@ def ready(p):
     return f'''<div class="in rdy"><div><h2>What to have ready</h2><p class="sub">Tick what you already have. Missing something? Start anyway, and we will help you get the rest.</p><div class="ticks" id="ticks" data-wa="{html.escape(p["wa"])}">{"".join(f'<label><input type="checkbox" value="{html.escape(n)}"><span>{n}</span></label>' for n in need)}</div><div class="tsend"><p id="tn" role="status">0 of {len(need)} ready</p><a class="btn" id="ts" href="https://wa.me/918653157139" target="_blank" rel="noopener">Send this list on WhatsApp</a></div></div><div class="cost"><h2>What decides the price</h2><ul>{"".join(f"<li>{x}</li>" for x in price)}</ul><p>We ask about these first. Then you get one fixed price in writing, and nothing starts until you agree to it.</p></div></div>'''
 
 PAGES = [
- dict(slug='websites', need='n1', demo='websites', name='Websites', b='#3a0716', c='#ffc6da',
+ dict(slug='websites', need='n1', demo='websites', name='Websites', b='#1b0f4d', c='#ffffff',
   title='Website Design for Small Businesses', desc='Websites for small businesses, planned, written, designed and launched. First draft in 48 hours, at a fixed price, with the domain in your name.',
   h1='A website that brings people to your door', lead='We plan it, write it, design it and put it online. Your first draft is ready in 48 hours.',
   cta='Start my website', wa='Hello! I need a website for my business.',
@@ -71,7 +71,7 @@ PAGES = [
   faq=[('What do I get in 48 hours?', 'A working first draft, sent as a link. The clock starts when we have your product list, photos and contact details. It is a first version for you to react to, not the finished website.'), ('Can I update it myself later?', 'Yes, if you want to. Tell us at the start and we will set it up that way. Or leave it to us with monthly care.'), ('Can I sell online?', 'Yes. Tell us how many products you have and how you deliver, and we will price it with a shop included.'), ('I already have a website. Do I need a new one?', 'Not always. We look at it first and tell you whether it needs a few repairs or a fresh start.')],
   pairs=['logo-and-branding', 'local-seo', 'monthly-care']),
 
- dict(slug='logo-and-branding', need='n2', demo='branding', name='Logo and brand', b='#ff4a1c', c='#2a0410',
+ dict(slug='logo-and-branding', need='n2', demo='branding', name='Logo and brand', b='#ff5527', c='#1d0636',
   title='Logo Design and Branding for Small Businesses', desc='Logo design, brand colours, lettering and a brand guide for small businesses, drawn to work on a shop board, a visiting card and a phone screen.',
   h1='A logo people remember', lead='And the colours, lettering and rules that make your board, your cards and your website look like one business.',
   cta='Start my logo', wa='Hello! I need a logo and branding for my business.',
@@ -83,7 +83,7 @@ PAGES = [
   faq=[('Can I order only a logo?', 'Yes. You can add cards, a website or anything else later, and it will all match.'), ('Can you improve my old logo?', 'Yes. If customers already know it, we keep what they recognise and clean up the rest.'), ('Will anyone else have the same logo?', 'We draw yours from scratch and will not sell it to anyone else. If you plan to register it, a trademark professional should run a proper search first.'), ('What does it cost?', 'It depends on how much you need beyond the logo. You get a fixed price in writing before we start.')],
   pairs=['cards-and-print', 'websites', 'presentations']),
 
- dict(slug='cards-and-print', need='n3', demo='print', name='Cards and print', b='#ffc24a', c='#2a0410',
+ dict(slug='cards-and-print', need='n3', demo='print', name='Cards and print', b='#ffc24a', c='#1d0636',
   title='Visiting Card, Pamphlet and Print Design', desc='Visiting cards, pamphlets, letterheads, banners and shop boards, designed to match your brand and printed through our vendors.',
   h1='Cards and pamphlets worth keeping', lead='We design them and get them printed through our vendors, so you deal with one team from idea to delivery.',
   cta='Order my cards', wa='Hello! I need visiting cards or pamphlets for my business.',
@@ -119,7 +119,7 @@ PAGES = [
   faq=[('How long does it take?', 'Usually months, not days. Fixing your Google Business Profile can help sooner, while new pages take longer. We report every month so that you can judge it yourself.'), ('Do I need a website first?', 'You can start with only a Google Business Profile. A website gives you far more to work with.'), ('Is this the same as Google Ads?', 'No. Ads stop when you stop paying. This work improves the unpaid results and your map listing.'), ('Will you need my passwords?', 'No. You add us as a manager on your accounts, and you can remove us at any time.')],
   pairs=['websites', 'monthly-care', 'logo-and-branding']),
 
- dict(slug='presentations', need='n7', demo='slides', name='Presentations', b='#ffc6da', c='#3a0716',
+ dict(slug='presentations', need='n7', demo='slides', name='Presentations', b='#ffb3d1', c='#1b0f4d',
   title='Pitch Deck and Presentation Design', desc='Pitch decks, company profiles, and sales and proposal presentations for small businesses, written and designed so people remember the point.',
   h1='Slides that hold the room', lead='Pitch decks, company profiles and sales presentations. We help you decide what to say, then make it look like you mean it.',
   cta='Start my deck', wa='Hello! I need a presentation or pitch deck.',
@@ -200,7 +200,7 @@ for p in PAGES:
 <meta name="theme-color" content="{p["b"]}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="{UP}img/mark.svg" type="image/svg+xml">
-<link rel="preload" href="{UP}fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{UP}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{UP}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{UP}css/style.css?v={V}">
 <link rel="stylesheet" href="{UP}css/service.css?v={V}">
@@ -278,10 +278,10 @@ about = f'''<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffc6da">
+<meta name="theme-color" content="#f4f1fc">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="../img/mark.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css?v={V}">
 <link rel="stylesheet" href="../css/service.css?v={V}">

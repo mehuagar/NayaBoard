@@ -10,13 +10,16 @@ const dock=()=>$('dock').classList.toggle('on',!heroIn&&!helloIn);
 new IntersectionObserver(([e])=>{heroIn=e.isIntersecting;if(roll&&!held)heroIn?roll.play():roll.pause();$('nav').classList.toggle('off',!heroIn);dock()},{rootMargin:'-80px 0px 0px'}).observe($('top'));
 new IntersectionObserver(([e])=>{helloIn=e.isIntersecting||e.boundingClientRect.top<0;dock()}).observe($('hello'));
 
-/* Hero: the big website scrolls through our real work, and the little shop takes the visitor's name */
-const sites=[['udaipur','udaipurtiles.in'],['bhagat','bhagatjeesteels.com'],['elara','joinelara.com']];
+/* Hero: the shop opens once per visit, its window scrolls through our real work, and the sign takes the visitor's name */
+const street=$('street');let seen=false;try{seen=sessionStorage.getItem('open')==='1'}catch{}
+if(calm||seen||location.hash)street.classList.add('done');else{const go=()=>{if(street.classList.contains('on'))return;street.classList.add('on');setTimeout(()=>street.classList.add('done'),1700);try{sessionStorage.setItem('open','1')}catch{}};
+ Promise.all([...street.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>setTimeout(go,350));setTimeout(go,3500)}
+const sites=[['elara','joinelara.com'],['udaipur','udaipurtiles.in'],['bhagat','bhagatjeesteels.com']];
 let site=0,roll=null,held=calm;const pg=$('pg'),tabs=[...$('tabs').querySelectorAll('button:not(.hold)')];
 function play(){roll?.cancel();if(calm)return;const im=pg.firstElementChild,end=im.offsetHeight-pg.clientHeight;if(end<=0)return;
- roll=im.animate([{transform:'none',offset:0},{transform:'none',offset:.14},{transform:`translateY(${-end}px)`,offset:.94},{transform:`translateY(${-end}px)`,offset:1}],{duration:15000,easing:'linear',fill:'forwards'});roll.onfinish=()=>open((site+1)%sites.length);if(held||!heroIn)roll.pause()}
+ roll=im.animate([{transform:'none',offset:0},{transform:'none',offset:.14},{transform:`translateY(${-end}px)`,offset:.94},{transform:`translateY(${-end}px)`,offset:1}],{duration:15000,delay:street.classList.contains('done')?0:2400,easing:'linear',fill:'both'});roll.onfinish=()=>open((site+1)%sites.length);if(held||!heroIn)roll.pause()}
 function open(i){site=i;const [k,u]=sites[i],im=new Image;im.src=`img/${k}-long.webp`;im.width=1100;im.height=2573;im.alt='';
- im.decode().catch(()=>{}).then(()=>{if(site!==i)return;roll?.cancel();pg.replaceChildren(im);if(!calm)pg.animate([{opacity:.2},{opacity:1}],350);pg.href=`https://${u}/`;pg.setAttribute('aria-label',`Visit ${u}`);$('ad').textContent=u;tabs.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));play()})}
+ im.decode().catch(()=>{}).then(()=>{if(site!==i)return;roll?.cancel();pg.replaceChildren(im);if(!calm)pg.animate([{opacity:.2},{opacity:1}],350);pg.href=`https://${u}/`;pg.setAttribute('aria-label',`Visit ${u}`);tabs.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));play()})}
 const hold=x=>{held=x;$('hold').classList.toggle('off',x);$('hold').setAttribute('aria-label',x?'Play':'Pause');if(roll)held||!heroIn?roll.pause():roll.play()};
 if(calm)$('hold').remove();else{on('hold','click',()=>hold(!held));let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;play()}});const f=pg.firstElementChild;f.complete?play():f.onload=play}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
@@ -25,7 +28,7 @@ on('sn','input',()=>{$('t-name').value=$('sn').value;$('q-biz').value=$('sn').va
 
 /* Brand sampler: one set of variables dresses every item */
 const looks={bold:['Bold','Anybody,"Arial Black",sans-serif',900,'115%','-.02em','none',1],classic:['Classic','"DM Serif Display",Georgia,serif',400,'100%','0','none',1.16],fresh:['Friendly','Fredoka,"Trebuchet MS",sans-serif',600,'100%','-.01em','none',1.14],premium:['Premium','"Tenor Sans",Optima,sans-serif',400,'100%','.1em','uppercase',.84]};
-const hues=[['Tomato','#d23a1a','#fff','#fdeae4','#ffc24a','#ffc6da'],['Green','#17523f','#fff','#e6f1ea','#f0b944','#cde6d3'],['Blue','#1d49d6','#fff','#e4ecff','#ffd84d','#cbdaff'],['Plum','#6a1f5c','#fff','#f7e6f3','#ff9f7a','#eecbe6'],['Black','#1c1a1e','#f6efe4','#eeebe6','#d9b27c','#e2d8c9']];
+const hues=[['Tomato','#d23a1a','#fff','#fdeae4','#ffc24a','#ffe0d6'],['Green','#17523f','#fff','#e6f1ea','#f0b944','#cde6d3'],['Blue','#1d49d6','#fff','#e4ecff','#ffd84d','#cbdaff'],['Plum','#6a1f5c','#fff','#f7e6f3','#ff9f7a','#eecbe6'],['Black','#1c1a1e','#f6efe4','#eeebe6','#d9b27c','#e2d8c9']];
 let look='bold',hue=0,chosen=false;const scene=$('scene'),val=i=>$(i).value.trim(),shown=i=>val(i)||$(i).placeholder;
 function dress(){const L=looks[look],H=hues[hue],n=shown('t-name'),d=shown('t-do'),t=shown('t-town'),draft=$('draft'),set=(k,v)=>{scene.style.setProperty(k,v);draft.style.setProperty(k,v)},long=x=>Math.max(...x.split(/\s+/).map(w=>w.length));
  scene.dataset.look=look;root.style.setProperty('--tint',H[5]);[['--f',L[1]],['--fw',L[2]],['--fs',L[3]],['--ls',L[4]],['--tt',L[5]],['--m',H[1]],['--on',H[2]],['--p',H[3]],['--a',H[4]]].forEach(x=>set(...x));
