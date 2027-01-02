@@ -106,3 +106,35 @@ def cam(loc,target,lens=70,shift=(0,0),dof=None,level=False):
     o.rotation_euler=(R(90),0,0) if level else (Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
     if dof: c.dof.use_dof=True; c.dof.focus_distance=(Vector(target)-Vector(loc)).length; c.dof.aperture_fstop=dof
     bpy.context.scene.camera=o; return o
+
+def hindi(s,size,depth,m,parent=None,bev=.03,font='anek'):
+    """Hindi in 3D. Blender does not join Hindi letters correctly, so the shapes are worked out here.
+    Gives the word, centred, and the heights of the top line and of the foot of the letters."""
+    import uharfbuzz as hb; from fontTools.ttLib import TTFont; from fontTools.pens.basePen import BasePen
+    path=HERE+font+'.ttf'; F=TTFont(path); gs=F.getGlyphSet(); order=F.getGlyphOrder(); k=size/F['head'].unitsPerEm
+    class P(BasePen):
+        def __init__(z): super().__init__(gs); z.c=[]
+        def _moveTo(z,p): z.c.append([p])
+        def _lineTo(z,p): z.c[-1].append(p)
+        def _curveToOne(z,b,c,d):
+            a=z.c[-1][-1]; z.c[-1]+=[tuple((1-t)**3*a[i]+3*(1-t)**2*t*b[i]+3*(1-t)*t*t*c[i]+t**3*d[i] for i in(0,1)) for t in(j/10 for j in range(1,11))]
+    def shape(x):
+        b=hb.Buffer(); b.add_str(x); b.guess_segment_properties(); hb.shape(hb.Font(hb.Face(hb.Blob.from_file_path(path))),b); return b
+    def outline(g): q=P(); gs[g].draw(q); return q.c
+    import pathops; b=shape(s); W=sum(p.x_advance for p in b.glyph_positions); e=empty(parent=parent); x=-W/2; word=pathops.Path()
+    for i,p in zip(b.glyph_infos,b.glyph_positions):
+        q=word.getPen(glyphSet=gs)
+        for c in outline(order[i.codepoint]):
+            c=[(x+p.x_offset+u,p.y_offset+v) for u,v in(c[:-1] if c[0]==c[-1] else c)]; q.moveTo(c[0]); [q.lineTo(a) for a in c[1:]]; q.closePath()
+        x+=p.x_advance
+    word.simplify(fix_winding=True,keep_starting_points=False)  # join the letters along the top line
+    c=bpy.data.curves.new('h','CURVE'); c.dimensions='2D'; c.fill_mode='BOTH'; c.extrude=depth/2; c.bevel_depth=bev; c.offset=-bev/2; c.bevel_resolution=3; c.materials.append(m)
+    for con in word.contours:
+        pts=[a[0] for _,a in con.segments if a]
+        if len(pts)<3: continue
+        if pts[0]==pts[-1]: pts=pts[:-1]
+        sp=c.splines.new('POLY'); sp.points.add(len(pts)-1); sp.use_cyclic_u=True
+        for a,(u,v) in zip(sp.points,pts): a.co=(u*k,v*k,0,1)
+    o=bpy.data.objects.new('h',c); bpy.context.collection.objects.link(o); o.parent=e
+    ys=[v for g in shape('\u0915\u093e').glyph_infos[-1:] for c in outline(order[g.codepoint]) for _,v in c]
+    return e,max(ys)*k,min(ys)*k

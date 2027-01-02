@@ -1,6 +1,6 @@
 """3D covers for the blog, made with Blender.
 
-  pip install bpy pillow --break-system-packages
+  pip install bpy pillow uharfbuzz fonttools skia-pathops --break-system-packages
   python3 tools/covers/covers.py key 40 24      a quick, grainy preview
   python3 tools/covers/covers.py key 100 64     the final picture (a few minutes)
 
@@ -9,6 +9,8 @@ img/blog/key.webp and img/blog/key.jpg. For a new cover add a block like
 "if k=='key':" with a cove() in a colour that suits the article's tint,
 one or two big simple objects, soft() light and a camera. Look at a preview
 before the final render. Helpers are in lib.py.
+Pictures inside an article work the same way. Give them a name with a dash, such as
+shop-board-space: only the .webp is written. Put them in with picture() in tools/blog.py.
 """
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True; from lib import *
 k,pct,smp=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); s=reset(1500,1000,smp,pct=pct); s.cycles.max_bounces=7
@@ -86,6 +88,26 @@ if k=='board':
     c=empty((-3.1,-.55,.86),(90,0,-7)); place(slab(1.75,1.65,.8,.42,mat(O,.32,coat=.6),bev=.1),(0,0,-.1),parent=c); cyl(.52,.1,wh,(0,0,.72),parent=c,bev=.03); cyl(.3,.1,nv,(0,0,.78),parent=c,bev=.03)
     soft(.95); light((7,-10,3),(1.5,0,2.5),4,260,'#fff3d6'); cam((0,-15.5,4.5),(.3,0,3.2),42.5)
 
+# ---- Pictures that go inside an article: a dash in the name means only the .webp is written
+if k=='shop-board-space':
+    cove('#98a4f2',back=12); wh=mat(Wh,.4)
+    for y,z,t,rim in((.9,4.55,'sb-busy',mat(Wh,.35,coat=.5)),(-.5,1.55,'sb-clean',mat(O,.35,coat=.5))):
+        b=empty((0,y,z),(90,0,-3)); place(slab(9.3,2.94,.3,.2,rim,bev=.05),(0,0,-.2),parent=b); place(slab(9.0,2.7,.06,.1,tex(HERE+f'tex/{t}.png',.45,coat=.2),rim),(0,0,.1),parent=b)
+        c=empty((4.45,1.22,.34),(0,0,0),b); cyl(.52,.18,mat('#c23000' if y>0 else '#1f9d6b',.35,coat=.5),(0,0,0),parent=c,bev=.05)
+        if y>0:
+            for a in(45,-45): tube([(-.24*math.cos(R(a)),-.24*math.sin(R(a)),.13),(.24*math.cos(R(a)),.24*math.sin(R(a)),.13)],.06,wh,c)
+        else: q=tick(.56,wh,c); q.location=(-.01,0,.13)
+    soft(1); cam((0,-16,4.2),(0,0,3.05),48)
+if k=='hindi-letter-height':
+    cove('#5bd3a6',back=12); wh=mat(Wh,.45,coat=.3); nv=mat(I,.3,coat=.6); b=empty((0,.4,.3),(90,0,0))
+    place(slab(10.4,5.9,.3,.35,wh,bev=.05),(0,2.95,-.3),parent=b); y0=1.75
+    w,top,base=hindi('कुर्ती',4.1,.4,nv,parent=b); w.location=(.55,y0,.34); lo,hi=y0+base,y0+top
+    place(slab(9.3,hi-lo,.04,.06,mat('#ffc24a',.5)),(0,(lo+hi)/2,.02),parent=b)  # the part to measure
+    o=mat(O,.35,coat=.5); x=-3.75; tube([(x,lo+.4,.3),(x,hi-.4,.3)],.13,o,b)
+    for y,d in((lo,1),(hi,-1)):
+        h=solid([[(0,0),(.36,.52*d),(-.36,.52*d)]],.16,o,.04,b); h.location=(x,y+.05*d,.3)
+    soft(1.15); cam((-1.6,-16,3.6),(0,0,3.1),47)
+
 if k=='chai':
     s.render.resolution_x=1600; s.render.resolution_y=1300; s.cycles.max_bounces=12; s.cycles.transmission_bounces=10
     cove('#ff8a55',back=12)
@@ -118,4 +140,5 @@ s.render.filepath=HERE+f'out/{k}.png'; bpy.ops.render.render(write_still=True)
 if pct==100:
     from PIL import Image
     im=Image.open(s.render.filepath).convert('RGB'); D=HERE+'../../img/blog/'; im.save(D+k+'.webp',quality=82,method=6)
+    if '-' in k: sys.exit()
     w,h=im.size; hh=int(w*630/1200); y=int((h-hh)*.57); im.crop((0,y,w,y+hh)).resize((1200,630),Image.LANCZOS).save(D+k+'.jpg',quality=84)

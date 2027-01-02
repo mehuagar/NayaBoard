@@ -5,6 +5,9 @@ on the blog's front page, and the first three show on the home page. It needs pi
 at img/blog/<pic>.webp and .jpg: see tools/covers/covers.py. Dates are year-month-day.
 Then run tools/build-services.py and tools/check.py.
 
+Every article also needs one or two pictures inside the text, placed with picture() next to
+the words they explain. Each should show something that is hard to say in words.
+
 find is the main thing people would type into Google to reach the article. No two
 articles may share one. The builder stops if the search basics are missing.
 """
@@ -15,6 +18,11 @@ G = 'https://support.google.com/business/answer/'
 def copy(label, text):
     """A message the reader can copy with one tap."""
     return f'<figure class="msg"><figcaption>{label}</figcaption><p>{text}</p><button type="button" class="btn" data-copy>Copy this message</button></figure>'
+
+
+def picture(name, alt, caption):
+    """A 1500 x 1000 picture inside an article: img/blog/<name>.webp, made with tools/covers/covers.py."""
+    return f'<figure class="shot"><img src="../../img/blog/{name}.webp" width="1500" height="1000" loading="lazy" alt="{alt}"><figcaption>{caption}</figcaption></figure>'
 
 
 def ticks(title, note, items, done):
@@ -67,10 +75,12 @@ ARTICLES = [
 
 <h2>What about Hindi and Bengali names?</h2>
 <p>Measure the main body of the letters, not the whole line. Hindi and Bengali have signs above and below the letters, as in की and कु. If the sign maker measures from the very top to the very bottom, the part people read comes out smaller than you asked for. Show them on the drawing which height you mean.</p>
+{picture('hindi-letter-height', 'The Hindi word kurti in dark blue letters on a white board. A yellow band with an orange arrow covers the letters from the top line to the foot, leaving out the signs above and below', 'Give the sign maker the height of the yellow band. The signs above and below it need extra space on the board.')}
 <p>Check the local rules on language too. In 2025 Kolkata’s municipal corporation {LINK("https://www.outlookindia.com/national/bengali-now-mandatory-on-all-signboards-in-kolkata-civic-body-orders", "ordered Bengali at the top of signboards in the city")}, with other languages still allowed. Rules differ from place to place and can change, so ask your municipality before you pay for a board. Ask whether you need permission for its size or lights as well.</p>
 
 <h2>Leave part of the board empty</h2>
 <p>An empty patch looks like wasted money, so it gets filled with a tap, a tube light and three company logos. But the same Sign Council advises keeping {LINK("https://signsofthetimes.com/the-usscs-best-practices-standards/", "the words to about 40% of the board")} and leaving the other 60% open. The space is what makes the name stand out.</p>
+{picture('shop-board-space', 'Two boards of the same size for a made-up shop, Roy Electricals. The top one is crowded with pictures, brand names and phone numbers. The lower one has only a big name, what the shop sells and one number', 'Two boards of the same size for our made-up shop. Hold your screen at arm’s length and see which name you can still read.')}
 <p>Put dark letters on a light board or light letters on a dark one. If you are open after sunset, plan the light along with the board, not after it.</p>
 
 <h2>Do most people walk past from the side?</h2>
