@@ -4,6 +4,9 @@ To add an article, put a new dict at the TOP of ARTICLES. The first one is the b
 on the blog's front page, and the first three show on the home page. It needs pictures
 at img/blog/<pic>.webp and .jpg: see tools/covers/covers.py. Dates are year-month-day.
 Then run tools/build-services.py and tools/check.py.
+
+find is the main thing people would type into Google to reach the article. No two
+articles may share one. The builder stops if the search basics are missing.
 """
 LINK = lambda u, t: f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 G = 'https://support.google.com/business/answer/'
@@ -22,7 +25,7 @@ def ticks(title, note, items, done):
 
 
 ARTICLES = [
- dict(slug='google-your-own-shop', pic='pin', tint='#cabffc', ink='#1b0f4d', date='2027-01-02', topic='Getting found',
+ dict(slug='google-your-own-shop', find='shop on Google', pic='pin', tint='#cabffc', ink='#1b0f4d', date='2027-01-02', topic='Getting found',
   title='Google your own shop: five things to check today',
   seo='Is Your Shop Right on Google? Five Things to Check',
   desc='Search for your own shop on your phone and check the name, opening hours, phone number, photos and map pin. How to fix each one yourself, for free.',
@@ -59,13 +62,13 @@ ARTICLES = [
 <p>If it says somebody else already manages the listing, it may be a relative, an old employee or whoever made your last website. Google lets you ask the present owner to hand it over.</p>
 
 <h2>Will this put me at the top?</h2>
-<p>Nobody can promise that. Google says local results depend mainly on how well you match the search, how close you are, and how well known you are. It also says there is {LINK(G + "7091?hl=en", "no way to pay for a better local position")}. Complete and correct details give you a fair chance, and they stop you losing the customers who were already looking for you.</p>''',
+<p>Nobody can promise that. Google says local results depend mainly on how well you match the search, how close you are, and how well known you are. It also says there is {LINK(G + "7091?hl=en", "no way to pay for a better local position")}. Complete and correct details give you a fair chance, and they stop you losing the customers who were already looking for you. When the details are right, <a href="../ask-for-google-reviews/">ask a few customers for an honest review</a>.</p>''',
   service=('local-seo', 'Want someone to sort it out for you?', 'We can claim, correct and complete your listing with you. The account stays in your name.')),
 
- dict(slug='who-owns-your-website', pic='key', tint='#ffd078', ink='#1b0f4d', date='2027-01-02', topic='Websites',
+ dict(slug='who-owns-your-website', find='who owns your website', pic='key', tint='#ffd078', ink='#1b0f4d', date='2027-01-02', topic='Websites',
   title='Who really owns your website?',
-  seo='Who Really Owns Your Website? How to Check Your Domain',
-  desc='Your website is only yours if the domain is. How to check whose name it is in, what you should have in your own hands, and how to ask for it back politely.',
+  seo='Who Owns Your Website? Check Whose Name It Is In',
+  desc='Do you really own your website? How to check whose name the domain is in, what you should have in your own hands, and how to ask for it back politely.',
   alt='A large dark blue key with an orange tag that says .in',
   short='Whoever controls the domain controls the website. Check that yours is registered in your name, with an email address you can open, and that you can log in to the account yourself.',
   body=f'''
@@ -101,12 +104,12 @@ ARTICLES = [
 <p>When a .in domain is deleted, {LINK("https://registry.in/faqs", "the website and its email stop working")}. There is a 30-day period in which it can still be recovered. About five days after that, anyone can register it.</p>
 
 <h2>Before you hire anyone, including us</h2>
-<p>Ask one question: “Whose name will the domain be in?” The only good answer is yours, from the first day.</p>''',
+<p>Ask one question: “Whose name will the domain be in?” The only good answer is yours, from the first day. Our list of <a href="../before-you-ask-for-a-website/">what to keep ready before you ask for a website</a> covers the rest.</p>''',
   service=('websites', 'Need a website that is really yours?', 'We register everything in your name from the start: domain, hosting and accounts.')),
 
- dict(slug='ask-for-google-reviews', pic='star', tint='#1b0f4d', ink='#ffffff', date='2027-01-02', topic='Getting found',
+ dict(slug='ask-for-google-reviews', find='ask for Google reviews', pic='star', tint='#1b0f4d', ink='#ffffff', date='2027-01-02', topic='Getting found',
   title='How to ask for Google reviews without feeling awkward',
-  seo='How to Ask Customers for Google Reviews (Messages to Copy)',
+  seo='How to Ask for Google Reviews: Messages to Copy',
   desc='When to ask, how to get your review link or QR code, three messages to copy in English and Hinglish, and the mistakes that break Google’s rules.',
   alt='Five shiny yellow stars standing in a row on a dark blue floor',
   short='Ask soon after the job is done, send a link that opens the right page, and say thank you whatever they write. Never offer a discount or a gift for a review, because Google does not allow it.',
@@ -142,12 +145,12 @@ ARTICLES = [
 <p>If the review is fake or abusive, you can report it to Google instead. Being unhappy with your shop is not enough reason for Google to remove it.</p>
 
 <h2>Make it a habit</h2>
-<p>Asking one customer a day is easy to keep up, and a few new reviews every month look more natural than fifty in one week.</p>''',
+<p>Asking one customer a day is easy to keep up, and a few new reviews every month look more natural than fifty in one week. While you are there, <a href="../google-your-own-shop/">check that the rest of your Google listing is right</a>.</p>''',
   service=('local-seo', 'Want more people nearby to find you?', 'We set up your profile, your review link and the pages that answer what people search for.')),
 
- dict(slug='visiting-card-checklist', pic='card', tint='#ffc1dc', ink='#1b0f4d', date='2027-01-02', topic='Print',
+ dict(slug='visiting-card-checklist', find='what to put on a visiting card', pic='card', tint='#ffc1dc', ink='#1b0f4d', date='2027-01-02', topic='Print',
   title='What to put on a visiting card, and what to leave off',
-  seo='What to Put on a Visiting Card: A Checklist Before You Print',
+  seo='What to Put on a Visiting Card: A Print Checklist',
   desc='What belongs on a visiting card, what makes it harder to remember, the size and bleed to ask your printer about, and a checklist to use before you approve it.',
   alt='Two visiting cards standing up, a dark blue one with the Phataphat logo and a white one for a made-up shop called Roy Electricals',
   short='Put your shop’s name, what you sell, one phone number and where to find you. Leave off almost everything else. If a stranger cannot say what you do after three seconds, the card has too much on it.',
@@ -167,7 +170,7 @@ ARTICLES = [
 
 <h2>What to leave off</h2>
 <ul>
-<li>The full list of everything you sell. That is the website’s job.</li>
+<li>The full list of everything you sell. That is <a href="../before-you-ask-for-a-website/">the website’s job</a>.</li>
 <li>A second, third and fourth phone number.</li>
 <li>“Quality is our motto.” Every card in town says it.</li>
 <li>Pictures of products the size of a fingernail.</li>
@@ -190,10 +193,10 @@ ARTICLES = [
 <p>Start with a small lot, even if each card costs a little more. You will spot something you want to change within a month, and it hurts less with a hundred cards left than with a thousand.</p>''',
   service=('cards-and-print', 'Want us to design and print it?', 'We design the card, you approve every digit, and our vendors print it.')),
 
- dict(slug='before-you-ask-for-a-website', pic='list', tint='#cdd4fb', ink='#1b0f4d', date='2027-01-02', topic='Websites',
+ dict(slug='before-you-ask-for-a-website', find='before you ask for a website', pic='list', tint='#cdd4fb', ink='#1b0f4d', date='2027-01-02', topic='Websites',
   title='What to keep ready before you ask for a website',
   seo='What to Keep Ready Before You Ask for a Website',
-  desc='A short list for shop owners: what you sell, ten photos from your phone, your contact details and one person who decides. What you can skip, too.',
+  desc='Before you ask anyone for a website, keep four things ready: what you sell, ten phone photos, your contact details and one person who decides.',
   alt='A clipboard with a checklist titled Ready, four boxes ticked and two open, next to a yellow pencil',
   short='You need four things: a list of what you sell, about ten clear photos, your contact details, and one person who can say yes. You do not need finished writing, a logo or any technical knowledge.',
   body='''

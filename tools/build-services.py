@@ -10,6 +10,12 @@ import datetime, html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
 from blog import ARTICLES
 
+
+def reads(slug):
+    """Up to three articles that belong with a service."""
+    a = [x for x in ARTICLES if x['service'][0] == slug][:3]
+    return '<p class="reads"><strong>Worth reading</strong>' + ''.join(f'<a href="../../blog/{x["slug"]}/">{x["title"]}</a>' for x in a) + '</p>' if a else ''
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://mehuagar.github.io/phataphat/'
 V = re.search(r'style\.css\?v=(\d+)', (ROOT / 'index.html').read_text())[1]
@@ -228,7 +234,7 @@ for p in PAGES:
 <section class="band blush"><div class="in"><h2>{p["geth"]}</h2><div class="kit{" kw" if SHOW[p["slug"]][1] > SHOW[p["slug"]][2] else ""}">{show(p["slug"])}<div class="get">{"".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in p["get"])}</div></div></div></section>
 <section class="band"><div class="in"><h2>How it goes</h2><ol class="path">{"".join(f'<li style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(p["steps"]))}</ol></div></section>
 <section class="band blush">{ready(p)}</section>
-<section class="band tips"><div class="in"><h2>Good to know, whoever you hire</h2><ul>{"".join(f"<li><strong>{t}</strong>{d}</li>" for t, d in p["tips"])}</ul></div></section>
+<section class="band tips"><div class="in"><h2>Good to know, whoever you hire</h2><ul>{"".join(f"<li><strong>{t}</strong>{d}</li>" for t, d in p["tips"])}</ul>{reads(p["slug"])}</div></section>
 <section class="band"><div class="in qa"><h2>Common questions</h2><div>{"".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(p["faq"]))}</div></div></section>
 <section class="band blush"><div class="in"><h2>Goes well with</h2><div class="pairs">{pairs}</div></div></section>
 <section class="band dark last"><h2>Ready when you are</h2><p>Tell us what you need and you get a fixed price in writing before any work starts. You will be working with Mehul Agarwal, founder of Elara. <a href="{UP}about/">Read about us</a></p><div class="go"><a class="btn hot" href="{ask}">{p["cta"]}</a><a class="btn line" data-wa="{e(p["wa"])}" href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
@@ -353,6 +359,33 @@ about = f'''<!DOCTYPE html>
 (ROOT / 'about' / 'index.html').write_text(about)
 
 # ---------- Blog
+def seo_check():
+    """Stop the build if an article misses the search basics."""
+    bad, seen = [], {}
+    for a in ARTICLES:
+        say = lambda t: bad.append(f'{a["slug"]}: {t}')
+        words = lambda s: {w.rstrip('s') for w in re.findall(r'[a-z0-9]+', re.sub(r'<[^>]+>', ' ', s).lower())}  # shop and shops count as one
+        if len(a['seo']) > 60: say(f'seo is {len(a["seo"])} characters, 60 at most')
+        if not 120 <= len(a['desc']) <= 160: say(f'desc is {len(a["desc"])} characters, aim for 140 to 155')
+        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+){1,6}', a['slug']): say('slug should be 2 to 7 short lowercase words')
+        key = words(a['find']) - {'a', 'an', 'the', 'on', 'in', 'for', 'to', 'of', 'is', 'your', 'my', 'you', 'what', 'how', 'who', 'i'}
+        for part, text in (('seo', a['seo']), ('desc or short', a['desc'] + ' ' + a['short'])):
+            if not key <= words(text): say(f'{part} is missing {sorted(key - words(text))} from find')
+        if a['find'].lower() in seen: say(f'same find as {seen[a["find"].lower()]}')
+        seen[a['find'].lower()] = a['slug']
+        if a['body'].count('<h2') < 3: say('needs at least three h2 headings')
+        links = re.findall(r'href="\.\./([^/"]+)/"', a['body'])
+        if not links: say('needs a link to another article, as ../slug/')
+        for l in links:
+            if l not in {x['slug'] for x in ARTICLES}: say(f'links to {l}, which does not exist')
+        if len(a['alt']) < 25: say('alt text is too short')
+        for x in ('webp', 'jpg'):
+            f = ROOT / 'img/blog' / f'{a["pic"]}.{x}'
+            if not f.exists(): say(f'{f.name} is missing')
+            elif f.stat().st_size > 200_000: say(f'{f.name} is over 200 KB')
+    if len({a['slug'] for a in ARTICLES}) < len(ARTICLES): bad.append('two articles share a slug')
+    if bad: sys.exit('Search basics to fix first:\n  ' + '\n  '.join(bad))
+seo_check()
 def plain(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
 for a in ARTICLES:
     a['mins'] = max(1, round(len((a['short'] + ' ' + plain(a['body'])).split()) / 210))
@@ -425,14 +458,14 @@ for i, a in enumerate(ARTICLES):
 
 <main id="main">
 <article class="in art">
-  <aside><p class="by">By Phataphat<br><time datetime="{a['date']}">{a['day']}</time></p><a class="btn line" href="{share}" target="_blank" rel="noopener">Send on WhatsApp</a></aside>
+  <aside><p class="by">By <a href="{up}about/">Phataphat</a><br><time datetime="{a['date']}">{a['day']}</time></p><a class="btn line" href="{share}" target="_blank" rel="noopener">Send on WhatsApp</a></aside>
   <div class="prose"><p class="short"><strong>The short answer</strong>{a['short']}</p>{a['body']}</div>
 </article>
 <section class="band dark last"><h2>{ask_h}</h2><p>{ask_p}</p><div class="go"><a class="btn hot" href="{up}services/{slug}/">See {sp['name'] if slug == 'local-seo' else sp['name'].lower()}</a><a class="btn line" data-wa="{e(sp['wa'])}" href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
 <section class="band blush"><div class="in"><div class="head"><h2>Still some chai left?</h2><p>Two more for your next break.</p></div><div class="pcs">{''.join(post(x, up) for x in nxt)}</div></div></section>
 </main>"""
     d = ROOT / 'blog' / a['slug']; d.mkdir(parents=True, exist_ok=True)
-    (d / 'index.html').write_text(shell(f'{a["seo"]} | Phataphat', a['desc'], here, a['title'], f'img/blog/{a["pic"]}.jpg', ld, a['tint'], up, 'bp', f' style="--b:{a["tint"]};--c:{a["ink"]}"', body))
+    (d / 'index.html').write_text(shell(a['seo'] + (' | Phataphat' if len(a['seo']) <= 48 else ''), a['desc'], here, a['title'], f'img/blog/{a["pic"]}.jpg', ld, a['tint'], up, 'bp', f' style="--b:{a["tint"]};--c:{a["ink"]}"', body))
 
 bdesc = 'Short, practical articles for shop owners: getting found on Google, owning your website, asking for reviews, and printing cards that work.'
 ld = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'The Phataphat blog', 'url': SITE + 'blog/', 'description': bdesc, 'publisher': PUB, 'blogPost': [{'@type': 'BlogPosting', 'headline': a['title'], 'url': f'{SITE}blog/{a["slug"]}/', 'datePublished': a['date']} for a in ARTICLES]}
@@ -445,7 +478,7 @@ body = f"""<header class="bh" id="top"><img src="../img/blog/chai.webp" width="1
 <section class="band dark last"><h2>What should we explain next?</h2><p>Send us the thing about websites, logos or Google that nobody has explained to you properly. We will answer you, and it may become an article.</p><div class="go"><a class="btn hot" data-wa="Hello! Here is something I would like you to explain: " href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
 </main>"""
 (ROOT / 'blog').mkdir(exist_ok=True)
-(ROOT / 'blog' / 'index.html').write_text(shell('Blog: Websites, Google and Design for Shop Owners | Phataphat', bdesc, SITE + 'blog/', 'Read it over chai | The Phataphat blog', 'img/blog/chai.jpg', ld, '#ff8a55', '../', 'bi', '', body))
+(ROOT / 'blog' / 'index.html').write_text(shell('Blog: Websites and Google for Shop Owners | Phataphat', bdesc, SITE + 'blog/', 'Read it over chai | The Phataphat blog', 'img/blog/chai.jpg', ld, '#ff8a55', '../', 'bi', '', body))
 
 # The home page shows the first three
 sec = f'<section class="band blush" id="read"><div class="in"><div class="head"><h2>Read it over chai</h2><p>Useful things for shop owners, in plain words. <a href="blog/">All articles</a></p></div><div class="pcs three">{"".join(post(x, "") for x in ARTICLES[:3])}</div></div></section>'
@@ -453,6 +486,8 @@ home2 = re.sub(r'(<!-- blog: [^>]*-->).*?(<!-- /blog -->)', lambda m: m[1] + '\n
 assert 'id="read"' in home2
 (ROOT / 'index.html').write_text(home2)
 
+MOD = {f'{SITE}blog/{a["slug"]}/': a.get('updated', a['date']) for a in ARTICLES}
+MOD[SITE + 'blog/'] = max(MOD.values())
 urls = [SITE, SITE + 'about/', SITE + 'blog/'] + [f'{SITE}blog/{a["slug"]}/' for a in ARTICLES] + [f'{SITE}services/{p["slug"]}/' for p in PAGES]
-(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc>' + (f'<lastmod>{MOD[u]}</lastmod>' if u in MOD else '') + '</url>\n' for u in urls) + '</urlset>\n')
 print('Wrote', len(PAGES), 'service pages, the about page,', len(ARTICLES), 'articles and sitemap.xml')

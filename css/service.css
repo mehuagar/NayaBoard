@@ -68,3 +68,4 @@ body[data-demo=branding] nav:not(.off){--mid:#fff}
 /* Phones */
 @media(max-width:940px){.sh .go a:not(.btn){padding-inline:0}}
 @media(max-width:560px){.pairs{gap:14px}.sh .go{gap:6px}}
+.reads{margin-top:clamp(40px,4.4vw,64px);display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 32px;font-size:19px}.reads strong{font-weight:700;flex-basis:100%}@media(max-width:560px){.reads{flex-direction:column}}
