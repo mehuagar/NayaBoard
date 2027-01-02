@@ -70,6 +70,21 @@ if k=='star':
     for i,(x,y,r,tl) in enumerate(((-4.9,.7,1.05,10),(-2.6,.1,1.3,5),(0,-.35,1.62,0),(2.6,.1,1.3,-5),(4.9,.7,1.05,-10))):
         o=solid([star(r)],.42,m,.13); o.location=(x,y,r*.84+.05); o.rotation_euler=(R(86),R(tl),R(-x*3))
     light((-8,-8,11),(0,0,1),5,2100); light((9,-8,7),(0,0,1.5),6,900,'#ffb9d8'); light((0,6,9),(0,0,2),5,1400,'#b9a9ff'); cam((0,-15.5,4.4),(0,0,1.6),42)
+if k=='board':
+    cove('#5bd3a6',back=14); wh=mat(Wh,.3,coat=.5); nv=mat(I,.32,coat=.5); dk=mat('#2a1a66',.3,coat=.6)
+    b=empty((.35,1.2,.62),(90,0,-7))  # the board, its own x and y are across and up
+    place(slab(9.4,5.0,.36,.42,mat(O,.35,coat=.5),bev=.05),(0,2.5,-.2),parent=b); place(slab(8.9,4.5,.12,.3,nv,bev=.03),(0,2.5,.14),parent=b)
+    for x in(-3.3,3.3): place(slab(.5,1.2,.3,.1,dk,bev=.04),(x,-.1,-.2),parent=b)
+    a=text('Aa',5.3,.5,mat(Yy,.3,coat=.6),bev=.045,align='LEFT',parent=b); a.location=(-2.3,2.42,.55)
+    for x in(-2.6,0,2.6):  # lamps over the top edge
+        tube([(x,4.9,0)]+[(x,5.0+.62*math.sin(R(t)),.62-.62*math.cos(R(t))) for t in range(0,181,15)],.055,wh,b)
+        h=rev([(.1,.2),(.16,.17),(.3,.05),(.42,-.16),(.39,-.16),(.27,.03),(.1,.13)],wh); h.parent=b; h.location=(x,4.92,1.24); h.rotation_euler=(R(-72),0,0)
+        g=prim('uv_sphere',mat('#fff1b8',.4,emit=2.2),radius=.17,segments=24,ring_count=12); place(g,(x,4.8,1.28),parent=b)
+    # tape measure standing in front, its blade run up beside the letters
+    place(slab(.62,4.05,.03,.02,tex(HERE+'tex/tape.png',.4,coat=.3),mat(Yy,.4)),(-3.25,2.35,.62),parent=b)
+    place(slab(.7,.1,.16,.03,mat('#e9e6f5',.22,.85),bev=.02),(-3.25,4.4,.54),parent=b)
+    c=empty((-3.1,-.55,.86),(90,0,-7)); place(slab(1.75,1.65,.8,.42,mat(O,.32,coat=.6),bev=.1),(0,0,-.1),parent=c); cyl(.52,.1,wh,(0,0,.72),parent=c,bev=.03); cyl(.3,.1,nv,(0,0,.78),parent=c,bev=.03)
+    soft(.95); light((7,-10,3),(1.5,0,2.5),4,260,'#fff3d6'); cam((0,-15.5,4.5),(.3,0,3.2),42.5)
 
 if k=='chai':
     s.render.resolution_x=1600; s.render.resolution_y=1300; s.cycles.max_bounces=12; s.cycles.transmission_bounces=10

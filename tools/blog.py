@@ -25,6 +25,66 @@ def ticks(title, note, items, done):
 
 
 ARTICLES = [
+ dict(slug='shop-board-letter-size', find='shop board letter size', pic='board', tint='#a8ebcf', ink='#1b0f4d', date='2027-01-02', topic='Signboards',
+  title='How big should the letters on your shop board be?',
+  seo='Shop Board Letter Size: How Many Inches Do You Need?',
+  desc='Work out the right letter size for your shop board in inches. A simple rule, a distance table, a worked example and a message to send your sign maker.',
+  alt='A dark blue shop board with an orange frame, three small lamps and big yellow letters Aa, with a tape measure standing beside them',
+  short='Allow one inch of letter height for every 10 feet between the board and the person reading it. Across a 20-foot lane, 2 inches is enough. To be read comfortably from 100 feet down the road, the shop name needs letters about 10 inches tall.',
+  body=f"""
+<p>The sign maker will ask how big you want the board. Almost nobody asks how big you want the letters. That is how a shop ends up with a ten-foot board, a fine photo of a ceiling fan, and a name that can be read only by people already standing at the counter.</p>
+<p>So decide the letters first. The board comes after.</p>
+
+<h2>The one-inch rule</h2>
+<p>Sign makers commonly work with {LINK("https://www.signs.com/blog/?p=16381", "one inch of letter height for every 10 feet")} of distance. That size is comfortable to read. The International Sign Association gives {LINK("https://signs.org/resources/buying-a-sign/factors-of-sign-effectiveness/design-and-placement-of-signs/", "one inch for every 25 feet as the minimum")}. Below that, people are guessing.</p>
+<p>Here are both sizes in inches, worked out for you:</p>
+<div class="tw"><table>
+<tr><th scope="col">Read from</th><th scope="col">Good size</th><th scope="col">Minimum</th></tr>
+<tr><td>20 ft (6 m)<br><span style="font-weight:400">across a lane</span></td><td>2 in</td><td>1 in</td></tr>
+<tr><td>40 ft (12 m)<br><span style="font-weight:400">a wider road</span></td><td>4 in</td><td>2 in</td></tr>
+<tr><td>60 ft (18 m)<br><span style="font-weight:400">a few shops away</span></td><td>6 in</td><td>2.5 in</td></tr>
+<tr><td>100 ft (30 m)<br><span style="font-weight:400">down the road</span></td><td>10 in</td><td>4 in</td></tr>
+<tr><td>150 ft (45 m)<br><span style="font-weight:400">from the crossing</span></td><td>15 in</td><td>6 in</td></tr>
+</table></div>
+<p>These are guides, not laws. Thin or fancy letters, weak colours and poor light all need a bigger size.</p>
+
+<h2>How do I measure the distance?</h2>
+<p>Walk to the place where you want a new customer to notice you: the crossing, the bus stop, the other side of the road. Then walk back to your door and count your steps. Measure one normal step with a tape and multiply. It is not perfect, but it is much better than “thoda bada kar dijiye”.</p>
+<p>Use this distance for the shop name only. What you sell and the phone number can be smaller, because people read those once they are closer.</p>
+
+<h2>Will the name fit on the board?</h2>
+<p>Here is a quick check for English letters in a plain, bold style. Multiply the number of letters by the height in inches, then take two-thirds of that. The answer is roughly how wide the name will be. Styles differ, so the sign maker’s drawing has the final word.</p>
+<p>Take Roy Electricals, a shop we made up, with a board 10 feet wide and 3 feet tall. The name has 15 characters, counting the space.</p>
+<ul>
+<li><strong>At 9 inches tall</strong>, the name is about 90 inches wide. The board is 120 inches, so it fits with 15 inches free on each side. It is comfortable to read from about 90 feet.</li>
+<li><strong>“Lights, fans and repairs”</strong> goes below it at 4 inches, for people across the road.</li>
+<li><strong>One phone number</strong> goes at the bottom, also at 4 inches.</li>
+</ul>
+<p>If your name is twice as long, the letters must be about half as tall to fit on one line. Break the name into two lines, or make the main word big and the rest small. In “Roy Electricals and Hardware Stores”, people only need to spot “Roy Electricals”.</p>
+
+<h2>Are capital letters easier to read?</h2>
+<p>Usually not. In a {LINK("https://signsofthetimes.com/the-usscs-best-practices-standards/", "table from the United States Sign Council")}, capitals and small letters together can be read from further away than all capitals, in every combination listed. “Roy Electricals” also takes less width than “ROY ELECTRICALS”, so you can make it taller.</p>
+
+<h2>What about Hindi and Bengali names?</h2>
+<p>Measure the main body of the letters, not the whole line. Hindi and Bengali have signs above and below the letters, as in की and कु. If the sign maker measures from the very top to the very bottom, the part people read comes out smaller than you asked for. Show them on the drawing which height you mean.</p>
+<p>Check the local rules on language too. In 2025 Kolkata’s municipal corporation {LINK("https://www.outlookindia.com/national/bengali-now-mandatory-on-all-signboards-in-kolkata-civic-body-orders", "ordered Bengali at the top of signboards in the city")}, with other languages still allowed. Rules differ from place to place and can change, so ask your municipality before you pay for a board. Ask whether you need permission for its size or lights as well.</p>
+
+<h2>Leave part of the board empty</h2>
+<p>An empty patch looks like wasted money, so it gets filled with a tap, a tube light and three company logos. But the same Sign Council advises keeping {LINK("https://signsofthetimes.com/the-usscs-best-practices-standards/", "the words to about 40% of the board")} and leaving the other 60% open. The space is what makes the name stand out.</p>
+<p>Put dark letters on a light board or light letters on a dark one. If you are open after sunset, plan the light along with the board, not after it.</p>
+
+<h2>Do most people walk past from the side?</h2>
+<p>Then a flat board above the shutter is hard for them to read until they are right in front of it. For drivers, the International Sign Association says a flat sign needs to be {LINK("https://signs.org/resources/buying-a-sign/factors-of-sign-effectiveness/design-and-placement-of-signs/", "at least 70% larger")} than one that faces the traffic. In a market lane, a small second board that sticks out from the wall can do more than a bigger main board. Check with your landlord and the municipality first.</p>
+
+<h2>Test it with an old calendar</h2>
+<p>Last year’s wall calendar still has one job left. Turn the big sheets over and draw the first two letters of your name at full height with a thick black marker. Tape them to the shutter and walk to your spot. Ask somebody who does not know the plan to read them. If they squint, go bigger. This costs nothing, and a new board does not.</p>
+
+<h2>What to send the sign maker</h2>
+""" + copy('In English', 'Hello! I need a board for my shop. Board size: [10 x 3] feet. The letters of the shop name should be at least [9] inches tall. Before you make it, please send me a drawing with the height of every line marked in inches, and tell me the price with fitting and lights.')
+   + copy('In Hinglish', 'Namaste! Mujhe dukaan ka board banwana hai. Board ka size [10 x 3] feet hai. Dukaan ke naam ke letters kam se kam [9] inch ke hone chahiye. Banane se pehle ek drawing bhej dijiye, jisme har line ki height inch mein likhi ho. Fitting aur light ke saath total price bhi bata dijiye.') + """
+<p>When the board is up, take a clear photo of it in daylight and <a href="../google-your-own-shop/">add it to your Google listing</a>. Use the same name and spelling on <a href="../visiting-card-checklist/">your visiting card</a>, so that people know they have found the right shop.</p>""",
+  service=('cards-and-print', 'Want the board designed for you?', 'We design it to be read from across the street, show you a drawing to approve, and get it made through our vendors.')),
+
  dict(slug='google-your-own-shop', find='shop on Google', pic='pin', tint='#cabffc', ink='#1b0f4d', date='2027-01-02', topic='Getting found',
   title='Google your own shop: five things to check today',
   seo='Is Your Shop Right on Google? Five Things to Check',
@@ -45,7 +105,7 @@ ARTICLES = [
 <p>Tap the call button from another phone. Does it ring where you want it to? Old numbers stay on old listings for years, and nobody tells you, because nobody can reach you.</p>
 
 <h2>4. The photos</h2>
-<p>The most useful photo is the plainest one: your shop front in daylight, with the board readable and a little of the street on both sides. It helps a new customer recognise the place. After that, add the inside, your main products, and the people a customer will meet.</p>
+<p>The most useful photo is the plainest one: your shop front in daylight, with the board readable and a little of the street on both sides. It helps a new customer recognise the place. (If the board is hard to read even in the photo, <a href="../shop-board-letter-size/">its letters may be too small</a>.) After that, add the inside, your main products, and the people a customer will meet.</p>
 
 <h2>5. The pin on the map</h2>
 <p>Tap Directions and follow the last hundred metres on the screen. A pin dropped in the next lane sends every new customer to your neighbour’s gate. If yours is off, move it to your door.</p>
