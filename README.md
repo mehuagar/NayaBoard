@@ -37,5 +37,5 @@ The site is live at https://mehuagar.github.io/phataphat/ and updates whenever `
 - Check the promises under the first screen and in the questions section.
 - After changing a file in `css/` or `js/`, raise the `?v=` number on its link in `index.html`. Otherwise returning visitors can see the old version for a while.
 - To change a service page or the About page, edit `tools/build-services.py` and run `python3 tools/build-services.py`. Run it too after changing the menu, footer, service cards or `?v=` number in `index.html`, because the service pages copy them.
-- To add an article, copy one block in `tools/blog.py`, add its picture as `img/blog/<name>.webp` (3:2) and `<name>.jpg` (1200 x 630, for link previews), then run `python3 tools/build-services.py`.
+- To add an article, follow the note at the top of `tools/blog.py`. `tools/covers/` makes the 3D pictures. `python3 tools/check.py` opens every page at seven sizes and tries every link.
 - The phone number is also in `js/service.js` and `tools/build-services.py`.

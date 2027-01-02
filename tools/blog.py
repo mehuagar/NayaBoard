@@ -1,8 +1,9 @@
 """The blog: every word of it. Run  python3 tools/build-services.py  after a change.
 
-To add an article, copy one block in ARTICLES, change everything in it, and put a
-3:2 picture at img/blog/<pic>.webp. The first article in the list is the big one
-on the blog's front page. Dates are year-month-day.
+To add an article, put a new dict at the TOP of ARTICLES. The first one is the big one
+on the blog's front page, and the first three show on the home page. It needs pictures
+at img/blog/<pic>.webp and .jpg: see tools/covers/covers.py. Dates are year-month-day.
+Then run tools/build-services.py and tools/check.py.
 """
 LINK = lambda u, t: f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 G = 'https://support.google.com/business/answer/'

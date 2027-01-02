@@ -414,8 +414,8 @@ for i, a in enumerate(ARTICLES):
     ld = [{'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': a['title'], 'description': a['desc'], 'image': f'{SITE}img/blog/{a["pic"]}.webp', 'datePublished': a['date'], 'dateModified': a.get('updated', a['date']), 'author': {'@type': 'Organization', 'name': 'Phataphat', 'url': SITE + 'about/'}, 'publisher': PUB, 'mainEntityOfPage': here, 'inLanguage': 'en-IN'},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'name': t, 'item': u} for n, (t, u) in enumerate([('Home', SITE), ('Blog', SITE + 'blog/'), (a['title'], here)])]}]
     slug, ask_h, ask_p = a['service']; sp = SV[slug]
-    others = [x for x in ARTICLES if x is not a]
-    nxt = ([x for x in others if x['topic'] == a['topic']] + [x for x in others if x['topic'] != a['topic']])[:2]
+    after = ARTICLES[i + 1:] + ARTICLES[:i]  # the next ones down the list, so older articles keep getting links
+    nxt = [x for x in after if x['topic'] == a['topic']][:1]; nxt += [x for x in after if x not in nxt][:2 - len(nxt)]
     import urllib.parse as up_
     share = 'https://wa.me/?text=' + up_.quote(f'{a["title"]} {here}')
     body = f"""<header class="ph" id="top"><div class="in phg">
@@ -436,10 +436,12 @@ for i, a in enumerate(ARTICLES):
 
 bdesc = 'Short, practical articles for shop owners: getting found on Google, owning your website, asking for reviews, and printing cards that work.'
 ld = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'The Phataphat blog', 'url': SITE + 'blog/', 'description': bdesc, 'publisher': PUB, 'blogPost': [{'@type': 'BlogPosting', 'headline': a['title'], 'url': f'{SITE}blog/{a["slug"]}/', 'datePublished': a['date']} for a in ARTICLES]}
+older = ''.join(f'<li><a href="{x["slug"]}/">{x["title"]}</a><span>{x["topic"]}</span></li>' for x in ARTICLES[13:])
+older = f'<div class="older"><h2>Earlier articles</h2><ul>{older}</ul></div>' if older else ''
 body = f"""<header class="bh" id="top"><img src="../img/blog/chai.webp" width="1600" height="1300" fetchpriority="high" alt="A glass of milky chai with two biscuits beside it"><div class="in"><h1>Read it over chai</h1><p>Short, useful articles for people who run a shop. Plain words, and things you can do today without paying anyone.</p></div></header>
 
 <main id="main">
-<section class="band"><div class="in">{post(ARTICLES[0], '../', 'h2', ' big')}<div class="pcs">{''.join(post(x, '../', 'h2') for x in ARTICLES[1:])}</div></div></section>
+<section class="band"><div class="in">{post(ARTICLES[0], '../', 'h2', ' big')}<div class="pcs">{''.join(post(x, '../', 'h2') for x in ARTICLES[1:13])}</div>{older}</div></section>
 <section class="band dark last"><h2>What should we explain next?</h2><p>Send us the thing about websites, logos or Google that nobody has explained to you properly. We will answer you, and it may become an article.</p><div class="go"><a class="btn hot" data-wa="Hello! Here is something I would like you to explain: " href="https://wa.me/918653157139" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>
 </main>"""
 (ROOT / 'blog').mkdir(exist_ok=True)

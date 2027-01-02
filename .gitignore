@@ -1,2 +1,5 @@
 .DS_Store
 Thumbs.db
+
+tools/covers/out/
+__pycache__/
