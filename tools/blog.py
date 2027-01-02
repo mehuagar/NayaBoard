@@ -116,9 +116,11 @@ ARTICLES = [
 
 <h2>4. The photos</h2>
 <p>The most useful photo is the plainest one: your shop front in daylight, with the board readable and a little of the street on both sides. It helps a new customer recognise the place. (If the board is hard to read even in the photo, <a href="../shop-board-letter-size/">its letters may be too small</a>.) After that, add the inside, your main products, and the people a customer will meet.</p>
+{picture('shop-front-photo', 'A small shop with a dark blue board that says Roy Electricals, between two plain buildings. White corner marks show the area to keep in the photo', 'Stand back until the whole board fits, with a bit of each neighbour and some road in front.')}
 
 <h2>5. The pin on the map</h2>
 <p>Tap Directions and follow the last hundred metres on the screen. A pin dropped in the next lane sends every new customer to your neighbour’s gate. If yours is off, move it to your door.</p>
+{picture('map-pin-door', 'An orange map pin in front of a shop called Roy Electricals, marked with a green tick, and a grey pin in front of the next building, marked with a red cross', 'A few metres matter when every shutter in the lane looks the same.')}
 ''' + ticks('How does your shop score?', 'Tick what is already right.', ['The name matches the board', 'The hours are right, holidays too', 'The phone rings in the right place', 'The front of the shop is easy to recognise', 'The pin is at your door'], ['Nothing ticked yet. Start with the name.', 'out of 5. Fix the rest in the order above.', 'Five out of five. Now help your neighbour with theirs.']) + f'''
 
 <h2>How to correct it</h2>
@@ -153,6 +155,7 @@ ARTICLES = [
 <li><strong>The files and words</strong> are everything inside: the pages, the photos and the design.</li>
 </ul>
 <p>You can move to a new space and change the fittings, and customers will still find you. If you lose the address, you start again. That is why the domain matters most.</p>
+{picture('website-three-parts', 'Three white blocks. Domain holds a name plate that says yourshop.in, Hosting holds an empty room, and Files holds a carton of pages and photos', 'Ask about all three separately. They can be with three different companies.')}
 
 <h2>Check whose name it is in</h2>
 <p>For an address ending in .in, use the WHOIS search at {LINK("https://registry.in/", "registry.in")}, which is run for the whole country. For .com and most others, try {LINK("https://lookup.icann.org/", "lookup.icann.org")}. Look for two things:</p>
@@ -196,6 +199,7 @@ ARTICLES = [
 <li>Copy the link, or save the QR code. Google says the {LINK(G + "16816815?hl=en", "QR code can only be made in a browser on a computer")} for now.</li>
 </ol>
 <p>Keep the link as a saved message on WhatsApp. Put the QR code near the counter, on the bill or inside the box.</p>
+{picture('review-qr-places', 'A counter with a QR code on a stand, another on a bill from Roy Electricals and a third on a pink box, each with the words How did we do', 'Three good places for the code, shown with Roy Electricals, a shop we made up. The words welcome a complaint too. Print your own code, because this sample only opens this article.')}
 
 <h2>Three messages you can use</h2>
 ''' + copy('After a purchase', 'Thank you for visiting us today! If you have a minute, would you write a few honest words about us on Google? It helps people nearby find the shop. Here is the link: [your link]')
@@ -247,6 +251,7 @@ ARTICLES = [
 <li>A fax number.</li>
 </ul>
 <p>You still have the back of the card. Use it for one useful thing: your hours, a small map, or space to write a price or a date.</p>
+''' + picture('visiting-card-clear', 'Two visiting cards for Roy Electricals. One is crowded with pictures, services and four phone numbers. The other has the name, what the shop sells, a person, one number and a landmark', 'The same made-up shop, Roy Electricals, on two cards. Give each one three seconds.') + '''
 
 <h2>What to ask the printer</h2>
 <div class="tw"><table>
@@ -257,6 +262,7 @@ ARTICLES = [
 <tr><td>Pictures</td><td>300 dpi at the printed size. A logo saved from WhatsApp is often too small, so send the original file.</td></tr>
 <tr><td>Colour</td><td>Print files use CMYK. Bright screen colours can look duller on paper, so ask to see a sample.</td></tr>
 </table></div>
+''' + picture('visiting-card-bleed', 'A visiting card seen from above with an orange border, a dark blue band inside it and a white centre that holds the shop name and phone number', 'The orange is cut away, the blue is the outer edge of your finished card, and every word stays in the white. The bands are drawn wider than real life.') + '''
 ''' + ticks('Before you say “print it”', 'Do this with the final proof in your hand.', ['I read the phone number aloud, digit by digit', 'Someone else read it aloud too', 'I called the number on the proof', 'I scanned the QR code', 'The name and address are spelt correctly', 'A stranger passed the three-second test'], ['Nothing ticked yet. Start with the phone number.', 'out of 6. Do not print yet.', 'All six. Print it.']) + '''
 
 <h2>How many should you print?</h2>
@@ -293,6 +299,7 @@ ARTICLES = [
 <li>The street, so people can find you</li>
 </ol>
 <p>Ask before you photograph customers. Send the pictures as documents on WhatsApp, because ordinary photo messages are made smaller.</p>
+''' + picture('phone-photo-light', 'Two photos of the same brass pot. One is dark, blurred and crowded with boxes. The other is bright and sharp on a plain background', 'The same brass pot, shown two ways. Window light, a clear table and a steady hand make the difference.') + '''
 
 <h2>4. Your details, checked</h2>
 <p>Name, address, phone number, opening hours and weekly holiday. Use the same spelling everywhere. If you already own a domain or an old website, find out who holds the login. <a href="../who-owns-your-website/">Here is how to check</a>.</p>
