@@ -17,7 +17,7 @@ def reads(slug):
     return '<p class="reads"><strong>Worth reading</strong>' + ''.join(f'<a href="../../blog/{x["slug"]}/">{x["title"]}</a>' for x in a) + '</p>' if a else ''
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = 'https://mehuagar.github.io/phataphat/'
+SITE = 'https://phataphat.xyz/'
 V = re.search(r'style\.css\?v=(\d+)', (ROOT / 'index.html').read_text())[1]
 
 def seg(id, items):
@@ -490,4 +490,11 @@ MOD = {f'{SITE}blog/{a["slug"]}/': a.get('updated', a['date']) for a in ARTICLES
 MOD[SITE + 'blog/'] = max(MOD.values())
 urls = [SITE, SITE + 'about/', SITE + 'blog/'] + [f'{SITE}blog/{a["slug"]}/' for a in ARTICLES] + [f'{SITE}services/{p["slug"]}/' for p in PAGES]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc>' + (f'<lastmod>{MOD[u]}</lastmod>' if u in MOD else '') + '</url>\n' for u in urls) + '</urlset>\n')
+(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}sitemap.xml\n')
+
+# The page for addresses that do not exist. It can open at any depth, so every link starts with /
+nf = f"""<main id="main" class="nf"><div class="in"><h1>Galat dukaan!</h1><p>There is no page at this address. It may have moved, or the link has a spelling mistake. The right shops are all open:</p><div class="go"><a class="btn hot" href="/">Go to the home page</a><a class="btn line" href="/blog/">Read the blog</a><a class="btn line" href="/#hello">Contact us</a></div></div></main>"""
+nf = shell('Page not found | Phataphat', 'There is no page at this address.', SITE, 'Page not found', 'img/share.jpg', {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Page not found'}, '#1b0f4d', '/', 'bp', ' style="--b:#1b0f4d;--c:#fff"', nf)
+nf = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:url"[^>]*>', '', nf).replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"', 1)
+(ROOT / '404.html').write_text(nf)
 print('Wrote', len(PAGES), 'service pages, the about page,', len(ARTICLES), 'articles and sitemap.xml')

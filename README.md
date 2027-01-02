@@ -24,7 +24,7 @@ Then visit http://localhost:8000.
 - `img/`: captures of our websites and design work, the logo (`logo.svg`, `logo-light.svg` for dark backgrounds, `mark.svg` for small spaces) and the link preview picture. `img/3d/` holds the pictures of the hero scene and of Hawa & Sons, a sample shop we made up.
 - `fonts/`: Mona Sans, Anybody, Figtree, Fredoka, DM Serif Display and Tenor Sans, all under the SIL Open Font License.
 
-The site is live at https://mehuagar.github.io/phataphat/ and updates whenever `main` changes.
+The site is live at https://phataphat.xyz/ and updates whenever `main` changes. Cloudflare Pages publishes it (project `phataphat`). The old address, mehuagar.github.io/phataphat, forwards here through the `CNAME` file. `404.html` and `robots.txt` are written by `tools/build-services.py`.
 
 ## Worth knowing
 
