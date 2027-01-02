@@ -33,9 +33,14 @@ English and Hinglish, like a friendly person from Durgapur who is good at design
 8. Visiting card before and after, the three-second test.
 9. Hi, I'm Mehul.
 10. Comment your shop's name and we put it up in lights.
+11. Laddoo House: one made-up sweet shop, five boards in the wrong and right fonts (posted Saturday 2 January 2027).
 
 ## Stories
 
 Size 1080 x 1920. Use `story()` for plain frames and `sstreet()` for the tall 3D shop, then `render(..., h=1920)`. `stories-first-weekend.py` shows how. Keep words out of the top 250 px and the bottom 260 px. One to four frames a day, quick and playful, each series ending in something to reply to.
 
 Used: guess the shop from what customers say (tailor); dukaan bingo with scores.
+
+## 3D signboards
+
+`boards-3d/` made post 11 with Blender (`pip install bpy`). `python3 boards.py bhoot 45 20` is a quick preview, `100 64` the final (about three minutes each). The fonts are free Google Fonts from the npm packages `@expo-google-fonts/*`; put the .ttf files next to `boards.py`. Paths in `post.py` belong to the old machine.
